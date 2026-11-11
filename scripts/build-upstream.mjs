@@ -10,11 +10,11 @@ assert.equal(replaceExact('target','target','safe'),'safe');
 function patch(file, original) {
   let result = original.replaceAll('\r\n','\n');
   if (file.endsWith('/mcp/tools/shared.ts')) result = result
-  .replace('process.env.BETTER_DESIGN_REGISTRY_URL', 'process.env.EIDOVA_REGISTRY_URL')
-  .replace('"https://better-design.com/registry"', '`${process.env.EIDOVA_BASE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")}/registry`')
-  .replace('process.env.BETTER_DESIGN_APP_URL', 'process.env.EIDOVA_BASE_URL')
+  .replace('process.env.BETTER_DESIGN_REGISTRY_URL', '(process.env.EIDOVA_REGISTRY_URL)')
+  .replace('"https://better-design.com/registry"', '`${(process.env.EIDOVA_BASE_URL) ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")}/registry`')
+  .replace('process.env.BETTER_DESIGN_APP_URL', '(process.env.EIDOVA_BASE_URL)')
   .replace('"https://better-design.com"', '(process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")')
-  .replace('export const ICONIFY_API_BASE = "https://api.iconify.design";', 'export const ICONIFY_API_BASE = `${process.env.EIDOVA_BASE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")}/icons`;')
+  .replace('export const ICONIFY_API_BASE = "https://api.iconify.design";', 'export const ICONIFY_API_BASE = `${(process.env.EIDOVA_BASE_URL) ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")}/icons`;')
   ;
   if(file.endsWith('/mcp/tools/shared.ts')) result=replaceExact(result,'return await globalThis.fetch(url, { signal: controller.signal });','return await globalThis.__EIDOVA_PUBLIC_FETCH__(url, { signal: controller.signal });');
   if(file.endsWith('/mcp/selected-icon-handoff.ts')) result=replaceExact(result,'  if (CATALOG_ICON_LIBRARY_ASSIGNMENTS[metadata.id]) return resolveDesignSystemIcons({ id: metadata.id });','  // The independent catalog supplies its own supplemental icon assignment.');

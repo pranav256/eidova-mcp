@@ -7,7 +7,9 @@ COPY vendor ./vendor
 COPY scripts ./scripts
 COPY assets ./assets
 COPY content ./content
-COPY tsconfig.json ./
+COPY tsconfig.json tsup.config.ts ./
+COPY LICENSE NOTICE README.md SECURITY.md CHANGELOG.md ./
+COPY docs ./docs
 RUN npm run build && npm prune --omit=dev
 
 FROM node:24-alpine

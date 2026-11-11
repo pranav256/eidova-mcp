@@ -17,6 +17,10 @@ try {
   const packed=entries[0];
   assert.ok(packed.files.some(file=>file.path==='dist/stdio.js'));
   assert.ok(packed.files.some(file=>file.path==='content/design-families.json'));
+  const bundle=JSON.parse(await readFile(path.join(root,'content/eidova/index.json'),'utf8'));
+  const packedPaths=new Set(packed.files.map(file=>file.path));
+  assert.ok(packedPaths.has('content/eidova/LICENSE'));
+  for(const entry of bundle.entries)for(const file of entry.files)assert.ok(packedPaths.has(`content/eidova/${entry.kind}/${entry.id}/${file.path}`),`Missing bundled file: ${entry.id}/${file.path}`);
   for(const notice of ['LICENSE','NOTICE','assets/LICENSE','assets/TABLER-LICENSE','vendor/upstream/LICENSE'])assert.ok(packed.files.some(file=>file.path===notice),`Missing notice: ${notice}`);
   for(const document of ['README.md','CHANGELOG.md','SECURITY.md','server.json','docs/CLIENTS.md','docs/BENCHMARK.md','docs/DESIGN-FAMILIES.md','docs/DTCG.md','docs/RELEASE-CANDIDATE.md','docs/SOL-IMPLEMENTATION-PLAN.md'])assert.ok(packed.files.some(file=>file.path===document),`Missing release document: ${document}`);
   assert.ok(packed.files.every(file=>!/(^|\/)(\.work|\.eidova|private-captures|\.env|node_modules)(\/|$)/.test(file.path)));
@@ -35,9 +39,12 @@ try {
   const client=new Client({name:'packed-package-client',version:'1'});
   try {
     await client.connect(new StdioClientTransport({command:process.execPath,args:[entry,'--profile','core'],cwd:consumer}));
-    assert.equal((await client.listTools()).tools.length,11);
+    assert.equal((await client.listTools()).tools.length,13);
     assert.ok(!(await client.callTool({name:'find-design-system',arguments:{query:'editorial'}})).isError);
     assert.match(JSON.stringify(await client.readResource({uri:'design://workflow/v1'})),/version 1/);
+    assert.ok(!(await client.callTool({name:'search-resources',arguments:{query:'linear'}})).isError);
+    assert.match(JSON.stringify(await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'}})),/Linear/);
+    assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'})),/Linear/);
   } finally {await client.close();}
   console.log(JSON.stringify({version,files:packed.files.length,packedBytes:packed.size,unpackedBytes:packed.unpackedSize,scope:'tarball install, assets, diagnostics and stdio core from a path containing spaces'}));
 } finally {assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}

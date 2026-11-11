@@ -219,13 +219,13 @@ Local service suite: 89/89 passing. Both production audits report zero vulnerabi
 - [x] Address measured guidance gaps with versioned workflow/first-task examples, whole-entry retrieval, actionable review regressions, provenance and explicit evidence boundaries. Existing original guidance remains editable; no embeddings/vector database added.
 - [x] Prepare `server.json` and npm/registry metadata, changelog, supported-client matrix, security reporting, licensing/provenance notices and concise self-hosting docs. Verify the current official registry schema rather than copying a stale example.
 - [x] Prepare local build/package artifacts and rollback instructions. Coordinate MCP URLs, website build variables/proxy rewrites, install examples and package metadata across both repositories; execution on Docker/Vercel remains untested.
-- [ ] Apply the chosen name only after selection and basic collision checks. Preserve transport routes, registry IDs, old environment variables and saved theme preferences through documented aliases/migration. Existing bearer keys and private data must remain valid.
+- [x] Apply the user's selected Eidova name locally. Preserve transport routes, registry IDs, old environment variables, saved theme preferences, bearer keys and private data through documented compatibility. Collision checks and hosted renaming remain pending.
 - [x] Run final local/preview checks against the candidate and verify final packaged docs/notices/assets with private state excluded.
 - [ ] Run authorized Docker/Vercel staging and release checks, verify package/Registry namespace ownership and hosted core, then coordinate promotion/publication. Production private smoke writes disposable records; use staging first and perform external mutations only within authorized release scope.
 
-Release gate: Phases 0–5 complete, reproducible installs and measured context savings, curated distinguishable families, honest capability documentation, no known blocking regressions, and a concrete rollback path. If the name is still undecided, keep building under Eidova; do not block technical progress or silently pick a permanent brand.
+Release gate: Phases 0–5 complete, reproducible installs and measured context savings, curated distinguishable families, honest capability documentation, no known blocking regressions, and a concrete rollback path. Eidova is the user's selected brand; hosted aliases and namespace ownership still require verification.
 
-Local web acceptance passed: six actual shadcn-installed Vite/Next consumers, 72 states, DTCG tests across all 31 IDs and schema-checked metadata. The final [release report](RELEASE-CANDIDATE.md) and [deployment/rollback guide](DEPLOYMENT.md) form the handoff. Publication/promotion, remote-host claims and replacement-name migration remain unperformed.
+Local web acceptance passed: six actual shadcn-installed Vite/Next consumers, 72 states, DTCG tests across all 31 IDs and schema-checked metadata. The final [release report](RELEASE-CANDIDATE.md) and [deployment/rollback guide](DEPLOYMENT.md) form the handoff. The local Eidova rename is applied; publication/promotion, remote-host claims and hosted renaming remain unperformed.
 
 ## 10. Follow-on roadmap: finish specific capabilities when justified
 

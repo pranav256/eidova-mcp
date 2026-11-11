@@ -2,6 +2,8 @@
 
 Version 0.2.0 is a locally verified candidate; package/Registry publication remains separate work. The API and website are independent repositories/Vercel projects. A Git push can trigger their existing deployment integrations; verify the exact deployed commits and versions. Promote the API before the website: the new website defaults to core, which the previous hosted release does not provide.
 
+The new [Studio team backend](STUDIO.md) is a separate Node 24+ process with persistent SQLite storage. It cannot run in Vercel functions. Its website connection uses `VITE_STUDIO_API_URL` and exact allowed origins; without that setting the production `/studio` page shows setup instructions. Configure EIDOVA_STUDIO_REGISTRATION_KEY and exact allowed origins for remote access. Signup gating, quotas and rate limiting are implemented; production load and operational validation remain outstanding.
+
 ## Local service and website
 
 Use Node 22+ for the MCP; the Vite website requires Node 22.12+. In separate terminals:
@@ -47,6 +49,14 @@ The Node API functions have a 60-second maximum. Link a **private** Vercel Blob 
 | `server.json` remotes | Checked production core URL after it is live |
 
 Keep previous deployment IDs, URL settings and package version before promotion. Retain the same Blob store, capability scheme and state paths. Add host-wide rate/abuse controls separately: the 16-request process cap is local to an instance, not deployment-wide enforcement.
+
+## Eidova hosted rename
+
+The source, package, CLI and local checkout names now use Eidova. Remote GitHub repositories and Vercel projects have not been renamed by this local change; all existing working URLs and `.vercel/project.json` links remain intact. Historical review receipts retain their original names and hashes.
+
+When Vercel access is available, verify and assign `eidova.vercel.app` to the website and `eidova-mcp.vercel.app` to the API. These are proposed hostnames, not verified live endpoints. Rename the existing projects while preserving their IDs, deployment history, Blob store and old aliases. Rename the GitHub repositories to `eidova-website` and `eidova-mcp`, then update Git remotes, `.vercel/project.json` project names, repository metadata and source links.
+
+After the new aliases work, update website build variables and `vercel.json` rewrites, API `EIDOVA_BASE_URL` and `EIDOVA_WEBSITE_URL`, `server.json`, defaults and setup documentation together. Deploy the API before the website and verify health, MCP discovery, catalog and registry URLs. Do not point clients at unassigned hostnames or switch the existing storage prefixes or Docker volume during the rename.
 
 ## Release sequence
 

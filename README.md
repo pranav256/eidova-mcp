@@ -1,6 +1,10 @@
 # Eidova MCP
 
-Design-system selection, real React components, and practical UI review for coding agents. Eight curated families retain all 31 registry IDs. Core exposes 11 typed read-only tools; full keeps 40 public tools and 41 owner tools.
+Design-system selection, real React components, and practical UI review for coding agents. Eight curated families retain all 31 registry IDs. Core exposes 13 typed read-only tools; full keeps 42 public tools and 43 owner tools.
+
+The [Eidova resource library](docs/BUNDLED-RESOURCES.md) adds 152 design references and 169 skill entries with original files, hashes and license notices. Use `search-resources`, then `read-resource` to read manifests and companion files in any tool-capable client. Native MCP resource reads are also supported. The website reads and downloads the same files and copies an agent prompt. Reference packages remain separate from installable Eidova React kits.
+
+The [Studio integration](docs/STUDIO.md) adds an own-backend team workspace, version-checked files, feedback, fourteen opt-in stdio tools, watched file sync, history/restore, presence, sharing and access recovery. `--native-studio` combines an installed native engine's tools and brief resources with Eidova's stdio tools. **Full OpenDesign feature parity is incomplete**: the native runtime is source-only here, and its cloud collaboration has not been replaced. See the [parity matrix](docs/STUDIO-PARITY.md).
 
 **0.2.0 is a release candidate, not a published npm package.** Verify the [website](https://eidova.vercel.app), [full HTTP endpoint](https://eidova-mcp.vercel.app/mcp) and `/mcp/core` against the matching deployed version. Hosted core URLs and new specimens need the coordinated [release](docs/DEPLOYMENT.md); local checks alone do not certify deployment.
 
@@ -54,6 +58,8 @@ Local state defaults to `.eidova/state` under the working directory. Set `EIDOVA
 
 The deterministic core needs no external language model. URL extraction fetches bounded public CSS without rendering pages. Source review requires inline content; spacing measures supplied rendered geometry. [DTCG export](docs/DTCG.md) is a documented 2025.10 typed subset. Reviews apply to their evidence and are not accessibility certification.
 
+Carry the selected theme between agent sessions with its portable **DESIGN.md**. Catalog kits link to `design://systems/<id>/design.md` and a matching HTTP download, containing exact tokens, source CSS hash, component inventory and usage rules. Search explains family fit and tradeoffs and accepts required component names. The site's component viewer offers a selected-theme prompt and document download. [Reference study and scope](docs/DESIGN-STUDY.md).
+
 Hosted AI generation, proprietary inspiration, vendor accounts, native/Shopify install kits, credential administration and trusted dashboard browser receipts remain outside this release. The opt-in [private archive](docs/PRIVATE-ARCHIVE.md) serves an owner's existing saved responses offline; archived files are excluded from distribution.
 
 ## Verify and maintain
@@ -71,6 +77,8 @@ npm run audit:themes
 
 `npm run verify:consumers` uses the local registry and actual shadcn CLI in six disposable Vite/Next consumers. Website checks are in [deployment](docs/DEPLOYMENT.md). Edit `content/library.json` or use the [content importer](docs/CONTENT-LIBRARY.md); restart to load changes.
 
-Read the [API](docs/API.md), [candidate verification](docs/RELEASE-CANDIDATE.md), [implementation status](docs/SOL-IMPLEMENTATION-PLAN.md) and [security policy](SECURITY.md). Eidova remains the working name until a replacement is selected and checked.
+Read the [API](docs/API.md), [candidate verification](docs/RELEASE-CANDIDATE.md), [implementation status](docs/SOL-IMPLEMENTATION-PLAN.md) and [security policy](SECURITY.md). Eidova is the selected name; hosted-domain and package ownership are still unverified.
+
+Configuration uses `EIDOVA_*` settings and the `.eidova/state` directory.
 
 This independent MIT project is unaffiliated with Better Design. Copyright, Tabler's embedded SVG license and Lucide's ISC notice are retained in [NOTICE](NOTICE) and bundled licenses. Supplemental icons use local Lucide; some specialist registry components retain their original Iconify dependencies.

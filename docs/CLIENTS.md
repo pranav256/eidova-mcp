@@ -1,6 +1,6 @@
 # Client setup and verification scope
 
-The candidate supports stateless Streamable HTTP and stdio. Core has 11 read-only tools; full has 40 public tools and adds owner rule mutation with a workspace key. Choose the profile before connecting. Use `http://localhost:3000/mcp/core` or `/mcp` for a local HTTP server.
+The candidate supports stateless Streamable HTTP and stdio. Core has 13 read-only tools; full has 42 public tools and adds owner rule mutation with a workspace key. Choose the profile before connecting. Use `http://localhost:3000/mcp/core` or `/mcp` for a local HTTP server.
 
 The existing hosted `/mcp` is the previous release. The candidate hosted `/mcp/core` in `server.json` must be activated and checked before publication. Configuration formats were checked against official documentation on 2026-11-10. SDK transport and website copy/keyboard tests passed during implementation; **actual client-host walkthroughs and model token traces remain untested**. CLI presence or an example is not a successful host walkthrough.
 

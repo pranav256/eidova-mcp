@@ -3,6 +3,7 @@
 .env*
 .work
 .eidova
+.eidova
 node_modules
 dist
 public
