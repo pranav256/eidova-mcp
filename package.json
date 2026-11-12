@@ -17,6 +17,7 @@
     "NOTICE",
     "server.json",
     "vendor/upstream/LICENSE",
+    "vendor/upstream/provenance.json",
     "docs",
     "CHANGELOG.md",
     "SECURITY.md"
