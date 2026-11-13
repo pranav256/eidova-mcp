@@ -1,0 +1,165 @@
+{
+  "$schema": "https://open-design.ai/schemas/plugin.v1.json",
+  "specVersion": "1.0.0",
+  "name": "example-open-design-homepage",
+  "title": "OpenDesign Homepage",
+  "title_i18n": {
+    "en": "OpenDesign Homepage",
+    "zh-CN": "OpenDesign 主页",
+    "zh-TW": "OpenDesign 主頁",
+    "ja": "OpenDesign ホームページ",
+    "ko": "OpenDesign 홈페이지",
+    "de": "OpenDesign Startseite",
+    "fr": "Page d'accueil OpenDesign",
+    "ru": "Главная страница OpenDesign",
+    "es": "Página principal de OpenDesign",
+    "pt-BR": "Página inicial OpenDesign",
+    "it": "Homepage OpenDesign",
+    "vi": "Trang chủ OpenDesign",
+    "pl": "Strona główna OpenDesign",
+    "id": "Beranda OpenDesign",
+    "nl": "OpenDesign startpagina",
+    "ar": "الصفحة الرئيسية OpenDesign",
+    "tr": "OpenDesign Ana Sayfası",
+    "uk": "Головна сторінка OpenDesign"
+  },
+  "version": "1.0.0",
+  "publishedAt": "2026-07-09T12:42:32Z",
+  "description": "A modified homepage reference from OpenDesign, retaining the original Next.js / React Three Fiber canvas, sticker collage, custom fonts, cursor parallax and scroll-driven motion. This Eidova adaptation removes the former identity artwork, including the hero and footer models, cursor mesh, signature paths, about image and branded work screenshots. Original neutral thumbnails replace the removed screenshots. It is an adapted interactive reference, not a pixel-faithful mirror of the upstream homepage.",
+  "description_i18n": {
+    "en": "A modified homepage reference from OpenDesign, retaining the original Next.js / React Three Fiber canvas, sticker collage, custom fonts, cursor parallax and scroll-driven motion. This Eidova adaptation removes the former identity artwork, including the hero and footer models, cursor mesh, signature paths, about image and branded work screenshots. Original neutral thumbnails replace the removed screenshots. It is an adapted interactive reference, not a pixel-faithful mirror of the upstream homepage.",
+    "zh-CN": "源自 OpenDesign 的修改版主页参考，保留原有 Next.js / React Three Fiber 画布、贴纸拼贴、本地字体、光标视差和滚动动效。Eidova 改编版移除了旧身份图形、首屏及页脚模型、光标网格、签名字形、关于图像和带旧品牌的作品截图，并以原创中性缩略图替代相关截图。这是经过改编的交互参考，不是上游主页的像素级镜像。"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "OpenDesign",
+    "url": "https://github.com/nexu-io"
+  },
+  "homepage": "https://github.com/nexu-io/open-design/tree/main/plugins/_official/examples/open-design-homepage",
+  "tags": [
+    "example",
+    "first-party",
+    "prototype",
+    "marketing",
+    "web",
+    "landing-page",
+    "webgl",
+    "three-js",
+    "react-three-fiber",
+    "3d",
+    "interactive",
+    "hero",
+    "open-design-homepage"
+  ],
+  "compat": {
+    "agentSkills": [
+      {
+        "path": "./SKILL.md"
+      }
+    ]
+  },
+  "od": {
+    "kind": "scenario",
+    "taskKind": "new-generation",
+    "mode": "prototype",
+    "scenario": "marketing",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "./example.html",
+      "poster": "./example.png",
+      "galleryPosterOnly": true
+    },
+    "useCase": {
+      "query": {
+        "en": "Study an adapted Next.js / React Three Fiber marketing page with a sticker collage, custom fonts, cursor parallax and scroll-driven motion. Former identity artwork is removed and the affected work images use original neutral placeholders.",
+        "zh-CN": "研究经过改编的 Next.js / React Three Fiber 营销页面：贴纸拼贴、本地字体、光标视差和滚动动效。旧身份图形已移除，相关作品图像使用原创中性占位图。"
+      },
+      "exampleOutputs": [
+        {
+          "path": "./example.html",
+          "title": "OpenDesign Homepage"
+        }
+      ]
+    },
+    "context": {
+      "skills": [
+        {
+          "path": "./SKILL.md"
+        }
+      ],
+      "designSystem": {
+        "primary": true
+      },
+      "craft": [
+        "pixel-discipline",
+        "typographic-rhythm"
+      ],
+      "assets": [
+        "./example.html",
+        "./assets/_next/static/chunks/1098c2541054fc77.js",
+        "./assets/_next/static/chunks/1552c7742c37f06d.js",
+        "./assets/_next/static/chunks/1ed7a178f7acd3df.js",
+        "./assets/_next/static/chunks/56b0d8f9f2c1e441.js",
+        "./assets/_next/static/chunks/635eb04122aa774f.css",
+        "./assets/_next/static/chunks/7758f29a8aeb1c60.js",
+        "./assets/_next/static/chunks/7cc1924554447827.js",
+        "./assets/_next/static/chunks/83f95f6c165018c5.js",
+        "./assets/_next/static/chunks/8c2d1abc8462562b.js",
+        "./assets/_next/static/chunks/8f06fe72571f37b9.js",
+        "./assets/_next/static/chunks/a6dad97d9634a72d.js",
+        "./assets/_next/static/chunks/d59f7a97fb1c563f.js",
+        "./assets/_next/static/chunks/e553ef8ae208a000.js",
+        "./assets/_next/static/chunks/turbopack-425288158aa66df2.js",
+        "./assets/apple-icon.png",
+        "./assets/bgm.mp3",
+        "./assets/fonts/DepartureMono-Regular.otf",
+        "./assets/fonts/GeistMono[wght].ttf",
+        "./assets/fonts/TikTokSans.ttf",
+        "./assets/icon.svg",
+        "./assets/sticker_img/s_01.webp",
+        "./assets/sticker_img/s_02.webp",
+        "./assets/sticker_img/s_03.webp",
+        "./assets/sticker_img/s_04.webp",
+        "./assets/sticker_img/s_05.webp",
+        "./assets/sticker_img/s_06.webp",
+        "./assets/sticker_img/s_07.webp",
+        "./assets/sticker_img/s_08.webp",
+        "./assets/sticker_img/s_09.webp",
+        "./assets/sticker_img/s_10.webp",
+        "./assets/sticker_img/s_11.webp",
+        "./assets/sticker_img/s_12.webp",
+        "./assets/work/c4.webp",
+        "./assets/work/s01.webp",
+        "./assets/work/s02.webp",
+        "./assets/work/sd01.webp",
+        "./assets/work/sd02.webp",
+        "./assets/work/si.webp",
+        "./assets/work/si02.webp",
+        "./assets/work/tt01.webp",
+        "./assets/work/tt02.webp",
+        "./assets/work/vs01.webp",
+        "./assets/work/vs02.webp",
+        "./assets/work/wasm01.webp",
+        "./assets/work/wasm02.webp",
+        "./assets/work/reference-placeholder.svg",
+        "./example.png"
+      ]
+    },
+    "pipeline": {
+      "stages": [
+        {
+          "id": "generate",
+          "atoms": [
+            "file-write",
+            "live-artifact"
+          ]
+        }
+      ]
+    },
+    "capabilities": [
+      "prompt:inject",
+      "fs:write"
+    ]
+  }
+}
