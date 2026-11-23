@@ -19,14 +19,19 @@ codex mcp add eidova --url http://localhost:3000/mcp
 
 The default `/mcp` profile exposes all 42 tools. Use `/mcp/core` for 13 essentials; reconnect the client after changing the URL. Public catalog, extraction, guidance and reviews need no account or key. [Client setup](docs/CLIENTS.md) covers Codex, Claude Code/Desktop, Cursor and VS Code, with verification scope stated explicitly.
 
-For stdio use an absolute path, independently of your client's working directory:
+For stdio, you can run directly with `npx` or use an absolute path to a local build:
 
 ```sh
+# Run directly with npx
+npx -y eidova-mcp --profile full
+npx -y eidova-mcp doctor
+
+# Or from a local clone
 node /absolute/path/eidova-mcp/dist/stdio.js --profile full
 node /absolute/path/eidova-mcp/dist/stdio.js doctor
 ```
 
-Stdio defaults to full. `--help` and `--version` print CLI information; `doctor` checks bundled assets without credentials or network requests. Before publication, run `npm pack` and install the resulting tarball in your consumer environment. Its installed executable is `eidova-mcp`.
+Stdio defaults to full. `--help` and `--version` print CLI information; `doctor` checks bundled assets without credentials or network requests. In consumer environments, the installed executable is `eidova-mcp`.
 
 ## First useful tasks
 
@@ -79,8 +84,6 @@ npm run audit:themes
 
 `npm run verify:consumers` uses the local registry and actual shadcn CLI in six disposable Vite/Next consumers. Website checks are in [deployment](docs/DEPLOYMENT.md). Edit `content/library.json` or use the [content importer](docs/CONTENT-LIBRARY.md); restart to load changes.
 
-Read the [API](docs/API.md), [release verification](docs/RELEASE-VERIFICATION.md) and [security policy](SECURITY.md). Eidova is the selected name; the GitHub repositories and website alias are assigned; npm/Registry publication remains unverified.
+Read the [API](docs/API.md), [release verification](docs/RELEASE-VERIFICATION.md) and [security policy](SECURITY.md). Configuration uses `EIDOVA_*` environment variables. Local state defaults to `.eidova/state` or `EIDOVA_STATE_DIR`. Branded GitHub and Vercel URLs are live.
 
-Configuration uses `EIDOVA_*` settings and the `.eidova/state` directory.
-
-This independent MIT project is unaffiliated with Better Design. Copyright, Tabler's embedded SVG license and Lucide's ISC notice are retained in [NOTICE](NOTICE) and bundled licenses. Supplemental icons use local Lucide; some specialist registry components retain their original Iconify dependencies.
+This independent open-source project is licensed under the MIT License. Copyright, Tabler's embedded SVG license and Lucide's ISC notice are retained in [NOTICE](NOTICE) and bundled licenses. Supplemental icons use local Lucide; some specialist registry components retain their original Iconify dependencies.
