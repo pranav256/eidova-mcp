@@ -1,12 +1,6 @@
 /.git
 /.work
 /research
-/better-design
-/local_design
-/node_modules
-/tests
-/docs
-/.eidova
 /.eidova
 /.env*
 /vendor/upstream/src

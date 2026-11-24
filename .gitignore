@@ -10,11 +10,7 @@ dist/
 .local-design/
 .venv/
 .work/
-.eidova
 .eidova/
-site/evidence/
-research/
-better-design/
 local_design/
 .env*
 !.env.example

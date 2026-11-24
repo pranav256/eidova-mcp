@@ -103,7 +103,6 @@ async function queued<T>(identity: string, operation: () => Promise<T>): Promise
 export class LocalFileStore implements JsonStore {
   readonly directory: string;
 
-  // Keep the existing state location so a brand rename cannot hide saved workspaces.
   constructor(directory = ".eidova/state") {
     this.directory = resolve(directory);
   }
@@ -232,7 +231,6 @@ export class VercelBlobStore implements JsonStore {
     }
     this.token = token;
     this.transport = options.transport ?? { get: getBlob, put: putBlob };
-    // Existing private Blob documents use this prefix; changing it would strand saved workspaces.
     this.prefix = options.prefix ?? "eidova/state";
     validateKey(this.prefix);
     this.queueIdentity = createHash("sha256").update(token).digest("hex");

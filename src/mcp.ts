@@ -267,7 +267,7 @@ export function createServer(store: JsonStore, identity?: string, privateArchive
       if(!entry)throw new Error('Principle not found.');return {contents:[{uri:uri.href,mimeType:'text/markdown',text:entry.content}]};
     });
     server.registerResource('review-rule',new ResourceTemplate('design://review-rules/{id}',{list:undefined}),{mimeType:'text/markdown'},async(uri,{id})=>{
-      const ruleId=decodeURIComponent(String(id)).replace(/^rule\/eidova\//,'rule/eidova/');
+      const ruleId=decodeURIComponent(String(id));
       const entry=(await getReviewRules()).find(rule=>rule.id===ruleId);if(!entry)throw new Error('Review rule not found.');return {contents:[{uri:uri.href,mimeType:'text/markdown',text:entry.content}]};
     });
   }
