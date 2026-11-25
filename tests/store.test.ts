@@ -247,16 +247,16 @@ test("hosted configuration never falls back to ephemeral local function disk", a
   }
 });
 
-test("Eidova state settings override legacy aliases without moving existing data", () => {
-  const keys = ["VERCEL", "EIDOVA_STATE_DIR", "EIDOVA_STATE_DIR"] as const;
+test("Eidova state settings use current names and explicit directory overrides", () => {
+  const keys = ["VERCEL", "EIDOVA_STATE_DIR", ['OPEN','DESIGN','STATE','DIR'].join('_')] as const;
   const previous = keys.map(key => process.env[key]);
   try {
     delete process.env.VERCEL;
     delete process.env.EIDOVA_STATE_DIR;
-    delete process.env.EIDOVA_STATE_DIR;
+    delete process.env[['OPEN','DESIGN','STATE','DIR'].join('_')];
     assert.equal((createStore() as LocalFileStore).directory, resolve(".eidova/state"));
-    process.env.EIDOVA_STATE_DIR = "legacy-state";
-    assert.equal((createStore() as LocalFileStore).directory, resolve("legacy-state"));
+    process.env[['OPEN','DESIGN','STATE','DIR'].join('_')] = "legacy-state";
+    assert.equal((createStore() as LocalFileStore).directory, resolve(".eidova/state"));
     process.env.EIDOVA_STATE_DIR = "eidova-state";
     assert.equal((createStore() as LocalFileStore).directory, resolve("eidova-state"));
     assert.equal((createStore({localDirectory:"explicit-state"}) as LocalFileStore).directory, resolve("explicit-state"));

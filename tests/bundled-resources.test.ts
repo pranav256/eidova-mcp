@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { bundledEntries, bundledFile, bundledManifest, bundledPreviewFile, findBundledEntry, fileUri, searchResources } from '../src/bundled-resources.js';
@@ -41,13 +42,17 @@ test('the curated library includes distinct templates, plugins and their origina
   assert.equal((await searchResources('infographic','plugins')).matches.every(entry=>entry.kind==='plugins'),true);
 });
 
-test('curation preserves legacy links, shared bytes and the complete licensed craft workflow', async () => {
+test('curation keeps only current resources, shared bytes and the complete licensed craft workflow', async () => {
   const catalog=JSON.parse(await readFile(resourcePath('content/eidova/index.json'),'utf8'));
-  assert.equal(catalog.legacyEntries.length,137);
-  for(const entry of catalog.legacyEntries) {
-    assert.ok(await findBundledEntry(entry.kind,entry.id));
-    assert.ok(!(await bundledEntries()).some(active=>active.kind===entry.kind&&active.id===entry.id));
-    for(const file of entry.files)assert.ok(await bundledFile(entry.kind,entry.id,file.path));
+  assert.ok(!Object.hasOwn(catalog,'legacyEntries'));
+  assert.equal(await findBundledEntry('plugins','design-systems-airbnb'),undefined);
+  assert.equal(await findBundledEntry('skills','ui-ux-pro-max'),undefined);
+  const root=resourcePath('content/eidova');
+  const referenced=new Set(catalog.entries.flatMap((entry:any)=>entry.files.map((file:any)=>file.storagePath??`${entry.sourcePath??entry.kind+'/'+entry.id}/${file.path}`)));
+  const documents=new Set(['index.json','LICENSE','design-systems/README.md','design-templates/AGENTS.md','skills/README.md']);
+  for(const file of await readdir(root,{recursive:true,withFileTypes:true})) if(file.isFile()) {
+    const relative=path.relative(root,path.join(file.parentPath,file.name)).replaceAll('\\','/');
+    assert.ok(referenced.has(relative)||documents.has(relative),`Unreferenced resource: ${relative}`);
   }
   for(const id of ['arc','canva','discord','duolingo','github','huggingface','openai'])assert.ok((await bundledEntries()).some(entry=>entry.kind==='plugins'&&entry.id==='design-systems-'+id));
   const image='assets/hero.png';
@@ -121,6 +126,11 @@ test('core MCP search, manifests, nested files and HTTP downloads expose the sam
     const toolManifest=await readTool(next.arguments.uri);
     assert.ok(toolManifest.files.some((file:{path:string})=>file.path==='tokens.css'));
     assert.match((await readTool('design://eidova/license')).text,/Apache License/);
+    for(const uri of ['design://'+['open','design'].join('-')+'/license','design://'+['open','design'].join('-')+'/design-systems/linear-app']) {
+      assert.equal((await client.callTool({name:'read-resource',arguments:{uri}})).isError,true);
+      await assert.rejects(client.readResource({uri}),/not found/);
+    }
+    assert.equal((await fetch(origin+'/api/resources/plugins/design-systems-airbnb')).status,404);
     const translatedUri='design://eidova/design-systems/airbnb/files/DESIGN-zh.md';
     let offset=0,reassembled='';
     do {const page=await readTool(translatedUri,{offset,limit:1000});reassembled+=page.text;if(page.nextOffset===null)break;assert.ok(page.nextOffset>offset);offset=page.nextOffset;}while(true);

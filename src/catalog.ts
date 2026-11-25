@@ -38,7 +38,7 @@ const tags: Record<string, string> = {
   'editorial-dark': 'editorial expressive dark', 'light-marketplace': 'commerce warm light marketplace',
 };
 
-export const baseUrl = () => ((process.env.EIDOVA_BASE_URL) ??
+export const baseUrl = () => (process.env.EIDOVA_BASE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')).replace(/\/$/, '');
 
 export async function sourceItem(system: string, component: string): Promise<RegistryItem> {
