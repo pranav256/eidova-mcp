@@ -8,5 +8,6 @@
 .consumer-content label { display:block; margin-bottom:0.5rem; }
 .consumer-actions { gap:1rem; flex-wrap:wrap; }
 .consumer-invite { display:grid; gap:1rem; }
+.consumer-invite button[type="submit"] { justify-self:center; }
 @media(prefers-reduced-motion:reduce) { :root[data-consumer] *, :root[data-consumer] *::before, :root[data-consumer] *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; } }
 @media(max-width:640px) { .consumer-shell{display:block;} .consumer-nav{width:100%;} .consumer-content{padding:1.5rem;} }
