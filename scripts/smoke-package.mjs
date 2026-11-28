@@ -56,11 +56,11 @@ try {
   try {
     await client.connect(new StdioClientTransport({command:process.execPath,args:[entry],cwd:consumer}));
     assert.equal((await client.listTools()).tools.length,42);
-    const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',component:['button']}});
-    assert.ok(!kit.isError);const origin=new URL(kit.structuredContent.designContext.url).origin;
+    const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'precision-light',component:['button']}});
+    assert.ok(!kit.isError,JSON.stringify(kit));const origin=new URL(kit.structuredContent.designContext.url).origin;
     assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
     assert.ok(kit.structuredContent.installCommand.includes(origin+'/registry/'));
-    const component=await fetch(origin+'/registry/minimal-light/button.json');assert.equal(component.status,200);assert.ok((await component.json()).files.length>0);
+    const component=await fetch(origin+'/registry/precision-light/button.json');assert.equal(component.status,200);assert.ok((await component.json()).files.length>0);
     assert.ok(!(await client.callTool({name:'find-design-system',arguments:{query:'editorial'}})).isError);
     assert.match(JSON.stringify(await client.readResource({uri:'design://workflow/v1'})),/version 1/);
     assert.ok(!(await client.callTool({name:'search-resources',arguments:{query:'linear'}})).isError);

@@ -23,7 +23,7 @@ try {
   const fresh = await clientFor(keyA);
   assert.ok(asText(await fresh.callTool({name:'get-team-rules',arguments:{}})).includes(marker),'Rules persist across client instances');
   assert.ok(!asText(await bob.callTool({name:'get-team-rules',arguments:{}})).includes(marker),'Rules stay owner-isolated');
-  const created = await alice.callTool({name:'create-design-system',arguments:{prompt:'Release verification theme',baseDesignSystemId:'minimal-light'}});
+  const created = await alice.callTool({name:'create-design-system',arguments:{prompt:'Release verification theme',baseDesignSystemId:'precision-light'}});
   assert.ok(!created.isError);
   const projectId = created.structuredContent?.projectId;
   assert.ok(projectId,'Creation returns a persistent project ID');

@@ -17,7 +17,7 @@ const calls=[
   ['get-review-rules',{category:'all'}],
   ['check-comprehension',{screen:'Eidova landing page',headline:'Good interfaces start with good tools.',body:['Give your coding agent a real design system, practical guidance, and checks it can run before shipping.'],actions:['Copy MCP URL','Browse design systems'],knownTerms:['MCP','UI','React','HTTP','JSON','MIT','Geist']}],
   ['inspect-spacing',{}],
-  ['get-design-system-kit',{designSystemId:'minimal-light',target:'react',component:['button','input','card']}],
+  ['get-design-system-kit',{designSystemId:'precision-light',target:'react',component:['button','input','card']}],
   ['get-capabilities',{}],
   ['search-resources',{query:'linear'}],
   ['check-first-visit',{step:'brief',task:'Find a theme',url:'https://eidova.vercel.app'}],
