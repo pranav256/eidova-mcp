@@ -28,7 +28,7 @@ export const reviewRuleSchema = z.strictObject({
   severity: z.enum(["critical", "serious", "moderate"]),
 });
 
-const normalizeTopic = (value: string) => value.normalize("NFKC").toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+export const normalizeTopic = (value: string) => value.normalize("NFKC").toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
 
 export const contentLibrarySchema = z.strictObject({
   version: z.literal(1),

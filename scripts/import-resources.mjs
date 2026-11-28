@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { curateResources } from './curate-resources.mjs';
+import { curateResources, sha256Hex } from './curate-resources.mjs';
 import { homepagePath, removeStaleHomepageArtwork, transformHomepageArtwork } from './homepage-artwork.mjs';
 
 const revision = 'b4ec310921f49ae512de1f0a1f3a4e7ce3d05f2f';
@@ -20,7 +19,6 @@ const paths = git('ls-files', '-z', '--', ...roots).split('\0').filter(Boolean).
 const entries = [];
 const files = new Map();
 const excludedFiles = [];
-const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 for (const name of paths) {
   if (name.endsWith('/.gitignore')) {excludedFiles.push({path:name,reason:'Repository ignore rules; npm excludes this control file.'});continue;}
   assert.ok(!name.split('/').some(part => !part || part === '..' || part === '.') && !name.includes('\\'), `Unsafe path: ${name}`);
@@ -75,7 +73,7 @@ function addEntry(kind, id, sourcePath, entrypoint, metadata = {}, packageFiles 
     files: packageFiles.map(file => {
       const bytes = files.get(file), extension = path.extname(file).toLowerCase();
       const binary = ['.png','.jpg','.jpeg','.gif','.webp','.mp4','.mp3','.woff2','.ttf','.otf','.glb','.gz'].includes(extension) || bytes.includes(0) || !bytes.equals(Buffer.from(bytes.toString('utf8')));
-      return {path:file.slice(prefix.length),bytes:bytes.length,sha256:hash(bytes),binary,mimeType:mimeTypes[extension] || (binary ? 'application/octet-stream' : 'text/plain')};
+      return {path:file.slice(prefix.length),bytes:bytes.length,sha256:sha256Hex(bytes),binary,mimeType:mimeTypes[extension] || (binary ? 'application/octet-stream' : 'text/plain')};
     }),
   });
 }

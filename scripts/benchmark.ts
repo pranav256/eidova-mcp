@@ -19,10 +19,10 @@ const fixtures: {task:string; calls:Call[]}[] = [
 ];
 const bytes = (value:unknown) => Buffer.byteLength(JSON.stringify(value),'utf8');
 const directory = await mkdtemp(path.join(os.tmpdir(),'eidova-benchmark-'));
-const report:Record<string,unknown> = {node:process.version,platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model,measurement:'compact JSON UTF-8 wire bytes; not model tokens or client traces',tasks:[],coreTasks:[]};
+const report:Record<string,unknown> = {node:process.version,platform:process.platform,arch:process.arch,cpu:os.cpus()[0]?.model,measurement:'compact JSON UTF-8 wire bytes; not model tokens or client traces',tasks:[]};
 try {
-  for (const [owner,profile,label] of [[undefined,'full','public'],['benchmark-owner','full','owner'],[undefined,'core','core']] as const) {
-    const server=createServer(new LocalFileStore(directory),owner,undefined,profile);
+  for (const [owner,label] of [[undefined,'public'],['benchmark-owner','owner']] as const) {
+    const server=createServer(new LocalFileStore(directory),owner);
     const client=new Client({name:'benchmark',version:'1'});
     const [a,b]=InMemoryTransport.createLinkedPair();
     const start=performance.now();
@@ -31,7 +31,7 @@ try {
       const discovery=await client.listTools();
       const entry={tools:discovery.tools.length,manifestBytes:bytes(discovery),instructionsBytes:Buffer.byteLength(client.getInstructions()??''),connectMs:Math.round((performance.now()-start)*100)/100};
       report[label]=entry;
-      if(process.argv.includes('--check'))assert.ok(entry.manifestBytes<=(profile==='core'?32:70)*1024);
+      if(process.argv.includes('--check'))assert.ok(entry.manifestBytes<=70*1024);
       for (const fixture of fixtures.filter(f=>Boolean(owner)===(f.task==='owner-rules'))) {
         const calls=[];
         for (const call of fixture.calls) {
@@ -43,7 +43,7 @@ try {
           if(process.argv.includes('--check')&&call.name==='get-design-system-kit'&&call.arguments.component)assert.ok(Array.isArray((result.structuredContent as Record<string,unknown>|undefined)?.componentFiles),'Explicit source retrieval must retain the requested files.');
           calls.push({tool:call.name,requestBytes:bytes({name:call.name,arguments:call.arguments}),responseBytes:bytes(result),isError:Boolean(result.isError),expectedError:Boolean(call.error),ms:Math.round((performance.now()-started)*100)/100});
         }
-        ((label==='core'?report.coreTasks:report.tasks) as unknown[]).push({task:fixture.task,calls,totalBytes:entry.manifestBytes+entry.instructionsBytes+calls.reduce((sum,c)=>sum+c.requestBytes+c.responseBytes,0)});
+        (report.tasks as unknown[]).push({task:fixture.task,calls,totalBytes:entry.manifestBytes+entry.instructionsBytes+calls.reduce((sum,c)=>sum+c.requestBytes+c.responseBytes,0)});
       }
       if (label==='public') {
         for (const [name,args,key] of [
@@ -62,7 +62,6 @@ try {
     } finally {await client.close();await server.close();}
   }
   assert.equal((report.tasks as unknown[]).length,6);
-  assert.equal((report.coreTasks as unknown[]).length,5);
   if(process.argv.includes('--check')) {
     const baseline=JSON.parse(await readFile(new URL('../docs/BENCHMARK-BASELINE.json',import.meta.url),'utf8')) as {tasks:{task:string;totalBytes:number}[]};
     for(const task of report.tasks as {task:string;totalBytes:number}[])assert.ok(task.totalBytes<=baseline.tasks.find(original=>original.task===task.task)!.totalBytes*.5,task.task+': workflow byte reduction must reach 50%.');

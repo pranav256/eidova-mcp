@@ -33,23 +33,21 @@ try {
   assert.equal(review.coverage.capturedStates,18);assert.equal(report.visual.screenshots.length,18);
   assert.equal(report.geometry.scope,'DOM geometry findings only');assert.ok(report.visual.unverified.length);
   assert.ok(capture.states.filter((state:any)=>state.name.includes('details-open')).every((state:any)=>state.elements.some((element:any)=>element.label==='Details')));
-  for(const profile of ['core','full'] as const) {
-    const server=createMcpServer(new LocalFileStore(directory),undefined,undefined,profile);
-    const client=new Client({name:'browser-contract',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
-    try {
-      await server.connect(b);await client.connect(a);
-      const source=await client.callTool({name:'review-ui-code',arguments:{files:[{path:'browser-review.html',content:html.toString()}]}});
-      assert.ok(!source.isError);assert.equal((source.structuredContent as any).evidence,'supplied-source');
-      assert.equal((source.structuredContent as any).findings.filter((finding:any)=>finding.ruleId.startsWith('wcag/')).length,0);
-      assert.ok((source.structuredContent as any).unverified.length);
-      const response=await client.callTool({name:'inspect-spacing',arguments:capture});
-      assert.ok(!response.isError,JSON.stringify(response));
-      const result=response.structuredContent as any;
-      assert.equal(result.status,'completed');assert.equal(result.coverage.complete,true);assert.deepEqual(result.missingWidths,[]);
-      assert.ok(result.unverified.length);
-      console.log(JSON.stringify({profile,captures:18,coverage:result.coverage.complete,geometryFindings:result.summary,unverified:result.unverified}));
-    } finally {await client.close();await server.close();}
-  }
+  const server=createMcpServer(new LocalFileStore(directory));
+  const client=new Client({name:'browser-contract',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
+  try {
+    await server.connect(b);await client.connect(a);
+    const source=await client.callTool({name:'review-ui-code',arguments:{files:[{path:'browser-review.html',content:html.toString()}]}});
+    assert.ok(!source.isError);assert.equal((source.structuredContent as any).evidence,'supplied-source');
+    assert.equal((source.structuredContent as any).findings.filter((finding:any)=>finding.ruleId.startsWith('wcag/')).length,0);
+    assert.ok((source.structuredContent as any).unverified.length);
+    const response=await client.callTool({name:'inspect-spacing',arguments:capture});
+    assert.ok(!response.isError,JSON.stringify(response));
+    const result=response.structuredContent as any;
+    assert.equal(result.status,'completed');assert.equal(result.coverage.complete,true);assert.deepEqual(result.missingWidths,[]);
+    assert.ok(result.unverified.length);
+    console.log(JSON.stringify({captures:18,coverage:result.coverage.complete,geometryFindings:result.summary,unverified:result.unverified}));
+  } finally {await client.close();await server.close();}
 } finally {
   listener.close();await once(listener,'close');
   await rm(directory,{recursive:true,force:true});

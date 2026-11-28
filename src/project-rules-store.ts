@@ -1,6 +1,7 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import type { JsonStore } from './store.js';
 import { PROJECT_RULE_MAX_BYTES, TEAM_RULES_MAX_BYTES, PROJECT_RULE_NAME_MAX_CHARS, PROJECT_RULES_MAX_PER_PROJECT, projectRuleKindValues } from './schema.js';
+import { sha256Hex } from './hash.js';
 
 export type ProjectRuleKind = typeof projectRuleKindValues[number];
 export type ProjectRuleInput = { kind?: ProjectRuleKind; screen?: string; part?: string; markdown: string };
@@ -13,8 +14,6 @@ type RuleReference = { slot: string; revision: string; digest: string };
 type RuleManifest = { owner: string; records: RuleReference[] };
 type RuleRevision = { owner: string; entry: ProjectRuleEntry };
 class RuleRefused extends Error {}
-const digest = (value: string) => createHash('sha256').update(value).digest('hex');
-
 function normalizeName(value?: string): string {
   if (value !== undefined && typeof value !== 'string') throw new TypeError('A screen or part name must be text.');
   const name = (value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -89,7 +88,7 @@ export class ProjectRulesStore {
         const revision = await this.store.get<RuleRevision>(this.revisionKey(projectId, reference.revision));
         if (!revision || revision.owner !== owner) throw new Error('A saved project rule could not be read.');
         const entry = ruleEntry(revision.entry);
-        if (digest(JSON.stringify([entry.kind, entry.screen, entry.part])) !== reference.slot || digest(entry.markdown) !== reference.digest) throw new Error('A saved project rule does not match its manifest.');
+        if (sha256Hex(JSON.stringify([entry.kind, entry.screen, entry.part])) !== reference.slot || sha256Hex(entry.markdown) !== reference.digest) throw new Error('A saved project rule does not match its manifest.');
         return entry;
       }));
       entries.push(...batch);
@@ -102,8 +101,8 @@ export class ProjectRulesStore {
     const owner = await this.owned(projectId);
     if (typeof replaceExisting !== 'boolean') throw new TypeError('replaceExisting must be a boolean.');
     const entry = ruleEntry(input);
-    const slot = digest(JSON.stringify([entry.kind, entry.screen, entry.part]));
-    const textDigest = digest(entry.markdown);
+    const slot = sha256Hex(JSON.stringify([entry.kind, entry.screen, entry.part]));
+    const textDigest = sha256Hex(entry.markdown);
     const key = this.manifestKey(projectId);
     const current = await this.store.get<RuleManifest>(key);
     if (current && current.owner !== owner) throw new Error('Project not found in this workspace.');

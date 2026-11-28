@@ -13,7 +13,7 @@ const output = path.resolve(process.argv[2] || '.work/showcase/review');
 await mkdir(output, { recursive: true });
 const save = (name, data) => writeFile(path.join(output, name + '.json'), JSON.stringify(data, null, 2));
 const client = new Client({ name: 'eidova-showcase-review', version: '1' });
-await client.connect(new StreamableHTTPClientTransport(new URL(process.env.MCP_REVIEW_URL || 'http://127.0.0.1:3411/mcp/full')));
+await client.connect(new StreamableHTTPClientTransport(new URL(process.env.MCP_REVIEW_URL || 'http://127.0.0.1:3411/mcp')));
 const calls = [];
 async function call(name, args) {
   const result = await client.callTool({ name, arguments: args });

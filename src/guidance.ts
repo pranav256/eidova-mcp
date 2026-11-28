@@ -4,40 +4,14 @@
  * Retrieval is local lexical ranking; no model, telemetry or network is used.
  */
 
-import { loadContentLibrary } from './content-library.js';
+import { loadContentLibrary, normalizeTopic, type ContentPrinciple, type ContentReviewRule } from './content-library.js';
 import { resourcePath } from './resources.js';
 
-export type PrincipleArea =
-  | "ui" | "ux" | "react-native" | "swiftui" | "three-js"
-  | "shopify" | "sales" | "motion" | "widget" | "illustration";
-
-export interface Principle {
-  id: string;
-  title: string;
-  content: string;
-  area: PrincipleArea;
-  topic: string;
-  aliases: string[];
-  sourceFile: string;
-  chunkType: "parent";
-}
-
-export interface PrincipleListItem {
-  id: string;
-  title: string;
-  topic: string;
-  aliases: string[];
-}
-
+export type Principle = ContentPrinciple;
+export type PrincipleArea = Principle['area'];
+export type PrincipleListItem = Pick<Principle, 'id' | 'title' | 'topic' | 'aliases'>;
 export interface PrincipleSearchResult extends Principle { matchScore: number }
-export type ReviewCategory = "accessibility" | "visual-design" | "animation" | "content" | "comprehension" | "ai-features" | "coverage-gaps";
-export interface ReviewRule {
-  id: string;
-  title: string;
-  content: string;
-  category: ReviewCategory;
-  severity: "critical" | "serious" | "moderate";
-}
+export type ReviewRule = ContentReviewRule;
 
 export const GUIDANCE_PROVENANCE = {
   author: "Eidova contributors and authorized library owners",
@@ -56,7 +30,6 @@ const reviewCorpus: ReviewRule[] = library.reviewRules;
 export const principles: readonly Principle[] = Object.freeze(corpus.map(entry => Object.freeze({ ...entry, aliases: Object.freeze([...entry.aliases]) as unknown as string[] })));
 export const reviewRules: readonly ReviewRule[] = Object.freeze(reviewCorpus.map(entry => Object.freeze({ ...entry })));
 
-const normalize = (value: string): string => value.normalize("NFKC").toLowerCase().trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
 const stopWords = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "how", "i", "in", "is", "it", "of", "on", "or", "the", "this", "to", "use", "with"]);
 const terms = (value: string): string[] => [...new Set(value.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(term => !stopWords.has(term));
 const safeLimit = (limit: number): number => Number.isFinite(limit) ? Math.min(50, Math.max(0, Math.floor(limit))) : 5;
@@ -67,12 +40,12 @@ export async function listPrinciples(area?: PrincipleArea): Promise<PrincipleLis
 }
 
 export async function getPrincipleByTopic(topic: string, area?: PrincipleArea): Promise<Principle | null> {
-  const wanted = normalize(topic);
+  const wanted = normalizeTopic(topic);
   if (!wanted) return null;
   const candidates = principles.filter(entry => !area || entry.area === area);
-  const exact = candidates.find(entry => normalize(entry.topic) === wanted || normalize(entry.id) === wanted);
+  const exact = candidates.find(entry => normalizeTopic(entry.topic) === wanted || normalizeTopic(entry.id) === wanted);
   if (exact) return copy(exact);
-  const matches = candidates.filter(entry => entry.aliases.some(alias => normalize(alias) === wanted));
+  const matches = candidates.filter(entry => entry.aliases.some(alias => normalizeTopic(alias) === wanted));
   // Ambiguous aliases without an area must not silently select another domain.
   return matches.length === 1 ? copy(matches[0]) : null;
 }
@@ -80,12 +53,12 @@ export async function getPrincipleByTopic(topic: string, area?: PrincipleArea): 
 export async function searchPrinciples(query: string, limit = 5, area?: PrincipleArea): Promise<PrincipleSearchResult[]> {
   const queryTerms = terms(query);
   if (!queryTerms.length || !safeLimit(limit)) return [];
-  const normalizedQuery = normalize(query);
+  const normalizedQuery = normalizeTopic(query);
   const scored = principles.filter(entry => !area || entry.area === area).map(entry => {
     const title = new Set(terms(`${entry.topic} ${entry.title}`));
     const aliases = new Set(terms(entry.aliases.join(" ")));
     const body = new Set(terms(entry.content));
-    const exact = [entry.topic, ...entry.aliases].some(value => normalize(value) === normalizedQuery);
+    const exact = [entry.topic, ...entry.aliases].some(value => normalizeTopic(value) === normalizedQuery);
     let hitCount = 0;
     let weighted = 0;
     for (const term of queryTerms) {

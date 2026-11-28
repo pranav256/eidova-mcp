@@ -17,9 +17,8 @@ if (['review-browser', 'preview-install', 'diff-tokens'].includes(command)) {
     process.exitCode = 1;
   }
 } else {
-const {values,positionals}=parseArgs({args: argv, options:{profile:{type:'string',default:'core'},help:{type:'boolean'},version:{type:'boolean'}},allowPositionals:true});
-if(!['full','core'].includes(values.profile!)){process.stderr.write('Use --profile full or --profile core. Run --help for examples.\n');process.exit(1);}
-if(values.help){process.stdout.write('Eidova MCP\nUsage: eidova-mcp [--profile core|full]\n       eidova-mcp doctor | --version\n       eidova-mcp review-browser <loopback-url> [--output <directory>] [--ready-selector <selector>] [--states <states.json>]\n       eidova-mcp preview-install <theme> <inventory.json> <component>...\n       eidova-mcp diff-tokens <before.css|json> <after.css|json>\nCore is the default. Use --profile full for specialist tools and owner features. Public catalog and reviews need no key.\n');process.exit(0);}
+const {values,positionals}=parseArgs({args: argv, options:{help:{type:'boolean'},version:{type:'boolean'}},allowPositionals:true});
+if(values.help){process.stdout.write('Eidova MCP\nUsage: eidova-mcp\n       eidova-mcp doctor | --version\n       eidova-mcp review-browser <loopback-url> [--output <directory>] [--ready-selector <selector>] [--states <states.json>]\n       eidova-mcp preview-install <theme> <inventory.json> <component>...\n       eidova-mcp diff-tokens <before.css|json> <after.css|json>\nAll tools are included. Public catalog and reviews need no key. Hosted private state requires a workspace key; stdio keeps state local by default.\n');process.exit(0);}
 if(values.version){process.stdout.write('0.2.0\n');process.exit(0);}
 if(positionals[0]==='doctor'&&positionals.length===1){
   try{
@@ -53,6 +52,6 @@ const {workspaceId}=await import('./provider.js');
 const {loadPrivateArchive}=await import('./private-archive.js');
 const archiveDirectory=process.env.EIDOVA_PRIVATE_ARCHIVE;
 const archive=archiveDirectory ? await loadPrivateArchive(archiveDirectory) : undefined;
-const server=createServer(createStore(),workspaceId(process.env.EIDOVA_WORKSPACE_KEY,true),archive,values.profile as 'core'|'full');
+const server=createServer(createStore(),workspaceId(process.env.EIDOVA_WORKSPACE_KEY,true),archive);
 await server.connect(new StdioServerTransport());
 }

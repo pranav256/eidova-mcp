@@ -63,12 +63,12 @@ Inspect screenshots, test keyboard activation and complete the task, including r
 
 ## Kits, tools and recovery
 
-Core exposes 13 public tools; Full exposes 41. `find-icons` and `get-icon-files`
-are optional Full tools. Reconnect at `/mcp/full` to use them. Core preserves embedded
-icons, uses text labels and omits additional decorative icons. Kits include
-`requiredTools` and profile-qualified `optionalTools` with a fallback. Extraction
-works in both profiles; storing extracted tokens as a theme needs Full and an owner
-workspace. Core callers can save extracted CSS in their own project.
+The complete interface exposes 41 public HTTP tools, or 42 with an owner workspace;
+local stdio includes all 42. `find-icons` and `get-icon-files` are included. Preserve
+embedded icons and use text labels when extra icons are unnecessary. Kits include
+`requiredTools` and `optionalTools` with a fallback. Extraction needs no key; storing
+extracted tokens as a hosted theme needs an owner workspace. Local stdio state is
+available by default, and callers can also save extracted CSS in their own project.
 
 HTML handoffs lead with setup; CSS, examples and mandatory policies stay in structured
 fields. Use `detail: "full"` for complete prose. Resource errors point developers
@@ -85,13 +85,14 @@ npm run verify:browser-review
 ```
 
 The quality gate writes `review-quality.tap`. CI retains that artifact for each
-Node/OS job and the browser flow log from Ubuntu. It exercises both exposed profiles,
+Node/OS job and the browser flow log from Ubuntu. It exercises the complete interface,
 source locations/fixes, clean counterparts, incomplete evidence, tool references,
 schemas and resource recovery. The browser flow reviews the source, captures 18
 width/appearance/state combinations, then submits the generated input unchanged to
-both profiles. It does not hand-edit rectangles.
+the MCP interface. It does not hand-edit rectangles.
 
-Measured locally on Node 24 / Windows / Edge, 25 November 2026:
+Historical measurements from Node 24 / Windows / Edge, 25 November 2026, before the
+interface was unified:
 
 | Profile | Discovered public tools | Expected fixture detections | Missed | Clean fixture false positives |
 | --- | --- | --- | --- | --- |

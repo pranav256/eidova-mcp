@@ -9,10 +9,10 @@ import {createServer} from '../src/mcp.js';
 import {LocalFileStore} from '../src/store.js';
 import {workflowNote} from '../src/tool-descriptions.js';
 
-test('source accessibility handles native labels, dynamic components and inline pairs across profiles',async()=>{
-  for(const profile of ['core','full'] as const) {
+test('source accessibility handles native labels, dynamic components and inline pairs for public and owner connections',async()=>{
+  for(const identity of [undefined,'review-owner'] as const) {
     const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-source-edges-'));
-    const server=createServer(new LocalFileStore(directory),undefined,undefined,profile);
+    const server=createServer(new LocalFileStore(directory),identity);
     const client=new Client({name:'source-edges',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
     try {
       await server.connect(b);await client.connect(a);
@@ -46,7 +46,7 @@ test('source accessibility handles native labels, dynamic components and inline 
 <div role="button" tabIndex={-1} onClick={open}>Open</div>
 <p style={{color:'#eee',backgroundColor:'#fff'}}>Unreadable</p>
 </>`);
-      for(const [rule,line] of [['wcag/control-name',2],['wcag/control-name',3],['wcag/keyboard-target',4],['wcag/explicit-contrast',5]])assert.ok(bad.findings.some((finding:any)=>finding.ruleId===rule&&finding.line===line),`${profile} ${rule} line ${line}`);
+      for(const [rule,line] of [['wcag/control-name',2],['wcag/control-name',3],['wcag/keyboard-target',4],['wcag/explicit-contrast',5]])assert.ok(bad.findings.some((finding:any)=>finding.ruleId===rule&&finding.line===line),`${identity??'public'} ${rule} line ${line}`);
       const html=await review('<p style="color:#eee;background-color:#fff">Unreadable</p>','inline.html');
       assert.ok(html.findings.some((finding:any)=>finding.ruleId==='wcag/explicit-contrast'&&finding.line===1));
       const skipped=await review('{}','unsupported.json');
@@ -57,7 +57,7 @@ test('source accessibility handles native labels, dynamic components and inline 
 
 test('built MCP review retains reference mode, auto-margin evidence and authored CSS',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-review-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,'full');
+  const server=createServer(new LocalFileStore(directory));
   const client=new Client({name:'review-regressions',version:'1'});
   const[a,b]=InMemoryTransport.createLinkedPair();
   try {
@@ -109,7 +109,7 @@ test('built MCP review retains reference mode, auto-margin evidence and authored
   }
 });
 
-test('source-review fixtures report names, labels, keyboard targets and explicit contrast without clean-fixture false positives in both profiles',async(t)=>{
+test('source-review fixtures report names, labels, keyboard targets and explicit contrast without clean-fixture false positives for public and owner connections',async(t)=>{
   const source=async(name:string)=>readFile(new URL(`../fixtures/${name}`,import.meta.url),'utf8');
   const broken=await Promise.all(['review-ui-negative.tsx','review-ui-negative.css'].map(async name=>({path:name,content:await source(name)})));
   const clean=await Promise.all(['review-ui-clean.tsx','review-ui-clean.css'].map(async name=>({path:name,content:await source(name)})));
@@ -119,9 +119,9 @@ test('source-review fixtures report names, labels, keyboard targets and explicit
     ['wcag/keyboard-target',5,/Use a <button>|keyboard handling/],
     ['wcag/explicit-contrast',2,/4\.5:1 contrast ratio|foreground\/background token pair/],
   ] as const;
-  for(const profile of ['core','full'] as const) {
+  for(const identity of [undefined,'review-owner'] as const) {
     const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-source-fixture-'));
-    const server=createServer(new LocalFileStore(directory),undefined,undefined,profile);
+    const server=createServer(new LocalFileStore(directory),identity);
     const client=new Client({name:'source-fixture-contract',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
     try {
       await server.connect(b);await client.connect(a);
@@ -131,34 +131,34 @@ test('source-review fixtures report names, labels, keyboard targets and explicit
       const report=String((negative.content as {text:string}[])[0].text);
       for(const [rule,line,fix] of expected) {
         const match=report.match(new RegExp(`\\x60${rule}\\x60 line (\\d+)`));
-        assert.equal(Number(match?.[1]),line,`${profile}: ${rule} line`);
-        assert.match(report,fix,`${profile}: ${rule} fix`);
+        assert.equal(Number(match?.[1]),line,`${identity??'public'}: ${rule} line`);
+        assert.match(report,fix,`${identity??'public'}: ${rule} fix`);
       }
       assert.match(report,/Unverified: rendered\/computed colors and contrast/);
       const positive=await client.callTool({name:'review-ui-code',arguments:{files:clean}});
       const cleanReport=String((positive.content as {text:string}[])[0].text);
-      for(const [rule] of expected)assert.doesNotMatch(cleanReport,new RegExp(rule),`${profile}: false positive ${rule}`);
+      for(const [rule] of expected)assert.doesNotMatch(cleanReport,new RegExp(rule),`${identity??'public'}: false positive ${rule}`);
       assert.match(cleanReport,/No deterministic issues found in the supplied source/);
       assert.match(cleanReport,/Unverified: rendered\/computed colors and contrast/);
       const html=await client.callTool({name:'review-ui-code',arguments:{files:[{path:'broken.html',content:await source('review-ui-negative.html')}] }});
       const htmlFindings=(html.structuredContent as {findings:Array<{ruleId:string;line:number;file:string;fix:string}>}).findings;
       for(const [rule,line] of [['wcag/control-name',11],['wcag/control-label',12],['wcag/keyboard-target',13],['wcag/explicit-contrast',6]] as const) {
         const finding=htmlFindings.find(finding=>finding.ruleId===rule);
-        assert.equal(finding?.line,line,profile+' HTML '+rule);
+        assert.equal(finding?.line,line,(identity??'public')+' HTML '+rule);
         assert.equal(finding?.file,'broken.html');assert.ok(finding?.fix);
       }
       const cleanHtml=await client.callTool({name:'review-ui-code',arguments:{files:[{path:'clean.html',content:await source('review-ui-clean.html')}]}});
       assert.equal((cleanHtml.structuredContent as any).summary.total,0,JSON.stringify(cleanHtml));
       assert.equal((cleanHtml.structuredContent as any).evidence,'supplied-source');
       assert.ok((cleanHtml.structuredContent as any).unverified.length>0);
-      t.diagnostic(JSON.stringify({profile,toolCoverage:tools.length,expectedSourceDetections:8,missedFindings:0,cleanFixtureFalsePositives:0,locationAndFixChecks:8,unverifiedEvidence:true}));
+      t.diagnostic(JSON.stringify({privateWorkspace:Boolean(identity),toolCoverage:tools.length,expectedSourceDetections:8,missedFindings:0,cleanFixtureFalsePositives:0,locationAndFixChecks:8,unverifiedEvidence:true}));
     } finally {await client.close();await server.close();await rm(directory,{recursive:true,force:true});}
   }
 });
 
-for(const profile of ['core','full'] as const) test(profile+' spacing results withhold scores until required widths and states are covered',async()=>{
+for(const identity of [undefined,'review-owner'] as const) test((identity?'owner':'public')+' spacing results withhold scores until required widths and states are covered',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-spacing-contract-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,profile);
+  const server=createServer(new LocalFileStore(directory),identity);
   const client=new Client({name:'spacing-contract',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
   const state=(width:number,size=48)=>({name:`${width}px`,viewport:{width,height:900},elements:[{id:'close',tag:'button',label:'Close',interactive:true,rect:{x:20,y:20,width:size,height:size}}]});
   try {
@@ -188,10 +188,10 @@ for(const profile of ['core','full'] as const) test(profile+' spacing results wi
   } finally {await client.close();await server.close();await rm(directory,{recursive:true,force:true});}
 });
 
-test('kit/resource flows advertise working profile tools, concise HTML setup and recovery hints',async()=>{
-  for(const profile of ['core','full'] as const) {
+test('kit/resource flows advertise available tools, concise HTML setup and recovery hints',async()=>{
+  for(const identity of [undefined,'review-owner'] as const) {
     const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-kit-contract-'));
-    const server=createServer(new LocalFileStore(directory),profile==='full'?'kit-contract-owner':undefined,undefined,profile);
+    const server=createServer(new LocalFileStore(directory),identity);
     const client=new Client({name:'kit-resource-contract',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
     try {
       await server.connect(b);await client.connect(a);
@@ -204,17 +204,17 @@ test('kit/resource flows advertise working profile tools, concise HTML setup and
       const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'html',designSystemId:match.id}});
       assert.ok(!kit.isError,JSON.stringify(kit));
       const data=kit.structuredContent as Record<string,any>;
-      for(const required of data.requiredTools as string[])assert.ok(names.has(required),`${profile} kit requires missing tool ${required}`);
+      for(const required of data.requiredTools as string[])assert.ok(names.has(required),`${identity??'public'} kit requires missing tool ${required}`);
       assert.equal(typeof data.componentCss,'string');
       assert.match(data.componentExampleHtml,/class=["'][^"']*\bds\b/);
       assert.match(data.componentCss,/\.ds-[a-z-]+/);
       assert.match(data.buildInstructions,/Required: paste tokensCss and componentCss verbatim/);
       assert.ok((String((kit.content as {text:string}[])[0].text)).length<String(JSON.stringify(data)).length);
-      const icons=(data.optionalTools as Array<{name:string;profile:string;fallback:string}>).find(item=>item.name==='find-icons')!;
-      assert.equal(icons.profile,'full');assert.match(icons.fallback,/lucide-react|omit/);assert.equal(names.has(icons.name),profile==='full');
+      const icons=(data.optionalTools as Array<{name:string;fallback:string}>).find(item=>item.name==='find-icons')!;
+      assert.equal(Object.hasOwn(icons,'profile'),false);assert.match(icons.fallback,/lucide-react|omit/);assert.equal(names.has(icons.name),true);
       const capabilityResult=await client.callTool({name:'get-capabilities',arguments:{}});
       const capabilities=JSON.parse((capabilityResult.content as {text:string}[])[0].text);
-      assert.equal(capabilities.iconSearch.profile,'full');assert.equal(capabilities.tools.includes('find-icons'),profile==='full');
+      assert.equal(Object.hasOwn(capabilities.iconSearch,'profile'),false);assert.equal(capabilities.tools.includes('find-icons'),true);
       const extracted=await client.callTool({name:'extract-design-system',arguments:{css:':root { --primary: #123456; --radius: 8px; }'}});
       assert.ok(!extracted.isError);assert.match((extracted.structuredContent as any).tokensCss,/--primary:/);
       for(const detail of ['summary','full']) for(const target of ['html','react']) {
@@ -224,7 +224,7 @@ test('kit/resource flows advertise working profile tools, concise HTML setup and
         const references=[...new Set(JSON.stringify(output).match(/\b(?:find|get|review|inspect|check|extract|read|create|set|finalize)-[a-z]+(?:-[a-z]+)*/g)??[])];
         for(const name of references) {
           if(names.has(name))continue;
-          assert.ok(output.optionalTools.some((tool:any)=>tool.name===name&&tool.profile==='full'&&tool.fallback),`${profile}/${target}/${detail}: unqualified missing tool ${name}`);
+          assert.ok(output.optionalTools.some((tool:any)=>tool.name===name&&tool.fallback),`${identity??'public'}/${target}/${detail}: unqualified missing tool ${name}`);
         }
         if(target==='html') {
           const css=output.componentCss as string;
@@ -240,7 +240,7 @@ test('kit/resource flows advertise working profile tools, concise HTML setup and
       const resourceUri=(resources.structuredContent as any)?.matches?.[0]?.uri ?? JSON.parse(String((resources.content as {text:string}[])[0].text)).matches[0].uri;
       const manifest=await client.callTool({name:'read-resource',arguments:{uri:resourceUri}});
       assert.ok(!manifest.isError);assert.match(String((manifest.content as {text:string}[])[0].text),/tokens\.css/);
-      if(profile==='full') {
+      if(identity) {
         const extracted=await client.callTool({name:'extract-design-system',arguments:{css:':root { --primary: #123456; --radius: 8px; }'}});
         const tokensCss=(extracted.structuredContent as {tokensCss:string}).tokensCss;assert.match(tokensCss,/--primary:\s*oklch/);assert.match(tokensCss,/--radius:\s*8px/);
         const created=await client.callTool({name:'create-design-system',arguments:{prompt:'Extracted-token contract kit',brandCss:tokensCss}});
@@ -249,7 +249,7 @@ test('kit/resource flows advertise working profile tools, concise HTML setup and
         const generated=await client.callTool({name:'get-design-system-kit',arguments:{target:'html',projectId}});
         assert.ok(!generated.isError,JSON.stringify(generated));assert.match((generated.structuredContent as {tokensCss:string}).tokensCss,/--primary:\s*oklch/);
       }
-      if(profile==='core') {
+      if(!identity) {
         const fullKit=await client.callTool({name:'get-design-system-kit',arguments:{target:'html',designSystemId:match.id,detail:'full'}});
         assert.ok(!fullKit.isError);assert.ok(String((fullKit.structuredContent as any).buildInstructions).length>String(data.buildInstructions).length);
       }

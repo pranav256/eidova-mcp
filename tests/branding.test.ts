@@ -11,7 +11,7 @@ import {registryItem} from '../src/catalog.js';
 
 test('Eidova tool copy and generated files use current branding and supported commands',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-branding-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,'full');
+  const server=createServer(new LocalFileStore(directory));
   const client=new Client({name:'branding-test',version:'1'});
   const[a,b]=InMemoryTransport.createLinkedPair();
   const unrelated=/better[ -]?design|hooky|uclips|cashmere|nexu/i;
@@ -23,8 +23,8 @@ test('Eidova tool copy and generated files use current branding and supported co
       ['get-store-listing-guide',{}],
       ['get-motion-guide',{component:'stat-count'}],
       ['build-feature-map',{files:['src/app/settings/page.tsx'],product:'Eidova'}],
-      ['get-design-system-kit',{target:'react',designSystemId:'minimal-light',component:'button'}],
-      ['get-design-system-kit',{target:'html',designSystemId:'minimal-light'}],
+      ['get-design-system-kit',{target:'react',designSystemId:'editorial-dark',component:'button'}],
+      ['get-design-system-kit',{target:'html',designSystemId:'editorial-dark'}],
     ] as const) {
       const result=await client.callTool({name,arguments:args});
       assert.ok(!result.isError,JSON.stringify(result));

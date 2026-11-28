@@ -1,14 +1,13 @@
 # Public API — 0.2.0
 
-These routes describe the 0.2.0 API. This source defaults to the 13-tool `/mcp` profile and offers the 41-tool `/mcp/full` profile. Deployment must be verified separately. See [release evidence](RELEASE-VERIFICATION.md) for dates and local changes awaiting deployment, and [deployment](DEPLOYMENT.md) for coordinated promotion.
+These routes describe the 0.2.0 API. This source exposes one complete MCP interface at `/mcp`, with 41 public tools or 42 with workspace ownership. Deployment must be verified separately. See [release evidence](RELEASE-VERIFICATION.md) for dates and local changes awaiting deployment, and [deployment](DEPLOYMENT.md) for coordinated promotion.
 
 | Route | Method | Result |
 | --- | --- | --- |
 | `/` | GET | Service metadata and website/repository links |
 | `/health` | GET | Health and API version |
-| `/mcp/full` | POST | Full MCP, 41 public tools |
-| `/mcp` | POST | Core MCP, 13 typed read-only tools |
-| `/api/catalog` | GET | All 31 compatible IDs with family/variant metadata |
+| `/mcp` | POST | Complete MCP, 41 public tools or 42 with an owner key |
+| `/api/catalog` | GET | All 229 theme IDs with family/category, component-source and source-file metadata |
 | `/api/design-systems/{id}/design.md` | GET | Portable DESIGN.md attachment with exact tokens, CSS hash and usage rules |
 | `/registry/{system}/{component}.json` | GET | shadcn item with local dependency closure |
 | `/registry/{system}/all.json` | GET | Aggregate registry install |
@@ -24,15 +23,15 @@ These routes describe the 0.2.0 API. This source defaults to the 13-tool `/mcp` 
 | `/api/v1/project-rules/{id}` | PUT, owner key | Save a slot; conflicting replacement requires `replaceExisting: true` |
 | `/design-systems/{id}`, `/projects/{id}` | GET | JSON metadata endpoints |
 
-MCP uses POST, not a browser GET or legacy SSE connection. GET on MCP routes returns 405. Initialize each stateless connection; there is no persistent session ID. Core/full selection is fixed before connecting. Full discovery has 41 anonymous tools and 42 with an owner key; core stays at 13. Exact schemas, resources and prompts are discoverable through the protocol. A missing tool in core requires reconnecting to full.
+MCP uses POST, not a browser GET or legacy SSE connection. GET on `/mcp` returns 405. Initialize each stateless connection; there is no persistent session ID. Discovery has 41 anonymous tools and 42 with an owner key. Exact schemas, resources and prompts are discoverable through the protocol. Local stdio includes all 42 tools and keeps workspace state local by default.
 
 `find-design-system` accepts `query`, optional `limit` (1–8) and optional `requiredComponents` (1–12 exact registry names). Results include actual matched terms, family use cases and tradeoffs. Required components are hard constraints; an unknown component produces no matches. Ranking is lexical, ignores common brief filler, and preserves exact ID selection. Suitability is editorial guidance, not user research.
 
-Catalog kits include `designContext: { uri, url }`. Read `design://systems/{id}/design.md` through MCP or download the identical document from the HTTP route. All 31 documents appear in `resources/list`. Save DESIGN.md only if absent; otherwise merge with existing project decisions. Documents preserve registry scope names, which do not necessarily describe the palette's appearance. Their hash covers source CSS only. Unknown IDs return 404 without a download header or public cache. Custom projects and archived native kits do not receive catalog web instructions.
+Catalog kits include `designContext: { uri, url }` and `themeSource` metadata. Read `design://systems/{id}/design.md` through MCP or download the identical document from the HTTP route. All 229 documents appear in `resources/list`. Save DESIGN.md only if absent; otherwise merge with existing project decisions. Documents preserve registry scope names, which do not necessarily describe the palette's appearance. Their hash covers delivered CSS only. Bundled-source themes use the shared Minimal Light React scaffold; source manifests, exact token files and original previews remain linked. Unknown IDs return 404 without a download header or public cache. Custom projects and archived native kits do not receive catalog web instructions.
 
 Public catalog, extraction and reviews need no key. Private edits/rules require `Authorization: Bearer <workspace-key>`. Other owners receive 404 for private project-rule access. Keys never belong in URLs. Public custom-theme names/configuration and registry source are intentionally visible; private rules are owner-scoped.
 
-Source review accepts inline content only and executes no submitted code. Its structured result distinguishes supplied-source findings from unverified rendering/interaction checks. Spacing returns coverage, findings and unverified human checks; incomplete widths or declared states yield `partial` with no geometry score. Use `requiredStates` to require each named state at all recommended widths. HTML kits default to a concise handoff; `detail:"full"` retains full prose and machine-readable fields are preserved. Icon tools are optional and Full-only. See [Review quality and capture contracts](REVIEW-QUALITY.md). Export is a [DTCG 2025.10 typed subset](DTCG.md). URL extraction pins public DNS, validates redirect destinations, bounds bodies/time and supports cancellation; it does not render pages. Spacing/comprehension reviews assess supplied evidence. Video/native instructions and incomplete browser review never become execution or capture claims.
+Source review accepts inline content only and executes no submitted code. Its structured result distinguishes supplied-source findings from unverified rendering/interaction checks. Spacing returns coverage, findings and unverified human checks; incomplete widths or declared states yield `partial` with no geometry score. Use `requiredStates` to require each named state at all recommended widths. HTML kits default to a concise handoff; `detail:"full"` retains full prose and machine-readable fields are preserved. Icon tools are included in the complete interface. See [Review quality and capture contracts](REVIEW-QUALITY.md). Export is a [DTCG 2025.10 typed subset](DTCG.md). URL extraction pins public DNS, validates redirect destinations, bounds bodies/time and supports cancellation; it does not render pages. Spacing/comprehension reviews assess supplied evidence. Video/native instructions and incomplete browser review never become execution or capture claims.
 
 JSON bodies are limited to 4 MB. A shared 16-request process cap covers MCP and REST extraction before body parsing; overload returns 429 and `Retry-After: 2`. This is not a global hosting rate limit. MCP/private API responses use `no-store`; public catalog/registry responses use a 300-second cache and Express ETags.
 
@@ -42,4 +41,4 @@ See [client setup](CLIENTS.md), [security](../SECURITY.md) and [release evidence
 
 ## Bundled Eidova resources
 
-Both tool profiles include `search-resources` and `read-resource`. Search returns a next tool call; reading a manifest lists the file URIs, hashes, previews and license paths. Text reads paginate by Unicode code points; binary reads return typed download URLs. See [BUNDLED-RESOURCES.md](BUNDLED-RESOURCES.md) for all 784 package manifests, native MCP resources, paginated HTTP search, original media, safe attachment routes and sandboxed HTML previews used by the website reader. `get-capabilities` reports the full library count and its resource kinds.
+The complete interface includes `search-resources` and `read-resource`. Search returns a next tool call; reading a manifest lists the file URIs, hashes, previews and license paths. Text reads paginate by Unicode code points; binary reads return typed download URLs. See [BUNDLED-RESOURCES.md](BUNDLED-RESOURCES.md) for all 784 package manifests, native MCP resources, paginated HTTP search, original media, safe attachment routes and sandboxed HTML previews used by the website reader. `get-capabilities` reports the full library count and its resource kinds.

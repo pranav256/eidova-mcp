@@ -1,3 +1,4 @@
+import { assertWebsiteSourceReview } from './website-source-review-gate.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
@@ -11,7 +12,7 @@ const origin=process.env.WEBSITE_REVIEW_URL||'http://127.0.0.1:5173';
 const website=path.resolve(process.env.WEBSITE_SOURCE_DIR||'../eidova-website');
 const directory=path.resolve(process.argv[2]||'.work/verification/specimens');
 const manifest=JSON.parse(await readFile(path.join(website,'src/previews/manifest.json'),'utf8'));
-const families=JSON.parse(await readFile(path.join(website,'src/design-families.json'),'utf8'));
+const families=JSON.parse(await readFile(path.join(website,'src/design-families.json'),'utf8')).filter(family=>manifest.some(entry=>entry.id===family.representative));
 const save=(name,value)=>writeFile(path.join(directory,name+'.json'),JSON.stringify(value,null,2)+'\n');
 await mkdir(directory,{recursive:true});
 assert.equal(manifest.length,families.length);
@@ -42,7 +43,7 @@ try {
     const entry=manifest.find(item=>item.id===family.representative);
     const files=await Promise.all(Object.keys(entry.hashes).filter(file=>/\.(tsx|css)$/.test(file)).map(async file=>({path:'src/previews/kits/'+family.representative+'/'+file,content:await readFile(path.join(website,'src/previews/kits',family.representative,file),'utf8')})));
     for(const file of ['src/previews/specimen.css','src/main.tsx','src/previews/kits/'+family.representative+'/index.ts'])files.push({path:file,content:await readFile(path.join(website,file),'utf8')});
-    const source=await client.callTool({name:'review-ui-code',arguments:{files}});await save('source-'+family.id,source);assert.match(JSON.stringify(source),/No findings|0 critical, 0 serious/);
+    const source=await client.callTool({name:'review-ui-code',arguments:{files}});await save('source-'+family.id,source);assertWebsiteSourceReview(source);
     const context=await browser.newContext({viewport:{width:390,height:1000},reducedMotion:'reduce'});
     const page=await context.newPage();page.setDefaultTimeout(15000);
     page.on('pageerror',error=>errors.push({family:family.id,message:error.message}));

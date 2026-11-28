@@ -20,8 +20,18 @@ test('token diff reports mode-scoped additions, removals and changes', () => {
   ]);
 });
 
+test('token diff preserves dark selector aliases and separate theme declarations', () => {
+  const before = ':root, html.dark { --primary: #111; } :root.dark { --radius: 8px; } @theme inline { --color-primary: var(--primary); }';
+  const after = ':root { --primary: #111; } .dark { --primary: #222; --radius: 8px; } @theme { --color-primary: #222; --spacing: 4px; }';
+  assert.deepEqual(diffTokens(before, after, 'css').changes, [
+    {scope: 'dark', path: ['--primary'], kind: 'changed', before: {type: undefined, value: '#111'}, after: {type: undefined, value: '#222'}},
+    {scope: 'theme', path: ['--color-primary'], kind: 'changed', before: {type: undefined, value: 'var(--primary)'}, after: {type: undefined, value: '#222'}},
+    {scope: 'theme', path: ['--spacing'], kind: 'added', before: undefined, after: {type: undefined, value: '4px'}},
+  ]);
+});
+
 test('install preview resolves local dependencies and flags conflicts', async () => {
-  const result = await previewInstall('minimal-light', ['button'], {
+  const result = await previewInstall('precision-light', ['button'], {
     files: ['src/components/ui/button.tsx', 'src/lib/utils.ts'],
     paths: { ui: 'src/components/ui', lib: 'src/lib', css: 'src/index.css', utils: 'src/lib/utils.ts' },
     dependencies: { react: '19.2.0' },
@@ -44,7 +54,7 @@ test('token diff reports changed DTCG aliases in the dark group', () => {
   assert.equal(changes[0].after?.value, '{secondary}');
 });
 
-test('the private launcher consumes its archive argument and explicitly selects full',async()=>{
+test('the private launcher consumes its archive argument without profile flags',async()=>{
   const directory=await mkdtemp(join(tmpdir(),'eidova-private-launcher-'));
   try {
     await mkdir(join(directory,'scripts'));await mkdir(join(directory,'dist'));
@@ -52,8 +62,13 @@ test('the private launcher consumes its archive argument and explicitly selects 
     await writeFile(join(directory,'dist/stdio.js'),'process.stdout.write(JSON.stringify({args:process.argv.slice(2),archive:process.env.EIDOVA_PRIVATE_ARCHIVE}));');
     const archive=join(directory,'private archive');
     const result=JSON.parse(execFileSync(process.execPath,[join(directory,'scripts/start-private.mjs'),archive],{encoding:'utf8'}));
-    assert.deepEqual(result.args,['--profile','full']);assert.equal(result.archive,archive);
+    assert.deepEqual(result.args,[]);assert.equal(result.archive,archive);
   } finally {assert.equal(dirname(directory),tmpdir());await rm(directory,{recursive:true,force:true});}
+});
+
+test('stdio rejects the removed profile option',()=>{
+  const entry=fileURLToPath(new URL('../src/stdio.ts',import.meta.url));
+  for(const profile of ['core','full'])assert.throws(()=>execFileSync(process.execPath,['--import',import.meta.resolve('tsx'),entry,'--profile',profile],{stdio:'pipe'}),error=>/Unknown option '--profile'/.test(String((error as {stderr:Buffer}).stderr)));
 });
 
 test('standalone stdio serves catalog and persisted themes on loopback and respects a configured origin',async()=>{
@@ -62,8 +77,8 @@ test('standalone stdio serves catalog and persisted themes on loopback and respe
     for(const configured of [undefined,'https://registry.example.test']) {
       const client=new Client({name:'stdio-registry-test',version:'1'});
       try {
-        await client.connect(new StdioClientTransport({command:process.execPath,args:['--import',import.meta.resolve('tsx'),fileURLToPath(new URL('../src/stdio.ts',import.meta.url)),'--profile','full'],cwd:directory,...(configured?{env:{EIDOVA_BASE_URL:configured}}:{})}));
-        const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',component:['button']}});
+        await client.connect(new StdioClientTransport({command:process.execPath,args:['--import',import.meta.resolve('tsx'),fileURLToPath(new URL('../src/stdio.ts',import.meta.url))],cwd:directory,...(configured?{env:{EIDOVA_BASE_URL:configured}}:{})}));
+        const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'precision-light',component:['button']}});
         assert.ok(!kit.isError);const details=kit.structuredContent as {designContext:{url:string};installCommand:string};
         const origin=new URL(details.designContext.url).origin;
         assert.ok(details.installCommand.includes(origin+'/registry/'));

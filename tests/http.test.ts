@@ -6,7 +6,7 @@ import {Client} from '@modelcontextprotocol/sdk/client/index.js';
 import {StreamableHTTPClientTransport} from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import {app} from '../src/app.js';
 
-test('HTTP full/core profiles reconnect statelessly and keep private responses out of caches',async()=>{
+test('HTTP exposes one complete tool set and keeps private responses out of caches',async()=>{
   const listener=app.listen(0,'127.0.0.1');await once(listener,'listening');
   const origin='http://127.0.0.1:'+(listener.address() as {port:number}).port;
   try {
@@ -23,10 +23,10 @@ test('HTTP full/core profiles reconnect statelessly and keep private responses o
     assert.deepEqual(manifest.remotes,[{type:'streamable-http',url:'https://eidova-mcp.vercel.app/mcp'}]);
     const catalog=await fetch(origin+'/api/catalog');const etag=catalog.headers.get('etag');assert.ok(etag);assert.match(catalog.headers.get('cache-control')!,/public/);
     assert.equal((await fetch(origin+'/api/catalog',{headers:{'if-none-match':etag},cache:'force-cache'})).status,304);
-    for(const[path,count,owner]of [['/mcp',13,false],['/mcp',13,true],['/mcp/full',41,false],['/mcp/full',42,true]] as const) {
+    for(const[count,owner]of [[41,false],[42,true]] as const) {
       const client=new Client({name:'http-test',version:'1'});
       try {
-        await client.connect(new StreamableHTTPClientTransport(new URL(origin+path),{requestInit:owner?{headers:{Authorization:'Bearer '+'a'.repeat(43)}}:undefined}));
+        await client.connect(new StreamableHTTPClientTransport(new URL(origin+'/mcp'),{requestInit:owner?{headers:{Authorization:'Bearer '+'a'.repeat(43)}}:undefined}));
         assert.equal(client.getServerVersion()?.name,'Eidova');
         assert.equal((await client.listTools()).tools.length,count);
         assert.ok((client.getInstructions()??'').length<1000);
@@ -38,7 +38,7 @@ test('HTTP full/core profiles reconnect statelessly and keep private responses o
     }
     const protocol={jsonrpc:'2.0',id:1,method:'tools/list'};
     const headers={'Content-Type':'application/json',Accept:'application/json, text/event-stream'};
-    for(const path of ['/api/mcp','/api/mcp/core','/mcp/core']) assert.equal((await fetch(origin+path,{method:'POST',headers,body:JSON.stringify(protocol)})).status,404);
+    for(const path of ['/api/mcp','/api/mcp/core','/mcp/core','/mcp/full']) assert.equal((await fetch(origin+path,{method:'POST',headers,body:JSON.stringify(protocol)})).status,404);
     const privateResponse=await fetch(origin+'/mcp',{method:'POST',headers:{...headers,Authorization:'Bearer '+'a'.repeat(43)},body:JSON.stringify(protocol)});
     assert.equal(privateResponse.status,200);assert.equal(privateResponse.headers.get('cache-control'),'no-store');assert.ok(privateResponse.headers.get('x-request-id'));
     const invalidKey=await fetch(origin+'/mcp',{method:'POST',headers:{...headers,Authorization:'Bearer short'},body:JSON.stringify(protocol)});

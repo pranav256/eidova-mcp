@@ -1,8 +1,9 @@
 import { createReadStream } from "node:fs";
 import { mkdir, open, rename, unlink } from "node:fs/promises";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
+import { sha256Hex } from './hash.js';
 import {
   BlobError,
   BlobNotFoundError,
@@ -233,7 +234,7 @@ export class VercelBlobStore implements JsonStore {
     this.transport = options.transport ?? { get: getBlob, put: putBlob };
     this.prefix = options.prefix ?? "eidova/state";
     validateKey(this.prefix);
-    this.queueIdentity = createHash("sha256").update(token).digest("hex");
+    this.queueIdentity = sha256Hex(token);
   }
 
   private path(key: string): string {
@@ -310,7 +311,7 @@ export class VercelBlobStore implements JsonStore {
         } catch (error) {
           if (!isConflict(error, current === null)) throw error;
           if (attempt === MAX_UPDATE_ATTEMPTS - 1) throw new StoreConflictError();
-          await new Promise((resolveRetry) => setTimeout(resolveRetry, 10 * 2 ** attempt + Math.random() * 10));
+          await delay(10 * 2 ** attempt + Math.random() * 10);
         }
       }
       throw new StoreConflictError();

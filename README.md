@@ -1,10 +1,10 @@
 # Eidova MCP
 
-Design-system selection, real React components, and practical UI review for coding agents. Eight curated families retain all 31 registry IDs. Core exposes 13 typed read-only tools; full keeps 41 public tools and 42 owner tools.
+Design-system selection, real React components, and practical UI review for coding agents. One catalog offers **229 themes**: the original 31 React kits, all 152 bundled design systems, and 53 additional reusable resource palettes, with seven overlapping system IDs counted once. One complete interface exposes 41 public HTTP tools, or 42 with workspace ownership. Local stdio includes all 42 tools.
 
-The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 784 packages: 152 design systems, 115 design templates, 343 plugins, 169 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. The website offers direct previews, downloads and an agent prompt. Interface-polish guidance is included. Eidova's 31 installable React kits remain available separately.
+The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 784 packages: 152 design systems, 115 design templates, 343 plugins, 169 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Complete palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
 
-**0.2.0 provides public HTTP and local stdio transports.** The [website](https://eidova.vercel.app), [default HTTP endpoint](https://eidova-mcp.vercel.app/mcp) and explicit `/mcp/full` profile are the canonical public endpoints. See [rollout requirements](docs/DEPLOYMENT.md#hosting-and-endpoints). [Release verification](docs/RELEASE-VERIFICATION.md) records package checks, exact hosted evidence and remaining client acceptance.
+**0.2.0 provides public HTTP and local stdio transports.** The [website](https://eidova.vercel.app) and [HTTP endpoint](https://eidova-mcp.vercel.app/mcp) are the canonical public entry points. Source exposes MCP only at `/mcp`; see [rollout requirements](docs/DEPLOYMENT.md#hosting-and-endpoints). [Release verification](docs/RELEASE-VERIFICATION.md) records package checks, exact hosted evidence and remaining client acceptance.
 
 ## Run locally
 
@@ -17,21 +17,21 @@ npm start
 codex mcp add eidova --url http://localhost:3000/mcp
 ```
 
-The default `/mcp` profile exposes 13 essentials. Use `/mcp/full` for all 41 public tools; reconnect the client after changing the URL. Public catalog, extraction, guidance and reviews need no account or key. [Client setup](docs/CLIENTS.md) covers Codex, Claude Code/Desktop, Cursor and VS Code, with verification scope stated explicitly.
+The `/mcp` endpoint exposes all 41 public tools. Public catalog, extraction, guidance and reviews need no account or key. A workspace key enables owner rule editing as the 42nd tool. [Client setup](docs/CLIENTS.md) covers Codex, Claude Code/Desktop, Cursor and VS Code, with verification scope stated explicitly.
 
 For stdio, run the npm package or use an absolute path to a local build:
 
 ```sh
 # Run directly with npx
-npx -y eidova-mcp --profile core
+npx -y eidova-mcp
 npx -y eidova-mcp doctor
 
 # Or from a local clone
-node /absolute/path/eidova-mcp/dist/stdio.js --profile core
+node /absolute/path/eidova-mcp/dist/stdio.js
 node /absolute/path/eidova-mcp/dist/stdio.js doctor
 ```
 
-Stdio defaults to core and starts a registry on a random loopback port for the lifetime of the MCP session, so installation links work without a separate HTTP process. Set `EIDOVA_BASE_URL` only to use an existing HTTP service sharing the same assets and state. Use `--profile full` for specialist tools and owner features. `--help` and `--version` print CLI information; `doctor` checks bundled assets without credentials or network requests. In consumer environments, the installed executable is `eidova-mcp`.
+Stdio includes all tools and starts a registry on a random loopback port for the lifetime of the MCP session, so installation links work without a separate HTTP process. Local workspace state is available without a hosted key. Set `EIDOVA_BASE_URL` only to use an existing HTTP service sharing the same assets and state. `--help` and `--version` print CLI information; `doctor` checks bundled assets without credentials or network requests. In consumer environments, the installed executable is `eidova-mcp`.
 
 ## First useful tasks
 
@@ -49,13 +49,13 @@ Search returns compact family summaries. Retrieve a selected kit with `target: "
 npx shadcn@latest add http://localhost:3000/registry/linear/button.json
 ```
 
-The [family recipes](docs/DESIGN-FAMILIES.md) explain material, typography, geometry and density. The website's navbar slider applies all 31 themes plus the default immediately. **Preview theme** opens an isolated viewer of actual Button, Input, Card, Dialog, Table and Sidebar source. Variants have exact token links and an explicitly labelled family specimen.
+The [family recipes](docs/DESIGN-FAMILIES.md) explain the original eight curated families. The website's theme picker applies all 229 themes plus the default immediately. **Preview theme** opens the original source preview where one exists, an original family specimen, or the explicitly labelled shared React scaffold. Catalog metadata identifies component source and palette provenance; token adapters do not claim brand-authored native component ports.
 
 ## Context cost
 
-The 25 November local benchmark measures full public discovery at **51,530 UTF-8 bytes**, compared with the **125,752-byte** baseline; core discovery is **21,632 bytes**. All six fixed full-profile workflows meet the 50% reduction gate. These are compact JSON protocol bytes; model token counts and actual client context traces were not measured. See [benchmark scope](docs/BENCHMARK.md).
+The 25 November local benchmark measured the then-full public discovery at **51,530 UTF-8 bytes**, compared with the **125,752-byte** baseline; the former core discovery was **21,632 bytes**. All six fixed full-profile workflows met the 50% reduction gate. These dated measurements predate the unified interface. They measure compact JSON protocol bytes; model token counts and actual client context traces were not measured. See [benchmark scope](docs/BENCHMARK.md).
 
-Detailed guidance is at `design://workflow/v1`, with principle/review resources and three optional prompts. Ordinary tools work without these resources/prompts. Choose full for private mutation and specialist guidance; core cannot call tools absent from its discovery.
+Detailed guidance is at `design://workflow/v1`, with principle/review resources and three optional prompts. All connections include specialist guidance; ordinary tools work without these resources/prompts. Hosted private mutation requires a workspace key.
 
 ## Persistence and boundaries
 

@@ -12,7 +12,7 @@ import {LocalFileStore} from '../src/store.js';
 
 test('missing, invalid and unsupported tool requests consistently return errors',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-tool-errors-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,'full');
+  const server=createServer(new LocalFileStore(directory));
   const client=new Client({name:'tool-error-test',version:'1'});
   const[a,b]=InMemoryTransport.createLinkedPair();
   try {
@@ -48,7 +48,7 @@ test('unavailable configured guidance returns protocol errors, not only error te
       import {InMemoryTransport} from '@modelcontextprotocol/sdk/inMemory.js';
       import {createServer} from './src/mcp.ts';
       import {LocalFileStore} from './src/store.ts';
-      const server=createServer(new LocalFileStore(process.env.EIDOVA_STATE_DIR),undefined,undefined,'full');
+      const server=createServer(new LocalFileStore(process.env.EIDOVA_STATE_DIR));
       const client=new Client({name:'empty-guidance-test',version:'1'});
       const[a,b]=InMemoryTransport.createLinkedPair();
       try {

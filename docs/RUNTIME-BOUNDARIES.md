@@ -1,7 +1,7 @@
 # Eidova runtime boundaries
 
-Eidova provides HTTP and local stdio transports. The full profile exposes 41
-public tools and 42 with an owner workspace; core exposes 13 read-only tools.
+Eidova provides HTTP and local stdio transports through one complete interface.
+HTTP exposes 41 public tools and 42 with an owner workspace; local stdio includes all 42.
 Use the discovered schemas as the current input contract.
 
 ## Tools and execution
@@ -29,7 +29,8 @@ Public URL extraction uses bounded, DNS-pinned fetching and rejects unsafe
 addresses and redirects. Registry and icon reads resolve through local adapters.
 Submitted source and resource files are data; they are not executed by the service.
 
-Persistent theme mutations and private rules require an owner capability key.
+Hosted theme mutations and private rules require an owner capability key; local
+stdio includes workspace ownership by default.
 Theme configuration and registry output are public by design. Rules are owner-scoped
 and uncached. Keep keys out of URLs, logs and public files.
 

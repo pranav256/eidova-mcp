@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../content/eidova/', import.meta.url));
-const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+export const sha256Hex = bytes => createHash('sha256').update(bytes).digest('hex');
 const sourcePath = entry => entry.sourcePath ?? `${entry.kind}/${entry.id}`;
 function diskPath(relative) {
   assert.ok(!/[\\:\x00-\x1f]/.test(relative) && !relative.split('/').some(part => !part || part === '.' || part === '..'));
@@ -34,7 +34,7 @@ async function importUnslop() {
     await mkdir(path.dirname(output), {recursive:true});
     await writeFile(output, bytes);
     const binary = bytes.includes(0) || !bytes.equals(Buffer.from(bytes.toString('utf8')));
-    files.push({path:relative,bytes:bytes.length,sha256:hash(bytes),binary,mimeType:relative.endsWith('.webp')?'image/webp':relative.endsWith('.md')?'text/markdown':relative.endsWith('.mjs')?'text/javascript':'text/plain'});
+    files.push({path:relative,bytes:bytes.length,sha256:sha256Hex(bytes),binary,mimeType:relative.endsWith('.webp')?'image/webp':relative.endsWith('.md')?'text/markdown':relative.endsWith('.mjs')?'text/javascript':'text/plain'});
   }
   return {kind:'skills',id:'unslop',sourcePath:'skills/unslop',name:'Unslop',description:'Polish an existing interface: audit its craft, preserve its product identity, refine spacing, copy, typography and interaction, then verify the rendered result.',category:'Interface craft',license:'CC-BY-4.0',entrypoint:'SKILL.md',repository,revision,sourceUrl:`${repository}/tree/${revision}/skills/unslop`,licensePaths:['skills/unslop/LICENSE'],files};
 }
@@ -59,7 +59,7 @@ export async function curateResources(website) {
     const current = file.storagePath ?? logicalPath;
     const bytes = await readFile(diskPath(current));
     assert.equal(bytes.length, file.bytes);
-    assert.equal(hash(bytes), file.sha256, `Integrity: ${current}`);
+    assert.equal(sha256Hex(bytes), file.sha256, `Integrity: ${current}`);
     if (excluded.has(entry)) { remove.set(current, file.bytes); continue; }
     const key = `${file.sha256}:${file.bytes}`;
     const retained = storage.get(key) ?? current;
@@ -70,7 +70,7 @@ export async function curateResources(website) {
   }
   for (const retained of storage.values()) remove.delete(retained);
   await writeFile(diskPath('index.json'), JSON.stringify({...catalog,entries}, null, 2) + '\n');
-  if (website) await writeFile(path.resolve(website,'src/resource-catalog.json'), JSON.stringify({entries:entries.map(({kind,id,name,description,category,license,entrypoint,preview,files}) => ({kind,id,name,description,category,license,entrypoint,...preview?{preview}:{},fileCount:files.length}))}, null, 2) + '\n');
+  if (website) await writeFile(path.resolve(website,'src/resource-catalog.json'), JSON.stringify({entries:entries.map(({kind,id,name,description,category,license,entrypoint,preview,files}) => ({kind,id,name,description,category,license,entrypoint,...preview?{preview,previewFingerprint:sha256Hex(JSON.stringify([preview.type,preview.path,files.filter(file=>!/\.(?:md|mdx)$/i.test(file.path)&&file.path!=='open-design.json').map(file=>[file.path,file.sha256]).sort((a,b)=>a[0].localeCompare(b[0]))]))}:{},fileCount:files.length}))}, null, 2) + '\n');
   for (const relative of remove.keys()) await unlink(diskPath(relative));
   return {packages:entries.length,removedEntries:excluded.size,removedCopies:remove.size,savedBytes:[...remove.values()].reduce((sum,bytes) => sum + bytes, 0)};
 }

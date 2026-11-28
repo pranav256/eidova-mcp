@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { sha256Hex } from './hash.js';
 
 /** Independently implemented from the recorded public MCP interface, not vendor source. */
 export const FIRST_VISIT_WALKS = ['hurry', 'doubt', 'small-screen', 'literal', 'breaker'] as const;
@@ -39,7 +39,6 @@ const result = (value: Record<string, unknown>, message?: string): ToolResult =>
 const error = (message: string): ToolResult => ({ content: [{ type: 'text', text: message }], isError: true });
 const clean = (value: string) => value.trim().replace(/\s+/g, ' ');
 const identity = (issue: Pick<Finding, 'page' | 'element' | 'kind'>) => JSON.stringify([clean(issue.page), clean(issue.element), issue.kind]);
-const sha256 = (value: string) => createHash('sha256').update(value).digest('hex');
 const order = (severity: Finding['severity']) => severities.indexOf(severity);
 
 const principles: Record<Finding['kind'], Ranked['principle']> = {
@@ -74,7 +73,7 @@ function rank(walks: Walk[]): Ranked[] {
     for (const finding of walk.findings) {
       const key = identity(finding);
       const issue = groups.get(key) ?? {
-        id: `fv-${sha256(key).slice(0, 20)}`, page: clean(finding.page), element: clean(finding.element), kind: finding.kind,
+        id: `fv-${sha256Hex(key).slice(0, 20)}`, page: clean(finding.page), element: clean(finding.element), kind: finding.kind,
         severity: finding.severity, walks: [], observations: [], principle: principles[finding.kind],
       };
       if (order(finding.severity) < order(issue.severity)) issue.severity = finding.severity;
@@ -90,7 +89,7 @@ function rank(walks: Walk[]): Ranked[] {
 function receipt(input: unknown, verdict: Verdict, complete: boolean) {
   return {
     issuer: 'eidova-mcp', kind: 'supplied-first-visit-evidence', algorithm: 'first-visit-v1',
-    inputSha256: sha256(JSON.stringify(input)), verdict, complete,
+    inputSha256: sha256Hex(JSON.stringify(input)), verdict, complete,
     evidenceSource: 'Caller-supplied walk reports; their execution was not independently verified.',
     browserOpened: false, serviceTested: false, realVisitorResearch: false,
   };

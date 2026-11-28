@@ -12,7 +12,7 @@ const website=path.resolve(process.env.WEBSITE_SOURCE_DIR || '../eidova-website'
 const output=path.resolve(process.argv[2] || '.work/resource-library-review');await mkdir(output,{recursive:true});
 const save=(name,data)=>writeFile(path.join(output,name+'.json'),JSON.stringify(data,null,2));
 const client=new Client({name:'resource-library-review',version:'1'});
-await client.connect(new StreamableHTTPClientTransport(new URL(process.env.MCP_REVIEW_URL || 'http://127.0.0.1:3000/mcp/full')));
+await client.connect(new StreamableHTTPClientTransport(new URL(process.env.MCP_REVIEW_URL || 'http://127.0.0.1:3000/mcp')));
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL || (process.platform==='win32'?'msedge':undefined),headless:true});
 const states=[],panels=[],errors=[],contrasts=[];
 try {

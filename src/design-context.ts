@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
 import { baseUrl, catalog, sourceItem, tokensCss } from './catalog.js';
+import { sha256Hex } from './hash.js';
 
 export async function designContext(id: string): Promise<string | null> {
   const system = (await catalog()).find(item => item.id === id);
@@ -17,7 +17,9 @@ export async function designContext(id: string): Promise<string | null> {
     `# ${system.title} design system`,
     '',
     `Exact catalog ID: \`${system.id}\`. Family: ${system.family.title} (\`${system.family.id}\`).`,
-    system.variant
+    system.source === 'bundled'
+      ? `This theme adapts bundled source tokens to the shared \`${system.componentSource}\` React scaffold. The original source preview preserves its distinctive layout and material examples; scaffold components are not brand-authored ports.`
+      : system.variant
       ? `This is a family variant. The representative preview uses \`${system.family.representative}\`; install \`${system.id}\` for this variant's actual source and tokens.`
       : 'This is the family representative shown in the component preview.',
     '',
@@ -36,10 +38,18 @@ export async function designContext(id: string): Promise<string | null> {
     `Tradeoff: ${system.family.tradeoff}`,
     'These are editorial recommendations for the family, not measured user preferences or a guarantee about every variant.',
     '',
+    ...(system.source === 'bundled' ? [
+      '## Original theme materials',
+      '',
+      `Original manifest: \`${system.sourceUri}\`. Exact palette source: \`${system.sourceTokenUri}\`.${system.sourcePreviewUrl?` [Original component preview](${system.sourcePreviewUrl}).`:''}`,
+      `The source package declares \`${system.license}\`; shared React component source is MIT licensed. Read the source manifest and license files before redistribution. Font names are preserved as references; proprietary font files are not supplied.`,
+      'Source CSS variables use the `--eidova-source-*` namespace. Semantic React tokens map to those live source aliases, keeping the original accent and muted-text meanings distinct from scaffold surface tokens.',
+      '',
+    ] : []),
     '## Source tokens',
     '',
     `Catalog font: \`${system.font}\`. Catalog radius: \`${system.borderRadius}\`.`,
-    `Source CSS SHA-256: \`${createHash('sha256').update(css).digest('hex')}\`.`,
+    `Source CSS SHA-256: \`${sha256Hex(css)}\`.`,
     'The declarations below preserve the globals registry values and scope names. A scope named `light` is a registry field, not proof of a light appearance: some systems put their original dark palette there. Read globals.css for actual selectors, font imports, mappings, and overrides. These declarations alone are not a complete stylesheet, and the website\'s adapted palettes do not establish native dual-mode support.',
     '',
     ...tokenSections,

@@ -42,14 +42,14 @@ test('unsupported token names and types cannot change prototypes or lose source'
   assert.equal(JSON.parse(JSON.stringify(retained)).__proto__.$value,'calc(1rem + 4px)');
 });
 
-test('all 31 public kits export typed DTCG with live aliases and original CSS',async()=>{
+test('all public themes export typed DTCG with live aliases and source CSS',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-dtcg-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,'full');
+  const server=createServer(new LocalFileStore(directory));
   const client=new Client({name:'dtcg-catalog-test',version:'1'});
   const[a,b]=InMemoryTransport.createLinkedPair();
   try {
     await server.connect(b);await client.connect(a);
-    const systems=await catalog();assert.equal(systems.length,31);
+    const systems=await catalog();assert.equal(systems.length,110);
     for(const system of systems) {
       const result=await client.callTool({name:'get-design-system-kit',arguments:{target:'dtcg',designSystemId:system.id}});
       assert.ok(!result.isError,system.id+': export failed');
