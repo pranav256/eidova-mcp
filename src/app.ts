@@ -17,14 +17,14 @@ import { bundledFile, bundledKinds, bundledManifest, bundledPreviewFile, findBun
 
 export const app = express();
 app.disable('x-powered-by');
-const mcpPaths=['/mcp','/mcp/full'];
+const mcpPath='/mcp';
 const operations=new Set(['initialize','tools/list','tools/call','resources/list','resources/read','resources/templates/list','prompts/list','prompts/get','notifications/initialized']);
 let inFlight=0;
 app.use((req,res,next)=> {
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
   if(req.path.startsWith('/mcp')||req.path.startsWith('/api/'))res.setHeader('Cache-Control','no-store');
-  if(mcpPaths.includes(req.path)||req.path==='/api/v1/brand-extract/from-url') {
+  if(req.path===mcpPath||req.path==='/api/v1/brand-extract/from-url') {
     const requestId=randomUUID(),started=Date.now();res.setHeader('X-Request-Id',requestId);
     res.once('close',()=>process.stderr.write(JSON.stringify({requestId,operation:operations.has(req.body?.method)?req.body.method:req.path==='/api/v1/brand-extract/from-url'?'extract-from-url':'protocol',durationMs:Date.now()-started,requestBytes:res.locals.requestBytes??0,status:res.statusCode,errorClass:res.locals.errorClass??(!res.writableFinished?'aborted':res.statusCode>=500?'server':res.statusCode>=400?'request':'none')})+'\n'));
   }
@@ -37,7 +37,7 @@ app.use((req,res,next)=> {
   next();
 });
 app.use((req,res,next)=> {
-  if(!mcpPaths.includes(req.path)&&req.path!=='/api/v1/brand-extract/from-url'){next();return;}
+  if(req.path!==mcpPath&&req.path!=='/api/v1/brand-extract/from-url'){next();return;}
   // This is a process memory cap, not a global rate limit; retire rejected connections after the retry response.
   if(inFlight>=16){res.setHeader('Retry-After','2');res.setHeader('Connection','close');res.status(429).json({error:'Server is busy. Retry in two seconds; nothing was changed.'});return;}
   inFlight++;res.once('close',()=>{inFlight--;});next();
@@ -119,12 +119,12 @@ function identity(req:Request) {
   if (req.headers.authorization && !bearer) throw new Error('Use Authorization: Bearer <workspace-key>.');
   return workspaceId(bearer);
 }
-app.all(mcpPaths,async (req,res)=> {
+app.all(mcpPath,async (req,res)=> {
   res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') {res.status(405).json({jsonrpc:'2.0',error:{code:-32000,message:'Use MCP Streamable HTTP POST requests.'},id:null});return;}
   let owner:string|undefined;
   try {owner=identity(req);} catch {res.status(401).json({error:'Invalid workspace key format'});return;}
-  const server=createServer(store,owner,undefined,req.path.endsWith('/full')?'full':'core');
+  const server=createServer(store,owner);
   const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
   const close=()=> {void transport.close();void server.close();};
   res.on('close',close);

@@ -30,8 +30,8 @@ Examples use public HTTP without credentials. Claude Desktop's local configurati
 uses stdio instead; see [CLIENTS.md](CLIENTS.md). No npm installation is required for
 public HTTP. The npm package provides local stdio through `npx eidova-mcp`.
 
-Reconnect and check discovery: full has 41 public tools, core has 13. A core connection
-cannot call full-only tools. Review results are limited to supplied evidence; the
+Connect and check discovery: public HTTP has 41 tools, or 42 with workspace ownership;
+local stdio includes all 42 tools. Review results are limited to supplied evidence; the
 public server does not run projects or provide trusted dashboard captures.
 
 ## Local review commands

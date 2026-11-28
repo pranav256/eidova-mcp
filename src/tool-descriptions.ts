@@ -14,8 +14,8 @@ export const toolDescriptions:Record<string,string> = {
   'check-comprehension':'Check supplied copy or markup for unclear language. Use surface:reference only for documentation/data: density budgets cover title/actions; body language checks remain. Default screen/slide checks keep full-copy budgets. Text only; fix critical/serious findings.',
   'review-dashboard-structure':'Review complete supplied dashboard source, unchanged fixture and component sources. Source-only evidence; rendered review remains required.',
   'find-icon-library':'Search the bundled Lucide icon library; no external icon service is queried.',
-  'find-icons':'Full profile only. Find bundled Lucide SVGs by concept; use exact returned names and source. Core kits preserve embedded icons and can omit additional decorative icons.',
-  'get-icon-files':'Full profile only. Return selected bundled icon files and manifest data for the caller to save. targetDir labels the intended output folder.',
+  'find-icons':'Find bundled Lucide SVGs by concept; use exact returned names and source. Preserve embedded icons and omit additional decorative icons when unnecessary.',
+  'get-icon-files':'Return selected bundled icon files and manifest data for the caller to save. targetDir labels the intended output folder.',
   'detect-icon-library':'Inspect supplied manifestContent; no server or caller filesystem is read.',
   'find-design-system':'Match distinct design families to a brief, with matched terms, suggested uses and tradeoffs. Optional requiredComponents filters out unsuitable kits. Keep an existing product design; fetch selected components with get-design-system-kit.',
   'get-design-system-kit':'Return React/Radix install commands or an HTML/DTCG kit, plus a portable DESIGN.md resource for catalog systems. Request needed React names with component; unknown names are errors. React requires Tailwind 4 and @/ alias; no hosted installation. HTML leads with setup; detail:full includes complete prose. Preserve existing design and review source, copy and rendered spacing.',
@@ -38,8 +38,7 @@ export const toolDescriptions:Record<string,string> = {
   'review-ui-code':'Report deterministic findings in supplied source with locations and fixes, including accessible names, labels, keyboard targets and explicit color pairs. Computed styles, dynamic values, interactions and visual judgments remain unverified. files[].content is required.',
   'get-shopify-guide':'Read original Shopify Liquid/theme guidance. Public Shopify install kits are unavailable.',
   'check-first-visit':'Brief, rank and recheck five supplied first-visit walk reports. Every reporting walk must rerun; receipts bind supplied evidence, not real visitor/browser research.',
-  'get-capabilities':'Report exact tools, design families, transport profile, private-workspace support and remaining unavailable capabilities.',
+  'get-capabilities':'Report exact tools, design families, private-workspace support and remaining unavailable capabilities.',
 };
 
-export const coreTools=new Set(['get-capabilities','search-resources','read-resource','find-design-system','get-design-system-kit','extract-design-system','extract-from-url','get-ui-principle','get-ux-principle','get-review-rules','review-ui-code','check-comprehension','inspect-spacing']);
 export const workflowNote='Keep the product’s existing design. Otherwise choose a family and install its actual kit. Load UI guidance before styling and UX guidance before behavior. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.';

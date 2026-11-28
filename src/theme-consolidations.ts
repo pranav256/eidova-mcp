@@ -1,0 +1,26 @@
+// Consolidated choices keep their original source packages in the resource library.
+export const themeConsolidations: Readonly<Record<string, string>> = {
+  "cafe": "artistic",
+  "elegant": "artistic",
+  "refined": "artistic",
+  "storytelling": "artistic",
+  "warm-editorial": "artistic",
+  "beam-lib": "beam-custom",
+  "claymorphism": "clay",
+  "neumorphism": "clay",
+  "neon": "cosmic",
+  "totality-festival": "cosmic",
+  "retro": "dithered",
+  "futuristic": "dramatic",
+  "mission-control": "dramatic",
+  "sleek": "dramatic",
+  "metal-fx-gold": "metal-fx-chromatic",
+  "metal-fx-silver": "metal-fx-chromatic",
+  "vintage": "paper",
+  "plugin-examples-hps-academic-paper": "template-html-ppt-academic-paper",
+  "plugin-examples-hps-bauhaus": "template-html-ppt-bauhaus",
+  "plugin-examples-hps-retro-tv": "template-html-ppt-retro-tv",
+  "plugin-examples-hps-true-blueprint": "template-html-ppt-blueprint",
+  "agentic": "dramatic",
+  "gradient": "expressive"
+};

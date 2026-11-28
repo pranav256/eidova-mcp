@@ -1,7 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { catalog, registryItem, sourceItem, tokensCss, type RegistryItem } from '../src/catalog.js';
-import { cssRules, inlineRegistryCss } from '../src/registry-css.js';
+import { cssRules, inlineRegistryCss, tokenScopes } from '../src/registry-css.js';
+
+test('token scopes share selector handling for source CSS and parsed rules', () => {
+  const source = ':root, html.dark { --primary: #123; color: red; } :root.dark { --radius: 4px; } .dark { --primary: #456; } :root { --primary: #789; } @theme inline { --color-primary: var(--primary); @keyframes enter { from { opacity: 0; } } } @theme { --font-sans: "A; B"; } .component { --ignored: true; } @media (width > 800px) { :root { --ignored: true; } }';
+  const expected = {
+    light: {'--primary': '#789'},
+    dark: {'--primary': '#456', '--radius': '4px'},
+    theme: {'--color-primary': 'var(--primary)', '--font-sans': '"A; B"'},
+  };
+  assert.deepEqual(tokenScopes(source), expected);
+  assert.deepEqual(tokenScopes(cssRules(source)), expected);
+});
 
 test('catalog globals inline full styles and preserve the raw source assets', async () => {
   const before = await sourceItem('minimal-light', 'globals');

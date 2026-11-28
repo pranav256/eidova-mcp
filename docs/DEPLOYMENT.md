@@ -1,6 +1,6 @@
 # Self-host and release
 
-The API and website are independent repositories/Vercel projects. A Git push can trigger their deployment integrations; verify the exact deployed commits and versions. Promote the API before a website that depends on its changes. This revision defaults to core `/mcp`, with full at `/mcp/full`; verify these contracts when deploying.
+The API and website are independent repositories/Vercel projects. A Git push can trigger their deployment integrations; verify the exact deployed commits and versions. Promote the API before a website that depends on its changes. This revision exposes one complete tool interface at `/mcp`; verify that contract when deploying.
 
 ## Local service and website
 
@@ -18,7 +18,7 @@ $env:EIDOVA_WEBSITE_URL='http://127.0.0.1:5174'
 npm start
 ```
 
-Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio defaults to core; use `--profile full` for specialist tools and owner features.
+Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio includes all 42 tools and local workspace ownership by default; hosted owner features require a workspace key.
 
 ```powershell
 # eidova-website
@@ -40,11 +40,11 @@ The Node API functions have a 60-second maximum. Link a **private** Vercel Blob 
 | --- | --- |
 | API `EIDOVA_BASE_URL` | Public API origin; otherwise uses the Vercel production project hostname |
 | API `EIDOVA_WEBSITE_URL` | Website origin used for family specimen links |
-| Website `VITE_MCP_URL` | The same API origin plus `/mcp`; UI derives `/mcp/full` |
+| Website `VITE_MCP_URL` | The same API origin plus `/mcp` |
 | Website `VITE_REGISTRY_ORIGIN` | The same API origin |
 | Website `vercel.json` rewrites | `/api/catalog` and `/registry/*` point to that API |
 | Local `MCP_PROXY_ORIGIN` | Development/local-preview API origin |
-| `server.json` remotes | Public core URL, verified after deployment |
+| `server.json` remotes | Public `/mcp` URL, verified after deployment |
 
 Keep previous deployment IDs, URL settings and package version before promotion. Retain the same Blob store, capability scheme and state paths. The 16-request process cap is local to an instance. On 15 November 2026 Vercel firewall version 1 (`waf_cC9Yii5SCOuF`) activated a valid fixed-window rule for all POST requests: 120/minute per IP per region, returning HTTP 429. A bounded smoke against an absent route returned 120 normal 404 responses and ten 429 responses; GET `/health` remained 200. GET registry downloads do not match the rule. Vercel counters are regional, so this is not a single global limit. Shared proxy/NAT clients share an IP's allowance; monitor firewall events and adjust deliberately. The Hobby project uses its included single rate-limit rule. To roll back this control, deactivate the named `Eidova POST rate limit` rule without changing source, keys or data. API deployments do not replace project firewall settings.
 
@@ -52,19 +52,19 @@ Keep previous deployment IDs, URL settings and package version before promotion.
 
 The source, package, CLI and local checkout names use Eidova. GitHub repositories are `pranav256/eidova-mcp` and `pranav256/eidova-website`; local remotes and current repository metadata use those canonical URLs.
 
-The website alias `eidova.vercel.app` and API alias `eidova-mcp.vercel.app` are assigned to the Vercel projects. Source uses `https://eidova-mcp.vercel.app/mcp` as the canonical core endpoint and `/mcp/full` for the full profile. Client connections go directly to the API; website catalog/registry rewrites and optional `/mcp` forwarding also target the branded API alias. Do not point API rewrites back to the website, which would create a loop.
+The website alias `eidova.vercel.app` and API alias `eidova-mcp.vercel.app` are assigned to the Vercel projects. Source uses `https://eidova-mcp.vercel.app/mcp` as the canonical endpoint for all tools. Client connections go directly to the API; website catalog/registry rewrites and optional `/mcp` forwarding also target the branded API alias. Do not point API rewrites back to the website, which would create a loop.
 
-Before production rollout, set API `EIDOVA_BASE_URL=https://eidova-mcp.vercel.app` and `EIDOVA_WEBSITE_URL=https://eidova.vercel.app`, and website `VITE_MCP_URL=https://eidova-mcp.vercel.app/mcp`, `VITE_REGISTRY_ORIGIN=https://eidova-mcp.vercel.app`. Existing environment overrides take precedence over source defaults. Deploy API support for `/server.json` first, then the website routing and assets. Verify POST initialization/discovery and tool calls on branded full/core, registry downloads, `/server.json`, website `/AGENTS.md` and `/llms.txt`. Keep the API's WAF enforcement in the request path.
+Before production rollout, set API `EIDOVA_BASE_URL=https://eidova-mcp.vercel.app` and `EIDOVA_WEBSITE_URL=https://eidova.vercel.app`, and website `VITE_MCP_URL=https://eidova-mcp.vercel.app/mcp`, `VITE_REGISTRY_ORIGIN=https://eidova-mcp.vercel.app`. Existing environment overrides take precedence over source defaults. Deploy API support for `/server.json` first, then the website routing and assets. Verify POST initialization/discovery and tool calls on branded `/mcp`, registry downloads, `/server.json`, website `/AGENTS.md` and `/llms.txt`. Keep the API's WAF enforcement in the request path.
 
 ## Release sequence
 
 Before publishing a version to npm or the MCP Registry, verify package and namespace ownership, and confirm publishing authentication with `npm whoami` before release. Use an authenticated npm account with the required 2FA, or a configured trusted publisher; never store publishing tokens in source. Build a fresh tarball from the reviewed commit instead of reusing scratch artifacts. Publish Registry metadata only after the npm package is available. Complete the client acceptance in [CLIENTS.md](CLIENTS.md); unmeasured host timings and context traces remain unmeasured.
 
-1. Finish remote CI and named-client walkthroughs; record client versions, profile, first-task time and context traces. Resolve naming/package/namespace ownership before publishing metadata.
+1. Finish remote CI and named-client walkthroughs; record client versions, transport, first-task time and context traces. Resolve naming/package/namespace ownership before publishing metadata.
 2. Build the exact MCP commit; run tests, stdio/package smoke, benchmark and theme audit. Stage it with separate disposable state/Blob records.
-3. Verify staging `/health`, full and core initialize/discovery, recovery, registry source and owner isolation. `npm run smoke -- <staging-origin>/mcp` is read-only. `smoke:private` creates disposable records; use it only within the authorized environment.
+3. Verify staging `/health`, `/mcp` initialization/discovery, recovery, registry source and owner isolation. `npm run smoke -- <staging-origin>/mcp` is read-only. `smoke:private` creates disposable records; use it only within the authorized environment.
 4. Point a website preview's build variables and proxy rewrites at that staged API. Sync catalog metadata/specimens when registry source changes and run the website, isolated-viewer and specimen checks below.
-5. With release authorization, promote the API and verify `/mcp` before promoting the matching website. Keep the current routes and all 31 registry IDs. Invalidate affected public caches or allow the 300-second TTL to expire.
+5. With release authorization, promote the API and verify `/mcp` before promoting the matching website. Keep the current routes, the 110 approved public themes and the original registry sources required by saved projects. Invalidate affected public caches or allow the 300-second TTL to expire.
 6. Publish the tested tarball and verified Registry metadata only after namespace/package ownership and the remote URL are confirmed. Never republish an npm version; use a new version for a repair.
 
 No trusted dashboard worker is included. For dashboards, review complete source and fixtures, inspect rendered states and verify navigation and task behavior in the browser. Report any unverified states.
@@ -77,16 +77,20 @@ From MCP with the sibling website checkout:
 $env:WEBSITE_REVIEW_URL='http://127.0.0.1:5174'
 $env:WEBSITE_SOURCE_DIR='../eidova-website'
 $env:WEBSITE_EXPECTED_MCP_URL='http://localhost:3000/mcp'
-$env:MCP_REVIEW_URL='http://localhost:3000/mcp/full'
-node scripts/verify-website.mjs
-node scripts/verify-website-themes.mjs
+$env:MCP_REVIEW_URL='http://localhost:3000/mcp'
+npm run review:website -- http://localhost:3000/mcp ../eidova-website
 node scripts/verify-specimens.mjs
 npm run verify:consumers
+# In the website checkout, with REVIEW_URL set to the local preview:
+npm run test:redesign
+npm run test:resources
+npm run test:page-themes
+node scripts/review-global-theme.mjs --consolidation-only
 ```
 
 The browser scripts use Edge on Windows or installed Playwright Chromium elsewhere. `PLAYWRIGHT_CHANNEL` can select another installed channel. On Linux, install Chromium with `npx playwright install --with-deps chromium`; the CI browser job pins Ubuntu 24.04 for the locked Playwright 1.56.1 version. Clean consumers use actual shadcn 4.23.0, React 19.2, Tailwind 4.3.5, Vite 7.3.7 and Next 16.4.6, and run only against a local registry.
 
-`npx tsx scripts/sync-website-tools.ts` synchronizes the sibling website tool directory from actual Core/Full discovery, including descriptions, input schemas and profile labels. Run it after changing exposed tool contracts.
+`npx tsx scripts/sync-website-tools.ts` synchronizes the sibling website tool directory from actual public and owner discovery, including descriptions and input schemas. Run it after changing exposed tool contracts.
 
 `npm run sync:previews` copies exact public source and required licensed fonts/notices into the sibling website. `node scripts/sync-website-themes.mjs ../eidova-website` regenerates catalog tokens and appearance metadata without rewriting the source registry. The website keeps its reference design by default; the landing navbar applies selected themes while component specimens stay isolated. Restart the MCP after registry/content edits because source is cached per process.
 
@@ -104,4 +108,4 @@ docker run --rm -p 3000:3000 -v eidova-state:/app/.eidova \
   -e EIDOVA_BASE_URL=http://localhost:3000 eidova-mcp
 ```
 
-Docker is absent from the local machine. The 15 November remote CI passed the Docker build and full/core/private runtime smokes; that dated evidence predates this revision. The Linux Node 24 CI job repeats those checks for subsequent pushes. Verify Docker and hosted API/website behavior for this revision during release. The local Node builds, clean consumers and package evidence are in [RELEASE-VERIFICATION.md](RELEASE-VERIFICATION.md). Key loss, lack of revocation and security reporting are documented in [SECURITY.md](../SECURITY.md).
+Docker is absent from the local machine. The 15 November remote CI passed the Docker build and full/core/private runtime smokes; that dated evidence predates this revision. The Linux Node 24 CI job now checks the complete `/mcp` interface and private owner behavior on subsequent pushes. Verify Docker and hosted API/website behavior for this revision during release. The local Node builds, clean consumers and package evidence are in [RELEASE-VERIFICATION.md](RELEASE-VERIFICATION.md). Key loss, lack of revocation and security reporting are documented in [SECURITY.md](../SECURITY.md).

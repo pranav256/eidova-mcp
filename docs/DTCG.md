@@ -8,6 +8,6 @@ Exact simple variables such as `var(--primary)` resolve to typed aliases. Chaine
 
 Dark-mode groups use `$extensions["io.eidova.mode"] = "dark"`.
 
-The report includes format version, valid typed-token count, alias count and unsupported count. No `$schema` is advertised as certification. Tests export all 31 actual kits, verify live alias targets/types, preserve CSS, and cover modes, cycles, invalid values and prototype-sensitive names.
+The report includes format version, valid typed-token count, alias count and unsupported count. No `$schema` is advertised as certification. Tests export all 229 themes, verify live alias targets/types, preserve delivered CSS, and cover modes, cycles, invalid values and prototype-sensitive names. Adapted theme CSS retains original variables under `--eidova-source-*`; exact original palette files remain linked through `themeSource.tokenUri`.
 
 Reference: [DTCG format 2025.10](https://www.designtokens.org/tr/2025.10/format/). Extend `src/dtcg.ts` and `tests/dtcg.test.ts` together; retain unsupported originals.

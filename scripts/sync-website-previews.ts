@@ -3,12 +3,18 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { designFamilies, registryItem, sourceItem } from '../src/catalog.js';
+import { catalog, registryItem, sourceItem } from '../src/catalog.js';
+import familyLibrary from '../content/design-families.json';
+import { themeConsolidations } from '../src/theme-consolidations.js';
 
 const website=path.resolve(process.argv[2]??fileURLToPath(new URL('../../eidova-website',import.meta.url)));
 const names=['button','input','card','dialog','table','sidebar'];
 const manifest=[];
-for(const family of designFamilies) {
+const nativeFamilies = familyLibrary.families.map(({ members, ...family }) => ({ ...family, variants: members.filter(id => id !== family.representative && !Object.hasOwn(themeConsolidations, id)) }));
+const approved = new Set((await catalog()).map(theme => theme.id));
+const families = nativeFamilies.filter(family => approved.has(family.representative));
+assert.ok(families.length > 0, 'No approved native specimen families.');
+for(const family of families) {
   const id=family.representative;
   const directory=path.join(website,'src/previews/kits',id);
   const hashes:Record<string,string>={};
@@ -37,9 +43,9 @@ for(const family of designFamilies) {
   manifest.push({id,family:family.id,hashes});
 }
 await writeFile(path.join(website,'src/previews/manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-await writeFile(path.join(website,'src/design-families.json'),JSON.stringify(designFamilies,null,2)+'\n');
-assert.equal(manifest.length,8);
-const notices=[['better-design-MIT.txt',fileURLToPath(new URL('../assets/LICENSE',import.meta.url))],['tabler-MIT.txt',fileURLToPath(new URL('../assets/TABLER-LICENSE',import.meta.url))],...['geist','inter','space-grotesk','space-mono','doto'].map(font=>[font+'-OFL.txt',path.join(website,'node_modules/@fontsource',font,'LICENSE')])];
+await writeFile(path.join(website,'src/design-families.json'),JSON.stringify(nativeFamilies,null,2)+'\n');
+assert.equal(manifest.length,families.length);
+const notices=[['registry-MIT.txt',fileURLToPath(new URL('../assets/LICENSE',import.meta.url))],['tabler-MIT.txt',fileURLToPath(new URL('../assets/TABLER-LICENSE',import.meta.url))],...['geist','inter','space-grotesk','space-mono','doto'].map(font=>[font+'-OFL.txt',path.join(website,'node_modules/@fontsource',font,'LICENSE')])];
 for(const folder of ['licenses','public/licenses']) {
   await mkdir(path.join(website,folder),{recursive:true});
   for(const[name,source]of notices)await copyFile(source,path.join(website,folder,name));

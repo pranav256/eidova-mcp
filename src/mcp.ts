@@ -2,7 +2,7 @@ import './public-fetch.js';
 import { createMcpServer, registerReviewTool } from '../vendor/upstream/runtime.mjs';
 import { z } from 'zod';
 import { baseUrl, catalog, designFamilies, searchCatalog, sourceItem } from './catalog.js';
-import { coreTools, toolDescriptions, workflowNote } from './tool-descriptions.js';
+import { toolDescriptions, workflowNote } from './tool-descriptions.js';
 import { readFile } from 'node:fs/promises';
 import { resourcePath } from './resources.js';
 import { getPrincipleByTopic, listPrinciples, searchPrinciples, getReviewRules } from './guidance.js';
@@ -33,13 +33,12 @@ function conciseSchema<T extends z.ZodType>(schema:T):T {
 }
 const text = (value:string,structuredContent?:Record<string,unknown>) => ({content:[{type:'text' as const,text:value}],...(structuredContent?{structuredContent}:{})});
 const failure = (message:string) => ({...text(message),isError:true});
-export type ToolProfile='core'|'full';
-export function createServer(store:JsonStore,identity?:string,privateArchive?:PrivateArchive,profile:ToolProfile='core') {
+export function createServer(store:JsonStore,identity?:string,privateArchive?:PrivateArchive) {
   if(privateArchive&&!identity)throw new Error('Private captures require a private local workspace.');
   const projects=new Projects(store,identity);
   const toolNames=new Set<string>();
   function configureTool(name:string,config:RuntimeConfig,callback:RuntimeCallback) {
-    if((unavailable.has(name)&&!(name==='get-inspiration'&&privateArchive))||(profile==='core'&&!coreTools.has(name)))return null;
+    if(unavailable.has(name)&&!(name==='get-inspiration'&&privateArchive))return null;
     let inputSchema=config.inputSchema instanceof z.ZodObject?config.inputSchema:z.object(config.inputSchema??{});
     let outputSchema=config.outputSchema instanceof z.ZodObject?config.outputSchema:config.outputSchema?z.object(config.outputSchema):undefined;
     let description=toolDescriptions[name]??config.description;
@@ -58,9 +57,8 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
       case 'get-design-system-kit': {
         const componentName=z.string().regex(/^(?:_shared|[a-z0-9][a-z0-9_-]{0,80})$/);
         const component=z.union([componentName,z.array(componentName).min(1).max(24)]).optional();
-        inputSchema=inputSchema.extend({detail:z.enum(['summary','full']).optional().describe('HTML target only. Defaults to a concise handoff; use full to include complete prose instructions.')});
-        inputSchema=inputSchema.extend({component});
-        outputSchema=outputSchema!.extend({componentFiles:z.array(z.object({path:z.string(),content:z.string()})).optional(),dtcgReport:z.object({formatVersion:z.literal('2025.10'),typedTokens:z.number().int().nonnegative(),aliases:z.number().int().nonnegative(),unsupportedTokens:z.number().int().nonnegative()}).optional(),designContext:z.object({uri:z.string(),url:z.string().url()}).optional(),requiredTools:z.array(z.string()).optional(),optionalTools:z.array(z.object({name:z.string(),profile:z.string(),fallback:z.string()})).optional()});
+        inputSchema=inputSchema.extend({detail:z.enum(['summary','full']).optional().describe('HTML target only. Defaults to a concise handoff; use full to include complete prose instructions.'),component});
+        outputSchema=outputSchema!.extend({componentFiles:z.array(z.object({path:z.string(),content:z.string()})).optional(),dtcgReport:z.object({formatVersion:z.literal('2025.10'),typedTokens:z.number().int().nonnegative(),aliases:z.number().int().nonnegative(),unsupportedTokens:z.number().int().nonnegative()}).optional(),designContext:z.object({uri:z.string(),url:z.string().url()}).optional(),requiredTools:z.array(z.string()).optional(),optionalTools:z.array(z.object({name:z.string(),fallback:z.string()})).optional()});
         if(privateArchive) {
           description='Return catalog kits or saved private platform files. Captures retain their provenance; uncaptured kits and automatic installation are unavailable.';
           inputSchema=z.object({target:z.enum(['react','html','dtcg','store-screenshots','react-native','swiftui','shopify']),designSystemId:z.string().min(1).optional(),projectId:z.string().min(1).optional(),component,library:z.enum(['radix','base-ui']).optional(),screen:z.string().trim().min(1).max(80).optional(),install:z.boolean().optional(),detail:z.enum(['summary','full']).optional(),context:z.string().max(280).optional()});
@@ -88,7 +86,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
         inputSchema=z.object({query:z.string().trim().min(1).max(2000),limit:z.number().int().min(1).max(8).optional(),requiredComponents:z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]{0,80}$/)).min(1).max(12).optional()});
         callback=async({query,limit=5,requiredComponents}:{query:string;limit?:number;requiredComponents?:string[]})=>{
           const results=(await searchCatalog(query,limit,requiredComponents)).filter(item=>item.matchScore>0);
-          const matches=results.map(item=>({id:item.id,name:item.title,description:item.family.description,personality:item.personality.join(', '),family:item.family.title,variant:item.variant,font:item.font,radius:item.borderRadius,matchedTerms:item.matchedTerms,useCases:item.family.useCases,tradeoff:item.family.tradeoff,previewUrl:`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?specimen=${item.family.representative}`,next:{tool:'get-design-system-kit',arguments:{target:'react',designSystemId:item.id,component:requiredComponents??['button','input']}}}));
+          const matches=results.map(item=>({id:item.id,name:item.title,description:item.family.description,personality:item.personality.join(', '),family:item.family.title,variant:item.variant,font:item.font,radius:item.borderRadius,source:item.source,componentSource:item.componentSource,matchedTerms:item.matchedTerms,useCases:item.family.useCases,tradeoff:item.family.tradeoff,previewUrl:item.source==='bundled'?(item.sourcePreviewUrl??`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.id}`):`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.family.representative}`,next:{tool:'get-design-system-kit',arguments:{target:'react',designSystemId:item.id,component:requiredComponents??['button','input']}}}));
           const result={buildInstructions:workflowNote,matches,...(!matches.length?{nextStep:'Try a family name, style or font, or remove component requirements; no matching systems were found.'}:{})};
           return text([workflowNote,...matches.map(item=>`${item.name} (${item.id}): ${item.useCases.join('; ')}. ${item.tradeoff}`),matches.length?`Next: get-design-system-kit with the selected designSystemId, target:react, component:${JSON.stringify(requiredComponents??['button','input'])}.`:result.nextStep].join('\n\n'),result);
         };
@@ -130,12 +128,13 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     }
     if(['get-design-system-kit','extract-design-system','preview-design-system'].includes(name)) {
       const execute=callback;
-      if(name!=='extract-design-system')outputSchema=outputSchema!.extend({viewLabel:z.enum(['View components','View tokens']).optional(),familyPreviewUrl:z.string().url().optional()});
+      if(name!=='extract-design-system')outputSchema=outputSchema!.extend({viewLabel:z.enum(['View components','View tokens']).optional(),familyPreviewUrl:z.string().url().optional(),themeSource:z.object({kind:z.enum(['registry','bundled']),componentSource:z.string(),license:z.string(),uri:z.string().optional(),tokenUri:z.string().optional(),previewUrl:z.string().url().optional()}).optional()});
       callback=async(args:Record<string,unknown>,extra:unknown)=>{
         if(args.designSystemId&&args.projectId)return failure('Use designSystemId or projectId, not both.');
+        if(name==='get-design-system-kit'&&privateArchive&&['react-native','swiftui','shopify'].includes(String(args.target)))return privateArchive.kit(args as Parameters<PrivateArchive['kit']>[0]);
+        const info=args.designSystemId?(await catalog()).find(item=>item.id===args.designSystemId):undefined;
         if(name==='get-design-system-kit') {
-          if(args.designSystemId&&!(await catalog()).some(item=>item.id===args.designSystemId))return failure('Theme not found. Use find-design-system to choose a valid ID. Nothing was installed.');
-          if(privateArchive&&['react-native','swiftui','shopify'].includes(String(args.target)))return privateArchive.kit(args as Parameters<PrivateArchive['kit']>[0]);
+          if(args.designSystemId&&!info)return failure('Theme not found. Use find-design-system to choose a valid ID. Nothing was installed.');
           if(privateArchive&&args.install)return failure('Automatic installation is unavailable. Call with install:false to retrieve a kit.');
           const selection=args.component;
           args={...args,library:args.library??'radix',...(selection!==undefined&&args.target==='react'?{component:[...new Set(Array.isArray(selection)?selection:[selection])]}:{})};
@@ -145,15 +144,15 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
         const structured={...result.structuredContent};delete structured.shotUrl;
         if(name==='get-design-system-kit') {
           structured.requiredTools=['find-design-system','get-design-system-kit','get-ui-principle','get-ux-principle','get-review-rules','review-ui-code','check-comprehension','inspect-spacing'];
-          structured.optionalTools=['find-icons','get-icon-files'].map(name=>({name,profile:'full',fallback:'Preserve icons already embedded in the kit, use text labels and omit extra decorative icons.'}));
-          structured.iconInstructions='Preserve the kit’s embedded icons. Optional extra icon search: find-icons and get-icon-files are available in Full at /mcp/full; reconnect after switching. Core can use text labels and omit extra decorative icons.';
+          structured.optionalTools=['find-icons','get-icon-files'].map(name=>({name,fallback:'Preserve icons already embedded in the kit, use text labels and omit extra decorative icons.'}));
+          structured.iconInstructions='Preserve the kit’s embedded icons. Use find-icons and get-icon-files for additional bundled icons, or use text labels and omit extra decorative icons.';
         }
         if(name==='get-design-system-kit'&&args.target==='dtcg'&&typeof structured.tokensJson==='string') {
           const {document,report}=normalizeDtcg(structured.tokensJson);
           structured.tokensJson=JSON.stringify(document,null,2);structured.dtcgReport=report;
           structured.buildInstructions='DTCG 2025.10 typed subset. Simple CSS variable aliases become token references. Unsupported values are retained under $extensions["org.eidova.export"].unsupported and in tokensCss; consumers may ignore them. No universal importer compatibility is claimed.';
         }
-        if(name==='get-design-system-kit'&&args.target==='react'&&'buildInstructions'in structured)structured.buildInstructions=workflowNote+' Required: use Tailwind 4, the @/* alias and components.json; preserve embedded component icons. Optional icons: `find-icons` is in the Full profile at /mcp/full (reconnect after switching). In Core, keep embedded icons, use text labels and omit extra decorative icons.';
+        if(name==='get-design-system-kit'&&args.target==='react'&&'buildInstructions'in structured)structured.buildInstructions=workflowNote+' Required: use Tailwind 4, the @/* alias and components.json; preserve embedded component icons. Use find-icons and get-icon-files for additional bundled icons, or use text labels and omit extra decorative icons.';
         if(name==='get-design-system-kit'&&args.target==='html'&&typeof structured.buildInstructions==='string'&&args.detail!=='full')structured.buildInstructions=[
           'Required: paste tokensCss and componentCss verbatim.',
           '1. Read designContext; merge it into DESIGN.md before building.',
@@ -162,26 +161,30 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
           '4. Apply hierarchyPolicy, compositionPolicy, hoverPolicy and textColorPolicy. Verify computed text contrast at 4.5:1.',
           '5. Review source, copy and rendered geometry; fix critical/serious findings, then inspect screenshots and test keyboard/task behavior. Unverified checks remain open.',
           '',
-          'Optional: find-icons and get-icon-files are in Full at /mcp/full (reconnect after switching). Core preserves embedded icons, uses text labels and omits decorative icons.',
+          'Optional: use find-icons and get-icon-files for additional bundled icons, or preserve embedded icons and use text labels.',
           'Full prose: detail:"full". CSS, examples and policies remain in structuredContent.',
         ].join('\n');
         if(name==='get-design-system-kit'&&args.target==='react'&&typeof structured.installCommand==='string')structured.installCommand=structured.installCommand.replace(/^\[ -f components\.json \][\s\S]*?\n\n/,'').replace(/ -o\b/g,'');
-        if(name==='get-design-system-kit'&&args.target==='react'&&args.designSystemId&&args.component) {
-          const info=(await catalog()).find(item=>item.id===args.designSystemId)!;
+        if(name==='get-design-system-kit'&&args.target==='react'&&info&&args.component) {
           const names=Array.isArray(args.component)?args.component:[args.component];
           const items=await Promise.all(names.filter(name=>typeof name==='string'&&info.components.includes(name)).map(name=>sourceItem(info.id,String(name))));
           structured.componentFiles=items.flatMap(item=>(item.files??[]).map(({path,content})=>({path,content})));
         }
-        if(args.designSystemId) {
-          const info=(await catalog()).find(item=>item.id===args.designSystemId);
-          if(info) {
-            if(name==='get-design-system-kit'&&['react','html','dtcg','store-screenshots'].includes(String(args.target))) {
-              structured.designContext={uri:`design://systems/${info.id}/design.md`,url:`${baseUrl()}/api/design-systems/${info.id}/design.md`};
-              structured.buildInstructions=String(structured.buildInstructions??'')+' Read designContext before implementation: save as DESIGN.md if absent, otherwise merge without overwriting existing rules; then read globals and only the needed components.';
-            }
-            structured.familyPreviewUrl=`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?specimen=${info.family.representative}`;
-            structured.viewUrl=info.variant?`${baseUrl()}/registry/${info.id}/globals.json`:structured.familyPreviewUrl;
-            structured.viewLabel=info.variant?'View tokens':'View components';
+        if(info) {
+          if(name==='get-design-system-kit'&&['react','html','dtcg','store-screenshots'].includes(String(args.target))) {
+            structured.designContext={uri:`design://systems/${info.id}/design.md`,url:`${baseUrl()}/api/design-systems/${info.id}/design.md`};
+            structured.buildInstructions=String(structured.buildInstructions??'')+' Read designContext before implementation: save as DESIGN.md if absent, otherwise merge without overwriting existing rules; then read globals and only the needed components.';
+          }
+          structured.familyPreviewUrl=`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${info.family.representative}`;
+          structured.viewUrl=info.variant?`${baseUrl()}/registry/${info.id}/globals.json`:structured.familyPreviewUrl;
+          structured.viewLabel=info.variant?'View tokens':'View components';
+          structured.themeSource={kind:info.source,componentSource:info.componentSource,license:info.license,...(info.sourceUri?{uri:info.sourceUri}:{}),...(info.sourceTokenUri?{tokenUri:info.sourceTokenUri}:{}),...(info.sourcePreviewUrl?{previewUrl:info.sourcePreviewUrl}:{})};
+          if(info.source==='bundled') {
+            structured.familyPreviewUrl=`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${info.id}`;
+            structured.viewUrl=info.sourcePreviewUrl??structured.familyPreviewUrl;
+            structured.viewLabel='View components';
+            structured.installNote=`Shared ${info.componentSource} React scaffold adapted to source palette, typography and corner tokens; original package license: ${info.license}; scaffold source: MIT.`;
+            structured.buildInstructions=String(structured.buildInstructions??'')+` This is a token-adapted shared ${info.componentSource} scaffold, not a brand-authored component port. Read themeSource.uri and themeSource.tokenUri for original materials and license terms; original source styles and licensed font files are not automatically installed.`;
           }
         }
         const htmlHandoff=name==='get-design-system-kit'&&args.target==='html'&&args.detail!=='full';
@@ -211,7 +214,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
   server.registerTool('read-resource',{description:'Read an Eidova resource manifest or file using a URI from search-resources. Text is paginated by Unicode characters; follow nextOffset to finish. Binary assets return typed download links. File reads never execute content.',inputSchema:{uri:z.string().min(1).max(2000),offset:z.number().int().min(0).max(10000000).default(0),limit:z.number().int().min(1).max(24000).default(12000)}},async({uri,offset,limit})=>text(JSON.stringify(await readBundledResource(uri,offset,limit))));
   server.registerTool('get-capabilities',{inputSchema:{}},async()=>{
     const entries=await bundledEntries();
-    return text(JSON.stringify({version:'0.2.0',profile,systems:(await catalog()).length,families:designFamilies.length,library:{total:entries.length,kinds:Object.fromEntries(bundledKinds.map(kind=>[kind,entries.filter(entry=>entry.kind===kind).length])),readTool:'read-resource',searchTool:'search-resources'},tools:[...toolNames],iconSearch:{tool:'find-icons',profile:'full',fallback:'Preserve icons embedded in the kit, use text labels and omit extra decorative icons.'},generation:'deterministic base reuse and supplied token overrides',retrieval:'lexical',execution:'source, evidence and commands only; no hosted installation/rendering',dashboardCapture:'Local browser capture: eidova-mcp review-browser <loopback-url>; hosted browser capture unavailable.',keyRecovery:'unavailable',fullEndpoint:`${baseUrl()}/mcp/full`,coreEndpoint:`${baseUrl()}/mcp`,omitted:[...unavailable].filter(name=>name!=='get-inspiration'||!privateArchive),privateWorkspace:Boolean(identity),...(privateArchive?{archive:privateArchive.summary()}:{})}));
+    return text(JSON.stringify({version:'0.2.0',systems:(await catalog()).length,families:designFamilies.length,library:{total:entries.length,kinds:Object.fromEntries(bundledKinds.map(kind=>[kind,entries.filter(entry=>entry.kind===kind).length])),readTool:'read-resource',searchTool:'search-resources'},tools:[...toolNames],iconSearch:{tool:'find-icons',fallback:'Preserve icons embedded in the kit, use text labels and omit extra decorative icons.'},generation:'deterministic base reuse and supplied token overrides',retrieval:'lexical',execution:'source, evidence and commands only; no hosted installation/rendering',dashboardCapture:'Local browser capture: eidova-mcp review-browser <loopback-url>; hosted browser capture unavailable.',keyRecovery:'unavailable',endpoint:`${baseUrl()}/mcp`,omitted:[...unavailable].filter(name=>name!=='get-inspiration'||!privateArchive),privateWorkspace:Boolean(identity),...(privateArchive?{archive:privateArchive.summary()}:{})}));
   });
   const workflow=awaitWorkflow;
   server.registerResource('eidova-license','design://eidova/license',{mimeType:'text/plain',description:'Apache-2.0 license for the bundled Eidova content; package overrides are linked in each manifest.'},async uri=>({contents:[{uri:uri.href,mimeType:'text/plain',text:await readFile(resourcePath('content/eidova/LICENSE'),'utf8')}]}));

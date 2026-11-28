@@ -2,14 +2,14 @@ import { randomUUID } from 'node:crypto';
 import { designConfigSchema, type DesignConfig } from './schema.js';
 import { registryItem, sourceItem, tokensCss, baseUrl } from './catalog.js';
 import type { JsonStore } from './store.js';
-import { cssRules, tokenScopes, inlineRegistryCss, type TokenScopes } from './registry-css.js';
+import { cssDeclarations, cssRules, tokenScopes, inlineRegistryCss, type TokenScopes } from './registry-css.js';
 import { extractFromSources, formatExtraction } from '../vendor/upstream/runtime.mjs';
 
 export type ThemeProject = {id: string; owner: string; name: string; baseDesignSystemId: string; brandCss?: string; config: DesignConfig; createdAt: string};
 
 function declarations(selector: string, values: Record<string, string>): string {
-  const lines = Object.entries(values).map(([name, value]) => `  ${name}: ${value};`);
-  return lines.length ? `${selector} {\n${lines.join('\n')}\n}` : '';
+  const lines = cssDeclarations(values);
+  return lines ? `${selector} {\n${lines}\n}` : '';
 }
 
 /** Only extracted declarations are retained; caller CSS never contributes rules or imports. */
@@ -64,8 +64,8 @@ export class Projects {
     const baseline = await tokensCss(project.baseDesignSystemId);
     const {colors, radius, font, density} = project.config;
     const brand = brandTokens(project.brandCss ?? '');
-    const baseTokens = tokenScopes(baseline);
     const baselineRules = cssRules(baseline);
+    const baseTokens = tokenScopes(baselineRules);
     const baseLayer = baselineRules['@layer base'];
     const html = typeof baseLayer === 'object' ? baseLayer.html : undefined;
     const inheritedFont = typeof html === 'object' && typeof html['font-family'] === 'string' ? html['font-family'] : 'system-ui, sans-serif';

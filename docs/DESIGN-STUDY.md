@@ -11,7 +11,7 @@
 
 ## Eidova Implementation Decisions
 
-Eidova keeps its native component registry, eight editorial families, and source/copy/spacing review workflow. It adopts the portable handoff pattern through generated `DESIGN.md`, and exposes the bundled reference catalog separately through `search-resources` and MCP resource reads.
+Eidova keeps its original 31 component kits, eight editorial families, and source/copy/spacing review workflow. One catalog now includes 229 themes by adapting complete bundled palettes to the existing Minimal Light React scaffold. Exact source manifests, token files and original preview materials remain available through `search-resources` and MCP resource reads. Partial examples and external workflows remain resources rather than being labelled complete themes.
 
 The document is available at `GET /api/design-systems/:id/design.md` and the discoverable MCP resource `design://systems/{id}/design.md`. Kit results carry only these links and a short read-order instruction. Documents derive from the existing catalog and globals registry, include a source CSS SHA-256, distinguish representative previews from exact variant source, and require merging rather than overwriting existing project instructions.
 
@@ -19,6 +19,6 @@ Family suitability and tradeoffs are editorial recommendations grounded in [DESI
 
 ## Verification and Limits
 
-`tests/design-context.test.ts` checks all catalog documents for deterministic identity, token values, and source hashes; representative/variant distinctions; bounded document size; HTTP/resource parity and discovery; unknown and traversal-like IDs; kit schema compatibility; core tool count; and component-constrained search.
+`tests/design-context.test.ts` checks all catalog documents for deterministic identity, token values, and source hashes; representative/variant distinctions; bounded document size; HTTP/resource parity and discovery; unknown and traversal-like IDs; kit schema compatibility; public tool count; and component-constrained search.
 
 A globals registry scope named `light` can hold the system's original dark palette. The document preserves field names and values, explains that limitation, and points to original CSS for selectors and font setup. A hash identifies source bytes; it is not rendered verification or accessibility certification.

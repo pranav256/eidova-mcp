@@ -17,13 +17,13 @@ and source attribution files remain available. Each plugin manifest and its orig
 template metadata retain author, publisher and license information. Video packages
 also link `design://eidova/catalogs/video-attributions`.
 
-These are reference packages, separate from Eidova's 31 installable React registry IDs.
+All 152 design-system packages and 53 additional complete resource palettes participate in the same 229-theme catalog as the original 31 React kits (seven overlapping system IDs are counted once). Added themes map source tokens to the checked-in Minimal Light React scaffold. Their source layouts and materials are available through the original resources; this does not claim a native component port for each brand.
 Some skills are curated pointers, not complete workflows. External tools, services,
 fonts and dependencies mentioned by the source are not bundled merely because a
 document links them. Included local assets, fonts, audio and video are preserved.
 No imported scripts, HTML or skills execute on the server.
 
-Both core (13 tools) and full (41 public / 42 owner tools) include `search-resources` and `read-resource`. Search first:
+The complete interface (41 public HTTP tools / 42 owner or local stdio tools) includes `search-resources` and `read-resource`. Search first:
 
 ```json
 {"query":"linear","kind":"design-systems","limit":8,"offset":0}
@@ -103,8 +103,8 @@ provider APIs. A failed preview preserves the file selection and offers retry or
 **Read source**. The reader accepts indexed assets up to 16 MiB, including the
 original landing-page images that exceed the previous 1 MiB limit.
 
-These are upstream source packages with their own build instructions. The existing
-31 Eidova Radix registry kits remain available. Packages needing build tools,
+These are upstream source packages with their own build instructions. The unified
+229-theme registry preserves the original 31 component kits and adapts added source palettes to the shared scaffold. Packages needing build tools,
 external assets or generation services retain those dependencies; the library
 does not claim every linked workflow or preview interaction runs without them.
 

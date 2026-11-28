@@ -103,7 +103,7 @@ test('all imported files retain hashes, entrypoints and retrievable license noti
 
 test('core MCP search, manifests, nested files and HTTP downloads expose the same bytes safely', async () => {
   const store={get:async()=>null,set:async()=>{throw new Error('Read-only test');},update:async()=>{throw new Error('Read-only test');}};
-  const server=createServer(store,undefined,undefined,'core');
+  const server=createServer(store);
   const client=new Client({name:'bundle-test',version:'1'});
   const [a,b]=InMemoryTransport.createLinkedPair();
   const listener=app.listen(0,'127.0.0.1');await once(listener,'listening');

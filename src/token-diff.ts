@@ -1,25 +1,9 @@
 import { isDeepStrictEqual } from 'node:util';
-import { cssRules } from './registry-css.js';
+import { tokenScopes } from './registry-css.js';
 
 type Entry = { scope: string; path: string[]; value: unknown; type?: string };
-const darkSelectors = new Set(['.dark', ':root.dark', 'html.dark']);
-
 function cssEntries(source: string): Entry[] {
-  const scopes = new Map<string, Map<string, string>>([
-    ['light', new Map()], ['dark', new Map()], ['theme', new Map()],
-  ]);
-  // shortcut: compare Eidova's token selectors and @theme declarations; add cascade matching for arbitrary stylesheets.
-  for (const [selector, declarations] of Object.entries(cssRules(source))) {
-    if (typeof declarations !== 'object') continue;
-    for (const part of selector.split(',').map(value => value.trim())) {
-      const scope = part === ':root' ? 'light' : darkSelectors.has(part) ? 'dark' : /^@theme(?:\s|$)/.test(part) ? 'theme' : '';
-      if (!scope) continue;
-      for (const [name, value] of Object.entries(declarations)) {
-        if (name.startsWith('--') && typeof value === 'string') scopes.get(scope)!.set(name, value);
-      }
-    }
-  }
-  return [...scopes].flatMap(([scope, tokens]) => [...tokens].map(([name, value]) => ({ scope, path: [name], value })));
+  return Object.entries(tokenScopes(source)).flatMap(([scope, tokens]) => Object.entries(tokens).map(([name, value]) => ({ scope, path: [name], value })));
 }
 
 function object(value: unknown): value is Record<string, unknown> {

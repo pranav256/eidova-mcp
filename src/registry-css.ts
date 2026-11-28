@@ -1,5 +1,9 @@
 export type CssRules = { [key: string]: string | CssRules };
-export type TokenScopes = {light: Record<string, string>; dark: Record<string, string>};
+export type TokenScopes = Record<'light' | 'dark' | 'theme', Record<string, string>>;
+
+export function cssDeclarations(values: Record<string, string>): string {
+  return Object.entries(values).map(([name, value]) => `  ${name}: ${value};`).join('\n');
+}
 
 export function mergeCssRules(target: CssRules, incoming: CssRules): CssRules {
   for (const [key, value] of Object.entries(incoming)) {
@@ -63,14 +67,15 @@ export function cssRules(source: string): CssRules {
   return block();
 }
 
-export function tokenScopes(css: string): TokenScopes {
-  const scopes: TokenScopes = { light: {}, dark: {} };
-  for (const [selector, declarations] of Object.entries(cssRules(css))) {
+export function tokenScopes(source: string | CssRules): TokenScopes {
+  const scopes: TokenScopes = { light: {}, dark: {}, theme: {} };
+  // shortcut: recognize Eidova's token selectors and @theme; add cascade matching for arbitrary stylesheets.
+  for (const [selector, declarations] of Object.entries(typeof source === 'string' ? cssRules(source) : source)) {
     if (typeof declarations !== 'object') continue;
     const tokens = Object.fromEntries(Object.entries(declarations).filter(([name, value]) => name.startsWith('--') && typeof value === 'string')) as Record<string, string>;
     for (const part of selector.split(',').map(value => value.trim())) {
-      if (part === ':root') Object.assign(scopes.light, tokens);
-      if (['.dark', ':root.dark', 'html.dark'].includes(part)) Object.assign(scopes.dark, tokens);
+      const scope = part === ':root' ? 'light' : ['.dark', ':root.dark', 'html.dark'].includes(part) ? 'dark' : /^@theme(?:\s|$)/.test(part) ? 'theme' : undefined;
+      if (scope) Object.assign(scopes[scope], tokens);
     }
   }
   return scopes;
@@ -86,12 +91,13 @@ type InlineItem = {
 
 /** Inline trusted registry CSS into shadcn's configured stylesheet. */
 export function inlineRegistryCss<T extends InlineItem>(item: T, css: string, removeDetachedCss = false): T {
-  const scopes = tokenScopes(css);
+  const rules = cssRules(css);
+  const scopes = tokenScopes(rules);
   const names = (tokens: Record<string, string>) => Object.fromEntries(Object.entries(tokens).map(([name, value]) => [name.replace(/^--/, ''), value]));
   const previous = item.cssVars ?? {};
   const light = {...names(previous.light ?? {}), ...names(scopes.light)};
   const dark = {...light, ...names(previous.dark ?? {}), ...names(scopes.dark)};
-  const styles = mergeCssRules((item.css ?? {}) as CssRules, cssRules(css));
+  const styles = mergeCssRules((item.css ?? {}) as CssRules, rules);
   const theme = names(previous.theme ?? {});
   // shadcn treats property keys below css at-rules as selectors. Theme
   // declarations must use cssVars.theme; keyframes use top-level css rules.

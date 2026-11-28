@@ -50,11 +50,12 @@ try {
     try {assert.throws(()=>execFileSync(process.execPath,[entry,'doctor'],{cwd:consumer,stdio:'pipe'}),error=>/Reinstall the package or rebuild/.test(String(error.stderr)),relative);}
     finally {await writeFile(asset,original);}
   }
-  assert.throws(()=>execFileSync(process.execPath,[entry,'--profile','invalid'],{cwd:consumer,stdio:'pipe'}));
+  assert.doesNotMatch(help,/--profile/);
+  for(const profile of ['core','full'])assert.throws(()=>execFileSync(process.execPath,[entry,'--profile',profile],{cwd:consumer,stdio:'pipe'}));
   const client=new Client({name:'packed-package-client',version:'1'});
   try {
     await client.connect(new StdioClientTransport({command:process.execPath,args:[entry],cwd:consumer}));
-    assert.equal((await client.listTools()).tools.length,13);
+    assert.equal((await client.listTools()).tools.length,42);
     const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',component:['button']}});
     assert.ok(!kit.isError);const origin=new URL(kit.structuredContent.designContext.url).origin;
     assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
@@ -73,5 +74,5 @@ try {
     const font=await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/plugins/video-templates-frame-build-minimal/files/source/fonts/f6e772e776f666632.woff2'}});
     assert.equal(JSON.parse(font.content[0].text).mimeType,'font/woff2');
   } finally {await client.close();}
-  console.log(JSON.stringify({version,files:packed.files.length,packedBytes:packed.size,unpackedBytes:packed.unpackedSize,scope:'tarball install, assets, diagnostics and stdio core from a path containing spaces'}));
+  console.log(JSON.stringify({version,files:packed.files.length,packedBytes:packed.size,unpackedBytes:packed.unpackedSize,scope:'tarball install, assets, diagnostics and complete stdio tools from a path containing spaces'}));
 } finally {assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}

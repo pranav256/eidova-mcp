@@ -9,30 +9,32 @@ import {createServer} from '../src/mcp.js';
 import {LocalFileStore} from '../src/store.js';
 import {getReviewRules} from '../src/guidance.js';
 
-test('core is the default and capability discovery matches the registered tools',async()=>{
-  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-default-profile-'));
+test('default discovery includes all public tools and matches capabilities',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-default-discovery-'));
   const server=createServer(new LocalFileStore(directory));
-  const client=new Client({name:'default-profile-test',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
+  const client=new Client({name:'default-discovery-test',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
   try {
     await server.connect(b);await client.connect(a);
     const tools=(await client.listTools()).tools;
-    assert.equal(tools.length,13);assert.ok(tools.every(tool=>tool.annotations?.readOnlyHint));
+    assert.equal(tools.length,41);
     const result=await client.callTool({name:'get-capabilities',arguments:{}});
     const capabilities=JSON.parse((result.content as {text:string}[])[0].text);
-    assert.equal(capabilities.profile,'core');
+    assert.equal(Object.hasOwn(capabilities,'profile'),false);
     assert.deepEqual(capabilities.tools.sort(),tools.map(tool=>tool.name).sort());
-    assert.match(capabilities.fullEndpoint,/\/mcp\/full$/);assert.match(capabilities.coreEndpoint,/\/mcp$/);
+    assert.match(capabilities.endpoint,/\/mcp$/);
+    assert.equal(Object.hasOwn(capabilities,'fullEndpoint'),false);assert.equal(Object.hasOwn(capabilities,'coreEndpoint'),false);
   } finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
 });
 
-test('core discovery is small, typed, read-only and preserves executable validation',async()=>{
-  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-profile-'));
-  const server=createServer(new LocalFileStore(directory),undefined,undefined,'core');
+test('public discovery stays compact and typed while preserving executable validation',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-discovery-'));
+  const server=createServer(new LocalFileStore(directory));
   const client=new Client({name:'plain-mcp-client',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
   try {
     await server.connect(b);await client.connect(a);
-    const list=await client.listTools();assert.equal(list.tools.length,13);assert.ok(Buffer.byteLength(JSON.stringify(list))<=32*1024);
-    assert.ok(list.tools.every(tool=>tool.annotations?.readOnlyHint));
+    const list=await client.listTools();assert.equal(list.tools.length,41);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);
+    assert.ok(list.tools.filter(tool=>!['create-design-system','set-design-config'].includes(tool.name)).every(tool=>tool.annotations?.readOnlyHint));
+    assert.ok(list.tools.filter(tool=>['create-design-system','set-design-config'].includes(tool.name)).every(tool=>tool.annotations?.readOnlyHint===false));
     assert.ok(!list.tools.some(tool=>tool.name==='set-team-rules'));
     const review=list.tools.find(tool=>tool.name==='review-ui-code')!;
     assert.equal((review.inputSchema.properties!.files as {maxItems:number}).maxItems,24);
@@ -40,13 +42,13 @@ test('core discovery is small, typed, read-only and preserves executable validat
     assert.equal((await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'unknown'}})).isError,true);
     const search=await client.callTool({name:'find-design-system',arguments:{query:'minimal SaaS dashboard'}});assert.ok(!search.isError);assert.ok(Buffer.byteLength(JSON.stringify(search))<=8*1024);
     const data=search.structuredContent as {matches:{id:string;family:string}[]};assert.ok(data.matches.length>0);assert.equal(new Set(data.matches.map(item=>item.family)).size,data.matches.length);
-    const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',component:'button'}});
+    const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'editorial-dark',component:'button'}});
     const details=kit.structuredContent as Record<string,unknown>;
     assert.ok(!kit.isError);assert.match(JSON.stringify(details.componentFiles),/buttonVariants/);
     assert.equal((details.iconLibrary as {id:string}).id,'lucide');
-    assert.match(String(details.viewUrl),/specimen=minimal-light/);
+    assert.match(String(details.viewUrl),/preview=editorial-dark/);
     assert.doesNotMatch(String(details.installCommand),/ -o\b/);
-    assert.equal((await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',component:'missing-component'}})).isError,true);
+    assert.equal((await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'editorial-dark',component:'missing-component'}})).isError,true);
     const table=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'lumen-dark',component:['table']}});
     assert.ok(!table.isError);
     const tableKit=table.structuredContent as {componentFiles:{path:string;content:string}[];installCommand:string};
@@ -55,7 +57,7 @@ test('core discovery is small, typed, read-only and preserves executable validat
     assert.doesNotMatch(tableKit.installCommand,/\/all\.json/);
     assert.ok(!Object.hasOwn(list.tools.find(tool=>tool.name==='get-design-system-kit')!.inputSchema.properties!,'components'));
     for (const selection of [{component:[]},{component:['button','missing-component']}]) {
-      assert.equal((await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'minimal-light',...selection}})).isError,true);
+      assert.equal((await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'editorial-dark',...selection}})).isError,true);
     }
     assert.equal((await client.callTool({name:'find-design-system',arguments:{query:' ',limit:99}})).isError,true);
     const resource=await client.readResource({uri:'design://principles/ux/forms'});assert.match(JSON.stringify(resource),/label/i);
@@ -67,9 +69,9 @@ test('core discovery is small, typed, read-only and preserves executable validat
   } finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
 });
 
-test('full profile preserves discovery and stays within the size budget',async()=>{
-  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-full-profile-'));
-  const server=createServer(new LocalFileStore(directory),'owner',undefined,'full');const client=new Client({name:'full-client',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
+test('owner discovery adds private rule storage and stays within the size budget',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-owner-discovery-'));
+  const server=createServer(new LocalFileStore(directory),'owner');const client=new Client({name:'owner-client',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
   try {await server.connect(b);await client.connect(a);const list=await client.listTools();assert.equal(list.tools.length,42);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);assert.ok(list.tools.some(tool=>tool.name==='set-team-rules'));assert.ok((client.getInstructions()??'').length<1000);}
   finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
 });

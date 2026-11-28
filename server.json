@@ -12,8 +12,7 @@
       "identifier": "eidova-mcp",
       "version": "0.2.0",
       "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
-      "packageArguments": [{ "type": "named", "name": "--profile", "value": "core" }]
+      "transport": { "type": "stdio" }
     }
   ],
   "remotes": [{ "type": "streamable-http", "url": "https://eidova-mcp.vercel.app/mcp" }]

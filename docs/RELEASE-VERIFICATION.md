@@ -1,11 +1,18 @@
 # Eidova verification
 
+## Current source interface - 28 November 2026
+
+The service now exposes one complete MCP interface at `/mcp`: 41 public HTTP tools,
+42 tools with workspace ownership, and all 42 tools over local stdio. The CLI has
+no `--profile` option. Deployment and publication require separate verification.
+The dated results below retain the interfaces and measurements checked at that time.
+
 ## Pre-release local checks - 25 November 2026
 
-The current service uses EIDOVA_* settings, design://eidova resource URIs,
-the component input for scoped kits and explicit first-visit steps. Only /mcp
-and /mcp/full serve the protocol. Superseded aliases and redundant resource
-wrappers have been removed.
+The service checked on 25 November used EIDOVA_* settings, design://eidova resource
+URIs, the component input for scoped kits and explicit first-visit steps. At that
+time, /mcp and /mcp/full served the protocol. Superseded aliases and redundant
+resource wrappers had been removed.
 
 The library contains 784 active packages. Remaining source files retain their
 recorded hashes and licenses. Resource reads validate paths, sizes and hashes.

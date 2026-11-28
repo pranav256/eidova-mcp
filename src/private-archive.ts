@@ -1,8 +1,8 @@
 /** Opt-in, offline capture reader. Only the stdio entry point loads an archive. */
-import { createHash } from 'node:crypto';
 import { open, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
+import { sha256Hex } from './hash.js';
 
 const MAX_CAPTURE_BYTES = 16 * 1024 * 1024;
 const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
@@ -61,7 +61,7 @@ export class PrivateArchive {
   summary() {
     const images=new Set<string>();
     for (const blocks of [...this.#sets.map(set=>set.content),...this.#kits.map(kit=>kit.result.content)]) {
-      for (const block of blocks) if (block.type==='image') images.add(createHash('sha256').update(Buffer.from(block.data,'base64')).digest('hex'));
+      for (const block of blocks) if (block.type==='image') images.add(sha256Hex(Buffer.from(block.data,'base64')));
     }
     return {
       mode:'private-stdio-offline',completeness:'saved samples only',referenceSets:this.#sets.length,uniqueImages:images.size,
@@ -119,7 +119,7 @@ export async function loadPrivateArchive(directory:string) {
     if (bytes>MAX_ARCHIVE_BYTES) throw new Error('Private archive exceeds the 128 MiB limit.');
     const record=JSON.parse(buffer.toString('utf8'));
     if (record.httpStatus!==200 || record.response?.result?.isError || !['get-inspiration','get-design-system-kit'].includes(record.arguments?.name)) continue;
-    if (typeof record.rawBody!=='string' || createHash('sha256').update(record.rawBody).digest('hex')!==record.responseSha256) throw new Error(`Capture body hash mismatch: ${name}`);
+    if (typeof record.rawBody!=='string' || sha256Hex(record.rawBody)!==record.responseSha256) throw new Error(`Capture body hash mismatch: ${name}`);
     if (JSON.stringify(JSON.parse(record.rawBody))!==JSON.stringify(record.response)) throw new Error(`Capture response differs from its original body: ${name}`);
     const source={capture:name,timestamp:z.string().datetime().parse(record.timestamp),responseSha256:z.string().regex(/^[a-f0-9]{64}$/).parse(record.responseSha256)};
     const request=requestSchema.parse(record.arguments.arguments);
@@ -137,7 +137,7 @@ export async function loadPrivateArchive(directory:string) {
     const commit=()=>{
       if (!current) return;
       const key=JSON.stringify([current.type,current.platform,current.title,current.content]);
-      const digest=createHash('sha256').update(key).digest('hex');
+      const digest=sha256Hex(key);
       if (!seen.has(digest)) {seen.add(digest);sets.push(current);}
     };
     for (const block of result.content) {

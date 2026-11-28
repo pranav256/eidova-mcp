@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { resourcePath } from './resources.js';
-import { baseUrl } from './catalog.js';
+import { baseUrl } from './public-url.js';
+import { sha256Hex } from './hash.js';
 
 export const bundledKinds = ['design-systems','design-templates','plugins','templates','catalogs','skills'] as const;
 export type BundledEntry = {kind:typeof bundledKinds[number];id:string;sourcePath?:string;repository?:string;revision?:string;name:string;description:string;category:string;license:string;entrypoint:string;sourceUrl:string;preview?:{type:'html';path:string}|{type:'image'|'video';url:string};attributionUris?:string[];licensePaths:string[];files:{path:string;storagePath?:string;bytes:number;sha256:string;binary:boolean;mimeType?:string}[]};
@@ -30,8 +30,7 @@ export async function searchResources(query='', kind?:string, limit=8, offset=0)
     matches:entries.slice(offset,offset+limit).map(({entry:{files,licensePaths,...entry}}) => ({...entry,fileCount:files.length,uri:entryUri(entry),entrypointUri:fileUri(entry,entry.entrypoint),next:{tool:'read-resource',arguments:{uri:entryUri(entry)}}}))};
 }
 export async function bundledManifest(entry:BundledEntry) {
-  const catalog = bundle;
-  const repository = entry.repository ?? catalog.repository, revision = entry.revision ?? catalog.revision;
+  const repository = entry.repository ?? bundle.repository, revision = entry.revision ?? bundle.revision;
   const endpoint=`${baseUrl()}/api/resources/${entry.kind}/${entry.id}`;
   return { ...entry, repository, revision, note:resourceNote,
     ...(entry.preview?.type==='html'?{preview:{...entry.preview,url:`${endpoint}/preview?path=${encodeURIComponent(entry.preview.path)}`}}:{}),
@@ -45,7 +44,7 @@ export async function bundledFile(kind:string, id:string, file:string) {
   const storagePath = metadata?.storagePath ?? `${entry ? sourcePath(entry) : ''}/${file}`;
   if (!metadata || !safePath(file) || !safePath(storagePath)) return null;
   const bytes = await readFile(resourcePath(`content/eidova/${storagePath}`));
-  if (bytes.length !== metadata.bytes || createHash('sha256').update(bytes).digest('hex') !== metadata.sha256) throw new Error('Bundled resource integrity check failed.');
+  if (bytes.length !== metadata.bytes || sha256Hex(bytes) !== metadata.sha256) throw new Error('Bundled resource integrity check failed.');
   return {bytes,metadata};
 }
 
@@ -54,7 +53,7 @@ export async function readBundledResource(uri:string, offset=0, limit=12000) {
   let bytes:Buffer, path:string, sha256:string, url:string;
   if(uri==='design://eidova/license') {
     bytes=await readFile(resourcePath('content/eidova/LICENSE'));
-    path='LICENSE';sha256=createHash('sha256').update(bytes).digest('hex');url=`${baseUrl()}/api/resources/license`;
+    path='LICENSE';sha256=sha256Hex(bytes);url=`${baseUrl()}/api/resources/license`;
   } else {
     const match=uri.match(/^design:\/\/eidova\/([a-z-]+)\/([a-z0-9-]+)(?:\/files\/(.+))?$/);
     if(!match)throw new Error('Invalid resource URI. Call search-resources and copy the returned manifest URI or entrypointUri.');
