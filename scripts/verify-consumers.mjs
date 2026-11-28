@@ -113,8 +113,7 @@ try {
     await clean(path.join(cwd,'node_modules'));
   }
   const spacing=[];
-  for(let index=0;index<states.length;index+=6){const result=await client.callTool({name:'inspect-spacing',arguments:{states:states.slice(index,index+6),spacingScale:[4,8,12,16,20,24,28,32,36,40,44,48,56,64,72,80,96,104,128],tolerance:2,detail:'full'}});await json(path.join(directory,'spacing-'+index+'.json'),result);spacing.push(result.structuredContent?.summary);}
-  assert.ok(spacing.every(summary=>summary&&summary.critical===0&&summary.serious===0));
+  for(let index=0;index<states.length;index+=6){const result=await client.callTool({name:'inspect-spacing',arguments:{states:states.slice(index,index+6),spacingScale:[4,8,12,16,20,24,28,32,36,40,44,48,56,64,72,80,96,104,128],tolerance:2,detail:'full'}});await json(path.join(directory,'spacing-'+index+'.json'),result);const summary=result.structuredContent?.summary;assert.ok(summary&&summary.critical===0&&summary.serious===0,JSON.stringify(result.structuredContent));spacing.push(summary);}
   await json(path.join(directory,'summary.json'),{node:process.version,registry:origin,shadcn:'4.23.0',consumers:results.length,results,spacing,contrastStates:contrasts.length,minimumMeasuredContrast:Math.min(...contrasts.map(item=>item.minimum)),scope:'Six clean React 19/Tailwind 4 consumers; actual shadcn CLI and Vite/Next production builds. Solid-background text contrast, internal browser checks; not client-host or accessibility certification.'});
   assert.equal(results.length,6);console.log('Consumer evidence: '+directory);
 } finally {await browser.close();await client.close();}
