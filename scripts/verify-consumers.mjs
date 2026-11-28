@@ -28,13 +28,14 @@ async function run(cwd,name,args) {
   await write(path.join(cwd,name+'.log'),output);assert.equal(code,0,output.slice(-7000));
 }
 async function clean(target){const relative=path.relative(directory,path.resolve(target));assert.ok(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative));await rm(target,{recursive:true,force:true});}
-const catalog=await (await fetch(origin+'/api/catalog')).json();assert.equal(catalog.length,31);
+const selectedIds=JSON.parse(await readFile(new URL('../content/theme-selection.json',import.meta.url),'utf8'));
+const catalog=await (await fetch(origin+'/api/catalog')).json();assert.deepEqual(catalog.map(theme=>theme.id).sort(),[...selectedIds].sort());
 const client=new Client({name:'clean-consumer-review',version:'0.2.0'});await client.connect(new StreamableHTTPClientTransport(new URL(origin+'/mcp')));
 const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||(process.platform==='win32'?'msedge':undefined),headless:true});
 try {
   await json(path.join(directory,'rules.json'),await client.callTool({name:'get-review-rules',arguments:{category:'all',detail:'full'}}));
   const capture=await client.callTool({name:'inspect-spacing',arguments:{detail:'full'}});assert.ok(capture.structuredContent?.captureScript);
-  for(const framework of ['vite','next'])for(const id of ['linear','tactile-minimal','monochrome-industrial']) {
+  for(const framework of ['vite','next'])for(const id of ['editorial-dark','glassmorphic-dark','monochrome-industrial']) {
     const cwd=path.join(directory,framework+'-'+id);await mkdir(cwd,{recursive:true});
     const next=framework==='next',cssPath=next?'src/app/globals.css':'src/index.css';
     const fonts=id==='monochrome-industrial'?['geist','space-grotesk','space-mono','doto']:['geist'];
@@ -64,7 +65,7 @@ try {
     await write(path.join(cwd,'src/components/Consumer.tsx'),app);
     await write(path.join(cwd,'src/components/kit.ts'),components.map(name=>`export * from './ui/${name}';`).join('\n'));
     await write(path.join(cwd,'src/consumer.css'),css);
-    const mode=id==='tactile-minimal'?'light':'dark';
+    const mode='dark';
     if(next) {
       await write(path.join(cwd,'src/app/layout.tsx'),`import type {ReactNode} from 'react';\nimport './globals.css';\nimport '../consumer.css';\n${fontImports}\nexport default function Layout({children}:{children:ReactNode}){return <html lang="en" data-consumer="" className=${JSON.stringify(mode==='dark'?'dark':'')}><body>{children}</body></html>;}\n`);
       await write(path.join(cwd,'src/app/page.tsx'),"export {default} from '../components/Consumer';\n");
