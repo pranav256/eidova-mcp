@@ -32,7 +32,7 @@ export class Projects {
   constructor(private store: JsonStore, readonly identity?: string) {}
   async create(input: {value: string; designSystemId?: string; brandCss?: string}) {
     if (!this.identity) throw new Error('Creating a persistent theme needs a workspace key. Anonymous catalog, guidance and review tools remain available.');
-    const base = input.designSystemId ?? 'supabase';
+    const base = input.designSystemId ?? 'mistral-ai';
     await registryItem(base, 'globals');
     const id = randomUUID();
     let brandCss: string | undefined;

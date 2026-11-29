@@ -66,6 +66,38 @@ test('registry identifiers cannot escape assets and responses are mutation-isola
   assert.equal((await publicFetch('https://better-design.com/registry/linear-quality/button.json')).status,403);
 });
 
+test('cached catalog metadata stays isolated and preview links follow the current origin',async()=> {
+  const original = (await searchCatalog('ant',1))[0];
+  const expectedComponents = [...original.components];
+  const expectedUseCases = [...original.family.useCases];
+  original.components.length = 0;
+  original.family.useCases[0] = 'changed';
+  const listed = (await catalog()).find(system=>system.id==='ant')!;
+  assert.deepEqual(listed.components,expectedComponents);
+  assert.deepEqual(listed.family.useCases,expectedUseCases);
+  listed.components.length = 0;
+  const index = await registryItem('ant','index');
+  assert.deepEqual(index.components,expectedComponents);
+  (index.components as string[]).length = 0;
+  const detail = (await systemWithComponents('ant',{includeComponents:false}))!;
+  assert.deepEqual(detail.metadata.components,expectedComponents);
+  detail.metadata.components.length = 0;
+
+  const previousOrigin = process.env.EIDOVA_BASE_URL;
+  try {
+    process.env.EIDOVA_BASE_URL = 'https://current.eidova.example';
+    const refreshed = (await searchCatalog('ant',1))[0];
+    assert.deepEqual(refreshed.components,expectedComponents);
+    assert.deepEqual(refreshed.family.useCases,expectedUseCases);
+    assert.ok(refreshed.sourcePreviewUrl?.startsWith(baseUrl()+'/'));
+    assert.ok((await catalog()).find(system=>system.id==='ant')!.sourcePreviewUrl?.startsWith(baseUrl()+'/'));
+    assert.ok((await systemWithComponents('ant',{includeComponents:false}))!.metadata.sourcePreviewUrl?.startsWith(baseUrl()+'/'));
+  } finally {
+    if (previousOrigin===undefined) delete process.env.EIDOVA_BASE_URL;
+    else process.env.EIDOVA_BASE_URL=previousOrigin;
+  }
+});
+
 test('curated families and source categories retain valid choices and exact ID selection',async()=>{
   const systems=await catalog();assert.equal(systems.filter(system=>!system.variant).length,designFamilies.length);
   assert.equal(new Set(systems.map(system=>system.family.id)).size,designFamilies.length);

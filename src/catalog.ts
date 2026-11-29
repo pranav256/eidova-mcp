@@ -139,28 +139,50 @@ async function sourceCatalog(): Promise<CatalogSystem[]> {
       return {...system,title:`${system.title} (${label})`};
     });
   })();
-  return structuredClone(await catalogPromise).map(system=>({...system,...(system.sourcePreviewUrl?{sourcePreviewUrl:baseUrl()+new URL(system.sourcePreviewUrl).pathname+new URL(system.sourcePreviewUrl).search}:{})}));
+  return catalogPromise;
 }
 
-export async function catalog(): Promise<CatalogSystem[]> {
+function copySystem(system: CatalogSystem): CatalogSystem {
+  const copy = structuredClone(system);
+  if (copy.sourcePreviewUrl) {
+    const preview = new URL(copy.sourcePreviewUrl);
+    copy.sourcePreviewUrl = baseUrl() + preview.pathname + preview.search;
+  }
+  return copy;
+}
+
+async function selectedCatalog(): Promise<CatalogSystem[]> {
   const systems = (await sourceCatalog()).filter(system=>selectedThemeIds.has(system.id));
   if(systems.length !== selectedThemeIds.size)throw new Error('Approved theme selection contains missing source IDs.');
   return systems;
 }
 
+export async function catalog(): Promise<CatalogSystem[]> {
+  return (await selectedCatalog()).map(copySystem);
+}
+
 const queryStopWords = new Set('a an and are as at be build create design for from give i in is it make me my of on or our please system that the this to use want with'.split(' '));
+let searchIndexPromise: Promise<{system: CatalogSystem; terms: Set<string>; components: Set<string>}[]> | undefined;
+function catalogSearchIndex() {
+  return searchIndexPromise ??= selectedCatalog().then(systems => systems.map(system => {
+    const text = `${system.id} ${system.title} ${system.font} ${system.family.title} ${system.family.description} ${system.family.useCases.join(' ')} ${system.personality.join(' ')} ${system.industry.join(' ')}`.toLowerCase();
+    return {system, terms: new Set(text.match(/[a-z0-9]+/g)), components: new Set(system.components)};
+  }));
+}
+
 export async function searchCatalog(query: string, limit = 5, requiredComponents: string[] = []) {
   const words = [...new Set(query.toLowerCase().match(/[a-z0-9]+/g) ?? [])].filter(word => !queryStopWords.has(word));
-  const ranked=(await catalog()).filter(system => requiredComponents.every(name => system.components.includes(name))).map(system => {
-    const text = `${system.id} ${system.title} ${system.font} ${system.family.title} ${system.family.description} ${system.family.useCases.join(' ')} ${system.personality.join(' ')} ${system.industry.join(' ')}`.toLowerCase();
-    const terms = new Set(text.match(/[a-z0-9]+/g));
+  const exactId = query.trim().toLowerCase();
+  const ranked=(await catalogSearchIndex()).filter(entry => requiredComponents.every(name => entry.components.has(name))).map(({system,terms}) => {
     const matchedTerms = words.filter(word => terms.has(word));
     const matchScore = matchedTerms.length / Math.max(words.length, 1);
-    return { ...system, matchScore, matchedTerms };
-  }).sort((a,b)=>Number(b.id===query.trim().toLowerCase())-Number(a.id===query.trim().toLowerCase()) || b.matchScore-a.matchScore || Number(a.variant)-Number(b.variant) || a.id.localeCompare(b.id));
+    return { system, matchScore, matchedTerms };
+  }).sort((a,b)=>Number(b.system.id===exactId)-Number(a.system.id===exactId) || b.matchScore-a.matchScore || Number(a.system.variant)-Number(b.system.variant) || a.system.id.localeCompare(b.system.id));
   const seen=new Set<string>();
-  const diverse=ranked.filter(system=>{if(seen.has(system.family.id))return false;seen.add(system.family.id);return true;});
-  return [...diverse,...ranked.filter(system=>!diverse.includes(system))].slice(0,Number.isFinite(limit)?Math.max(0,Math.min(Math.floor(limit),20)):5);
+  const diverse=ranked.filter(({system})=>{if(seen.has(system.family.id))return false;seen.add(system.family.id);return true;});
+  return [...diverse,...ranked.filter(entry=>!diverse.includes(entry))]
+    .slice(0,Number.isFinite(limit)?Math.max(0,Math.min(Math.floor(limit),20)):5)
+    .map(({system,matchScore,matchedTerms})=>({...copySystem(system),matchScore,matchedTerms}));
 }
 
 export async function registryItem(system: string, component: string, origin = baseUrl()): Promise<RegistryItem> {
@@ -187,7 +209,7 @@ export async function registryItem(system: string, component: string, origin = b
       registryDependencies: info.components.map(c => `${origin}/registry/${system}/${c}.json`),
     };
   }
-  if (component === 'index') return { name: system, type: 'registry:index', components: info.components };
+  if (component === 'index') return { name: system, type: 'registry:index', components: [...info.components] };
   const item = await sourceItem(system, component);
   const localImports=(item.files??[]).flatMap(file=>[...file.content.matchAll(/from\s+["']\.\/([a-z0-9_-]+)(?:\.[tj]sx?)?["']/gi)].map(match=>match[1])).filter(name=>info.components.includes(name)&&name!==component);
   item.registryDependencies=[...new Set([...(item.registryDependencies??[]),...localImports])];
@@ -212,7 +234,8 @@ export async function tokensCss(system: string) {
 }
 
 export async function systemWithComponents(id: string, options: {includeComponents?: boolean; componentNames?: string[]; includeComponentCode?: boolean} = {}) {
-  const metadata = (await catalog()).find(s => s.id === id);
+  if (!selectedThemeIds.has(id)) return null;
+  const metadata = (await selectedCatalog()).find(s => s.id === id);
   if (!metadata) return null;
   const names = options.componentNames ?? metadata.components;
   const unknown = names.filter(name => !metadata.components.includes(name));
@@ -221,5 +244,5 @@ export async function systemWithComponents(id: string, options: {includeComponen
     const item = await sourceItem(id, name);
     return { id: `${id}/${name}`, name, description: item.description ?? `${metadata.title} ${name}`, code: options.includeComponentCode === false ? '' : (item.files ?? []).map(f => f.content).join('\n') };
   }));
-  return { metadata, components };
+  return { metadata: copySystem(metadata), components };
 }

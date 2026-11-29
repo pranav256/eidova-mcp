@@ -15,13 +15,13 @@ class MemoryStore implements JsonStore {
   }
 }
 
-test('custom projects require an approved base and default to Supabase', async () => {
+test('custom projects require an approved base and default to Mistral AI', async () => {
   const projects = new Projects(new MemoryStore(), 'test-owner');
   for (const id of ['bmw', 'linear', 'not-a-theme']) {
     await assert.rejects(projects.create({value:'Unavailable base', designSystemId:id}), /Design system not found/);
   }
   assert.equal((await projects.create({value:'Approved base', designSystemId:'apple'})).baseDesignSystemId, 'apple');
-  assert.equal((await projects.create({value:'Default theme'})).baseDesignSystemId, 'supabase');
+  assert.equal((await projects.create({value:'Default theme'})).baseDesignSystemId, 'mistral-ai');
 });
 
 test('custom colors survive child registry installs rather than restoring base colors', async () => {
