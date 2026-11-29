@@ -27,7 +27,7 @@ test('standalone template palettes join the same catalog with exact file provena
   const sources=await themeSources();
   assert.equal(sources.filter(source=>source.entry.kind==='design-systems').length,152);
   assert.equal(new Set(sources.map(source=>source.id)).size,sources.length);
-  for(const id of ['template-html-ppt-dracula','template-html-ppt-catppuccin-mocha','template-html-ppt-bauhaus','template-otd-operations-brief']) {
+  for(const id of ['template-html-ppt-blueprint','template-html-ppt-catppuccin-mocha','template-html-ppt-soft-pastel','template-html-ppt-solarized-light']) {
     const source=sources.find(source=>source.id===id);
     assert.ok(source,id);
     const theme=(await catalog()).find(theme=>theme.id===id)!;
@@ -38,4 +38,10 @@ test('standalone template palettes join the same catalog with exact file provena
     assert.ok((await registryItem(id,'globals')).css);
     assert.ok((await registryItem(id,'button')).files?.length);
   }
+});
+
+test('approved source loading matches complete discovery without scanning discarded palettes',async()=>{
+  const approved = new Set((await catalog()).map(theme=>theme.id));
+  const complete = (await themeSources()).filter(theme=>approved.has(theme.id));
+  assert.deepEqual(await themeSources(approved),complete);
 });

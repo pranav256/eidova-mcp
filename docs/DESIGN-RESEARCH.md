@@ -11,9 +11,4 @@ the linked articles and standards remain with their respective rights holders.
 | [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | Test focused controls under sticky content and overlays |
 | [Error summaries](https://design-system.service.gov.uk/components/error-summary/) | Preserve inputs, link summary messages to fields and give actionable corrections |
 
-For interface craft, the pinned interface-polish workflow is available at
-`design://eidova/skills/unslop`. Its source credits and CC BY 4.0 terms
-are preserved in the bundled files and NOTICE. Site copy describes Eidova's
-behavior; technical source and license records remain available without promotional copy.
-
 Do not treat automated source or spacing checks as user research or accessibility certification.

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { baseUrl, catalog, designFamilies, registryItem, searchCatalog, sourceItem, systemWithComponents, tokensCss } from '../src/catalog.js';
 import { bundledEntries, bundledFile } from '../src/bundled-resources.js';
 import { publicFetch } from '../src/public-fetch.js';
-import { themeConsolidations } from '../src/theme-consolidations.js';
 import { themeSources } from '../src/theme-sources.js';
 import { readFile } from 'node:fs/promises';
 
@@ -18,8 +17,8 @@ test('Eidova public origin uses current settings and ignores old names',async()=
     assert.equal(baseUrl(),'http://localhost:3000');
     process.env.VERCEL_PROJECT_PRODUCTION_URL='old-project.vercel.app';
     assert.equal(baseUrl(),'https://old-project.vercel.app');
-    assert.equal((await publicFetch(baseUrl()+'/registry/linear/button.json')).status,200);
-    assert.equal((await publicFetch('https://another-project.vercel.app/registry/linear/button.json')).status,403);
+    assert.equal((await publicFetch(baseUrl()+'/registry/linear-quality/button.json')).status,200);
+    assert.equal((await publicFetch('https://another-project.vercel.app/registry/linear-quality/button.json')).status,403);
     process.env.OPEN_DESIGN_BASE_URL='https://legacy.example/';
     assert.equal(baseUrl(),'https://old-project.vercel.app');
     process.env.EIDOVA_BASE_URL='https://eidova.vercel.app/';
@@ -29,16 +28,16 @@ test('Eidova public origin uses current settings and ignores old names',async()=
   }
 });
 test('retained systems can be searched and produce real component source',async()=> {
-  const systems=await catalog();assert.equal(systems.length,110);
+  const systems=await catalog();assert.equal(systems.length,62);
   assert.equal(selectedIds.length,selected.size);
   assert.deepEqual(systems.map(system=>system.id).sort(),[...selectedIds].sort());
   assert.ok(!systems.some(system=>['airtable','minimal-light','linear'].includes(system.id)));
   assert.equal(new Set(systems.map(system=>system.title.toLowerCase())).size,systems.length);
-  assert.equal(systems.find(system=>system.id==='precision-light')!.title,'Precision Light');
-  const result=await searchCatalog('precision-light',3);assert.ok(result.some(s=>s.id==='precision-light'));
-  const system=await systemWithComponents('precision-light',{componentNames:['button']});
+  assert.equal(systems.find(system=>system.id==='linear-quality')!.title,'Linear Quality');
+  const result=await searchCatalog('linear-quality',3);assert.ok(result.some(s=>s.id==='linear-quality'));
+  const system=await systemWithComponents('linear-quality',{componentNames:['button']});
   assert.match(system!.components[0].code,/React/);
-  await assert.rejects(systemWithComponents('precision-light',{componentNames:['button','missing-component']}),/Unknown components/);
+  await assert.rejects(systemWithComponents('linear-quality',{componentNames:['button','missing-component']}),/Unknown components/);
 });
 test('font searches rank systems using that font ahead of unrelated themes',async()=> {
   const result=await searchCatalog('geist',20);
@@ -64,7 +63,7 @@ test('registry identifiers cannot escape assets and responses are mutation-isola
   await assert.rejects(registryItem('minimal-light','../../.env'));
   const first=await registryItem('minimal-light','button');first.files![0].content='changed';
   assert.notEqual((await registryItem('minimal-light','button')).files![0].content,'changed');
-  assert.equal((await publicFetch('https://better-design.com/registry/linear/button.json')).status,403);
+  assert.equal((await publicFetch('https://better-design.com/registry/linear-quality/button.json')).status,403);
 });
 
 test('curated families and source categories retain valid choices and exact ID selection',async()=>{
@@ -75,25 +74,24 @@ test('curated families and source categories retain valid choices and exact ID s
     assert.ok(ids.has(family.representative),family.id);
     assert.ok(family.variants.every(id=>ids.has(id)),family.id);
   }
-  assert.equal((await searchCatalog('metal-fx-chromatic',1))[0].id,'metal-fx-chromatic');
+  assert.equal((await searchCatalog('lumen-dark',1))[0].id,'lumen-dark');
   const result=await searchCatalog('professional',5);assert.equal(new Set(result.map(system=>system.family.id)).size,result.length);
 });
 
-test('consolidated theme choices have retained targets and keep their original source material',async()=>{
+test('only approved themes install while unselected original sources stay readable',async()=>{
   const ids=new Set((await catalog()).map(system=>system.id));
-  assert.equal(ids.size,110);assert.ok(Object.keys(themeConsolidations).length>0);
-  for(const [retired,target] of Object.entries(themeConsolidations)) {
-    assert.ok(!ids.has(retired),retired);
-    assert.ok(ids.has(target),target);
-    assert.ok(!Object.hasOwn(themeConsolidations,target),target);
-    assert.equal(await systemWithComponents(retired,{includeComponents:false}),null);
-    await assert.rejects(registryItem(retired,'index'),/Design system not found/);
-    assert.ok((await sourceItem(retired,'globals')).files?.length,retired);
+  assert.deepEqual([...ids].sort(),[...selected].sort());
+  const unselected=new Set([...(await themeSources()).map(theme=>theme.id),'linear','editorial-dark','monochrome-industrial','tactile-minimal'].filter(id=>!selected.has(id)&&id!=='minimal-light'));
+  assert.ok(unselected.size>0);
+  for(const id of unselected) {
+    assert.equal(await systemWithComponents(id,{includeComponents:false}),null,id);
+    await assert.rejects(registryItem(id,'index'),/Design system not found/,id);
+    assert.ok((await sourceItem(id,'globals')).files?.length,id);
   }
   const presenter=(await themeSources()).find(theme=>theme.id==='template-html-ppt-presenter-mode-reveal');
   assert.ok(presenter);
   assert.ok(await bundledFile(presenter.entry.kind,presenter.entry.id,presenter.tokenFile));
-  assert.ok(ids.has('plugin-examples-html-ppt-presenter-mode-reveal'));
+  assert.ok(!ids.has('plugin-examples-html-ppt-presenter-mode-reveal'));
 });
 
 test('brief matching ignores filler and explains actual use-case matches',async()=>{
@@ -121,7 +119,7 @@ test('bundled systems retain their source packages while selectable themes deliv
     assert.deepEqual(system.targets,['react','html','dtcg']);
     assert.equal((await searchCatalog(entry.id,1))[0].id,entry.id);
   }
-  for(const id of ['bmw','lamborghini','brutalism']) {
+  for(const id of ['ant','ferrari','brutalism']) {
     const system=systems.find(system=>system.id===id)!;
     assert.equal(system.source,'bundled');assert.equal(system.componentSource,'minimal-light');
     assert.equal(system.license,'Apache-2.0');
@@ -160,8 +158,8 @@ test('required components constrain every result without silently falling back',
 });
 
 test('relative source helpers are included in registry dependency closure',async()=>{
-  const button=await registryItem('tactile-minimal','button');assert.ok(button.registryDependencies!.some(dependency=>dependency.endsWith('/sound-provider.json')));
-  const input=await registryItem('tactile-minimal','input');assert.ok(input.registryDependencies!.some(dependency=>dependency.endsWith('/_shared.json')));
+  const button=await registryItem('beam-custom','button');assert.ok(button.registryDependencies!.some(dependency=>dependency.endsWith('/border-beam.json')));
+  const input=await registryItem('beam-custom','input');assert.ok(input.registryDependencies!.some(dependency=>dependency.endsWith('/_shared.json')));
 });
 
 test('Dialog close icons are embedded without an Iconify runtime or changed geometry',async()=>{
@@ -175,8 +173,8 @@ test('Dialog close icons are embedded without an Iconify runtime or changed geom
 });
 
 test('Tactile keeps one field style and provides its promoted material recipe',async()=>{
-  const button=await registryItem('tactile-minimal','button'),card=await registryItem('tactile-minimal','card'),field=await registryItem('tactile-minimal','_shared');
+  const button=await sourceItem('tactile-minimal','button'),card=await sourceItem('tactile-minimal','card'),field=await sourceItem('tactile-minimal','_shared');
   assert.match(button.files![0].content,/default: "h-11/);assert.match(button.files![0].content,/rounded-\[12px\].*shadow-/);
   assert.match(card.files![0].content,/rounded-\[20px\].*shadow-/);assert.match(field.files![0].content,/inset_0_2px_4px/);
-  for(const name of ['input','textarea'])assert.match((await registryItem('tactile-minimal',name)).files![0].content,/formFieldBase/);
+  for(const name of ['input','textarea'])assert.match((await sourceItem('tactile-minimal',name)).files![0].content,/formFieldBase/);
 });

@@ -41,4 +41,4 @@ export const toolDescriptions:Record<string,string> = {
   'get-capabilities':'Report exact tools, design families, private-workspace support and remaining unavailable capabilities.',
 };
 
-export const workflowNote='Keep the product’s existing design. Otherwise choose a family and install its actual kit. Load UI guidance before styling and UX guidance before behavior. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.';
+export const workflowNote='Theme choice is optional: keep the product’s existing design or selected theme; otherwise choose a family and retrieve its kit. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.';

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
+import { readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,45 +14,59 @@ function diskPath(relative) {
   return resolved;
 }
 
-async function importUnslop() {
-  const repository = 'https://github.com/heydamir/unslop';
-  const revision = '97daa3eb365670ea3f87ed85356cbfcee18105a5';
-  const treeResponse = await fetch(`https://api.github.com/repos/heydamir/unslop/git/trees/${revision}?recursive=1`, {signal:AbortSignal.timeout(30000)});
-  assert.ok(treeResponse.ok, 'Could not load the pinned skill inventory.');
-  const tree = await treeResponse.json();
-  assert.equal(tree.truncated, false);
-  const prefix = 'skills/unslop/';
-  const names = tree.tree.filter(item => item.type === 'blob' && item.path.startsWith(prefix)).map(item => item.path).concat('LICENSE');
-  const files = [];
-  for (const name of names.sort()) {
-    const response = await fetch(`https://raw.githubusercontent.com/heydamir/unslop/${revision}/${name}`, {signal:AbortSignal.timeout(30000)});
-    assert.ok(response.ok, `Could not download ${name}.`);
-    const bytes = Buffer.from(await response.arrayBuffer());
-    assert.ok(bytes.length <= 16 * 1024 * 1024);
-    const relative = name === 'LICENSE' ? 'LICENSE' : name.slice(prefix.length);
-    const output = diskPath(prefix + relative);
-    await mkdir(path.dirname(output), {recursive:true});
-    await writeFile(output, bytes);
-    const binary = bytes.includes(0) || !bytes.equals(Buffer.from(bytes.toString('utf8')));
-    files.push({path:relative,bytes:bytes.length,sha256:sha256Hex(bytes),binary,mimeType:relative.endsWith('.webp')?'image/webp':relative.endsWith('.md')?'text/markdown':relative.endsWith('.mjs')?'text/javascript':'text/plain'});
+const sentences = new Intl.Segmenter('en', {granularity:'sentence'});
+function concisePurpose(text, limit = 1) {
+  const plain = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*_]/g, '').replace(/\bUI\b/g, 'interface').replace(/,(?=\p{L})/gu, ', ').replace(/\s+/g, ' ').trim();
+  const parts = [...sentences.segment(plain)].map(part => part.segment.trim());
+  return parts.slice(0, limit).join(' ').length <= 320 ? parts.slice(0, limit).join(' ') : parts[0];
+}
+
+async function resourcePurpose(entry) {
+  const referencePurposes = {
+    'templates/deck-framework':'Build an HTML slide deck with an editable theme, a scaled slide stage and keyboard navigation.',
+    'templates/kami-deck':'Build paper-style HTML slide decks with warm parchment surfaces and ink-blue accents.',
+    'templates/otd-operations-brief':'Create an on-time-delivery or supplier-performance brief with KPI comparisons and an account breakdown.',
+    'catalogs/plugin-previews':'Look up preview videos, poster images and timings used by the plugin catalog.',
+    'catalogs/video-attributions':'Find sources, licenses and attribution notices for the bundled HyperFrames video templates.',
+    'skills/motion-lab':'Choose and adapt motion effects for a webpage or component, with HTML, CSS and JavaScript examples.',
+    'skills/web-clone':'Recreate a website from its source, structure and interactions, then replace its content for your project.',
+  };
+  const reference = referencePurposes[`${entry.kind}/${entry.id}`];
+  if (reference) return reference;
+  if (!/^Bundled\b/i.test(entry.description)) return concisePurpose(entry.description, entry.kind === 'skills' || entry.category === 'design systems' ? 2 : 1);
+  const document = entry.files.find(file => !file.binary && /(?:^|\/)(?:DESIGN|README|SKILL)\.md$/i.test(file.path));
+  if (document) {
+    const text = await readFile(diskPath(document.storagePath ?? `${sourcePath(entry)}/${document.path}`), 'utf8');
+    const opening = text.replace(/^---\r?\n[\s\S]*?\r?\n---\s*\r?\n/, '').split(/\r?\n##?\s/)[0];
+    const prose = opening.split(/\r?\n\s*\r?\n/).map(block => block.split(/\r?\n/)
+      .filter(line => !/^\s*(?:#{1,6}\s|---+$|>\s*(?:Category|Family|Style|Source|License):)/i.test(line))
+      .map(line => line.replace(/^>\s?/, '')).join(' ').trim()).find(block => block && !/^(?:[-*]\s|\||```)/.test(block));
+    if (prose) return concisePurpose(prose, 2);
   }
-  return {kind:'skills',id:'unslop',sourcePath:'skills/unslop',name:'Unslop',description:'Polish an existing interface: audit its craft, preserve its product identity, refine spacing, copy, typography and interaction, then verify the rendered result.',category:'Interface craft',license:'CC-BY-4.0',entrypoint:'SKILL.md',repository,revision,sourceUrl:`${repository}/tree/${revision}/skills/unslop`,licensePaths:['skills/unslop/LICENSE'],files};
+  if (entry.kind === 'design-systems') return `Use ${entry.name}'s design tokens and component examples for ${entry.category.toLowerCase()} interfaces.`;
+  return `Use the ${entry.name} ${entry.category.toLowerCase()} reference and its original project files.`;
+}
+
+export async function websiteResourceCatalog(entries) {
+  return {entries:await Promise.all(entries.map(async entry => {
+    const {kind,id,name,description,category,license,entrypoint,preview,files} = entry;
+    return {kind,id,name,description,purpose:await resourcePurpose(entry),category,license,entrypoint,...preview?{preview,previewFingerprint:sha256Hex(JSON.stringify([preview.type,preview.path,files.filter(file=>!/\.(?:md|mdx)$/i.test(file.path)&&file.path!=='open-design.json').map(file=>[file.path,file.sha256]).sort((a,b)=>a[0].localeCompare(b[0]))]))}:{},fileCount:files.length};
+  }))};
 }
 
 export async function curateResources(website) {
   const catalog = JSON.parse(await readFile(diskPath('index.json'), 'utf8'));
   const all = catalog.entries;
-  if (!all.some(entry => entry.kind === 'skills' && entry.id === 'unslop')) all.push(await importUnslop());
   const systems = new Map(all.filter(entry => entry.kind === 'design-systems').map(entry => [entry.id, entry]));
   const excluded = new Set(all.filter(entry => {
-    if (entry.kind === 'skills' && entry.id === 'ui-ux-pro-max') return true;
+    if (entry.kind === 'skills' && ['ui-ux-pro-max','unslop'].includes(entry.id)) return true;
     if (entry.kind !== 'plugins' || !entry.id.startsWith('design-systems-')) return false;
     const system = systems.get(entry.id.slice('design-systems-'.length));
     const payload = entry.files.filter(file => !['README.md','open-design.json'].includes(file.path));
     return system && payload.length && payload.every(file => system.files.some(original => original.path === file.path && original.sha256 === file.sha256 && original.bytes === file.bytes));
   }));
   const entries = all.filter(entry => !excluded.has(entry));
-  assert.equal(entries.length, 784);
+  assert.equal(entries.length, 783);
   const storage = new Map(), remove = new Map();
   for (const entry of all) for (const file of entry.files) {
     const logicalPath = `${sourcePath(entry)}/${file.path}`;
@@ -70,7 +84,7 @@ export async function curateResources(website) {
   }
   for (const retained of storage.values()) remove.delete(retained);
   await writeFile(diskPath('index.json'), JSON.stringify({...catalog,entries}, null, 2) + '\n');
-  if (website) await writeFile(path.resolve(website,'src/resource-catalog.json'), JSON.stringify({entries:entries.map(({kind,id,name,description,category,license,entrypoint,preview,files}) => ({kind,id,name,description,category,license,entrypoint,...preview?{preview,previewFingerprint:sha256Hex(JSON.stringify([preview.type,preview.path,files.filter(file=>!/\.(?:md|mdx)$/i.test(file.path)&&file.path!=='open-design.json').map(file=>[file.path,file.sha256]).sort((a,b)=>a[0].localeCompare(b[0]))]))}:{},fileCount:files.length}))}, null, 2) + '\n');
+  if (website) await writeFile(path.resolve(website,'src/resource-catalog.json'), JSON.stringify(await websiteResourceCatalog(entries), null, 2) + '\n');
   for (const relative of remove.keys()) await unlink(diskPath(relative));
   return {packages:entries.length,removedEntries:excluded.size,removedCopies:remove.size,savedBytes:[...remove.values()].reduce((sum,bytes) => sum + bytes, 0)};
 }

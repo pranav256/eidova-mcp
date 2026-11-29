@@ -18,7 +18,7 @@ Consumer project guidance and client configs are documented in [Agent setup](doc
 
 ## MCP website defaults
 
-Use the user-selected reference foundation in [website DESIGN.md](https://github.com/pranav256/eidova-website/blob/main/DESIGN.md): warm paper surfaces, rust accents, locally loaded Newsreader headings, Inter controls and JetBrains Mono code. Use the actual Minimal Light React/Radix controls with the reference's tokens and .5/.75rem geometry. Follow system appearance by default while preserving explicit URL and saved choices. Apply this to future MCP website builds unless another brand is supplied. Keep unrelated products and original specimens faithful to their own systems.
+Use the Supabase foundation documented in the [website DESIGN.md](https://github.com/pranav256/eidova-website/blob/main/DESIGN.md): neutral light/dark surfaces, green actions, actual Supabase React/Radix controls and .5rem geometry. Keep Inter site typography independent of palette choices, and load optional playground fonts only when selected. Follow system appearance by default while preserving explicit URL and saved choices. Keep unrelated products and original specimens faithful to their own systems.
 
 Start UI builds with find-design-system and retrieve the actual selected kit. Load get-ui-principle before styling and get-ux-principle before behavior. Preserve routes, drafts, error recovery, licenses and existing working changes. Before delivery run get-review-rules, review-ui-code, check-comprehension and inspect-spacing on rendered DOM, fixing critical and serious findings. Follow the dashboard review workflow for dashboards.
 

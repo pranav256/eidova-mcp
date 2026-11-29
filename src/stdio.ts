@@ -48,7 +48,7 @@ if(!process.env.EIDOVA_BASE_URL){
 }
 const {createServer}=await import('./mcp.js');
 const {createStore}=await import('./store.js');
-const {workspaceId}=await import('./provider.js');
+const {workspaceId}=await import('./workspace.js');
 const {loadPrivateArchive}=await import('./private-archive.js');
 const archiveDirectory=process.env.EIDOVA_PRIVATE_ARCHIVE;
 const archive=archiveDirectory ? await loadPrivateArchive(archiveDirectory) : undefined;

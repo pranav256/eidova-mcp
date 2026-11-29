@@ -1,8 +1,8 @@
 # Eidova MCP
 
-Design-system selection, real React components, and practical UI review for coding agents. One catalog offers **229 themes**: the original 31 React kits, all 152 bundled design systems, and 53 additional reusable resource palettes, with seven overlapping system IDs counted once. One complete interface exposes 41 public HTTP tools, or 42 with workspace ownership. Local stdio includes all 42 tools.
+Design-system selection, real React components, and practical UI review for coding agents. One catalog offers **62 approved themes** with distinct palettes, real component source and original previews. One complete interface exposes 41 public HTTP tools, or 42 with workspace ownership. Local stdio includes all 42 tools.
 
-The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 784 packages: 152 design systems, 115 design templates, 343 plugins, 169 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Complete palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
+The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 783 packages: 152 design systems, 115 design templates, 343 plugins, 168 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Approved palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
 
 **0.2.0 provides public HTTP and local stdio transports.** The [website](https://eidova.vercel.app) and [HTTP endpoint](https://eidova-mcp.vercel.app/mcp) are the canonical public entry points. Source exposes MCP only at `/mcp`; see [rollout requirements](docs/DEPLOYMENT.md#hosting-and-endpoints). [Release verification](docs/RELEASE-VERIFICATION.md) records package checks, exact hosted evidence and remaining client acceptance.
 
@@ -46,10 +46,10 @@ The local CLI also provides `review-browser`, `preview-install` and `diff-tokens
 Search returns compact family summaries. Retrieve a selected kit with `target: "react"` and a component name/list; its shadcn command resolves real source and dependencies. In an initialized React/Tailwind 4 project:
 
 ```sh
-npx shadcn@latest add http://localhost:3000/registry/linear/button.json
+npx shadcn@latest add http://localhost:3000/registry/linear-quality/button.json
 ```
 
-The [family recipes](docs/DESIGN-FAMILIES.md) explain the original eight curated families. The website's theme picker applies all 229 themes plus the default immediately. **Preview theme** opens the original source preview where one exists, an original family specimen, or the explicitly labelled shared React scaffold. Catalog metadata identifies component source and palette provenance; token adapters do not claim brand-authored native component ports.
+The [family recipes](docs/DESIGN-FAMILIES.md) explain the curated families. The website's theme picker applies all 62 approved themes; font selection stays independent. **Preview theme** opens the original source preview where one exists, an original family specimen, or the explicitly labelled shared React scaffold. Catalog metadata identifies component source and palette provenance; token adapters do not claim brand-authored native component ports.
 
 ## Context cost
 

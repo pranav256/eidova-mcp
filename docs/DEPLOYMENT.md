@@ -64,7 +64,7 @@ Before publishing a version to npm or the MCP Registry, verify package and names
 2. Build the exact MCP commit; run tests, stdio/package smoke, benchmark and theme audit. Stage it with separate disposable state/Blob records.
 3. Verify staging `/health`, `/mcp` initialization/discovery, recovery, registry source and owner isolation. `npm run smoke -- <staging-origin>/mcp` is read-only. `smoke:private` creates disposable records; use it only within the authorized environment.
 4. Point a website preview's build variables and proxy rewrites at that staged API. Sync catalog metadata/specimens when registry source changes and run the website, isolated-viewer and specimen checks below.
-5. With release authorization, promote the API and verify `/mcp` before promoting the matching website. Keep the current routes, the 110 approved public themes and the original registry sources required by saved projects. Invalidate affected public caches or allow the 300-second TTL to expire.
+5. With release authorization, promote the API and verify `/mcp` before promoting the matching website. Keep the current routes, the 62 approved public themes and the original registry sources required by saved projects. Invalidate affected public caches or allow the 300-second TTL to expire.
 6. Publish the tested tarball and verified Registry metadata only after namespace/package ownership and the remote URL are confirmed. Never republish an npm version; use a new version for a repair.
 
 No trusted dashboard worker is included. For dashboards, review complete source and fixtures, inspect rendered states and verify navigation and task behavior in the browser. Report any unverified states.
@@ -85,7 +85,7 @@ npm run verify:consumers
 npm run test:redesign
 npm run test:resources
 npm run test:page-themes
-node scripts/review-global-theme.mjs --consolidation-only
+node scripts/review-global-theme.mjs
 ```
 
 The browser scripts use Edge on Windows or installed Playwright Chromium elsewhere. `PLAYWRIGHT_CHANNEL` can select another installed channel. On Linux, install Chromium with `npx playwright install --with-deps chromium`; the CI browser job pins Ubuntu 24.04 for the locked Playwright 1.56.1 version. Clean consumers use actual shadcn 4.23.0, React 19.2, Tailwind 4.3.5, Vite 7.3.7 and Next 16.4.6, and run only against a local registry.

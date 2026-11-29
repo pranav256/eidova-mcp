@@ -60,10 +60,10 @@ test('HTTP downloads and discoverable MCP resources return the same public desig
   try {
     await server.connect(b); await client.connect(a);
     const resources = (await client.listResources()).resources.filter(resource => resource.uri.startsWith('design://systems/'));
-    assert.equal(resources.length, 110);
-    assert.equal(new Set(resources.map(resource => resource.uri)).size, 110);
+    assert.equal(resources.length, 62);
+    assert.equal(new Set(resources.map(resource => resource.uri)).size, 62);
     assert.ok(Buffer.byteLength(JSON.stringify(resources)) < 96 * 1024);
-    for (const id of ['precision-light', 'linear-quality', 'inset-dark', 'bmw', 'lamborghini', 'brutalism', 'template-html-ppt-dracula']) {
+    for (const id of ['linear-quality', 'linear-quality', 'inset-dark', 'ant', 'ferrari', 'brutalism', 'template-html-ppt-catppuccin-mocha']) {
       const expected = await designContext(id);
       const response = await fetch(`${origin}/api/design-systems/${id}/design.md`);
       assert.equal(response.status, 200);
@@ -85,13 +85,13 @@ test('HTTP downloads and discoverable MCP resources return the same public desig
     await assert.rejects(client.readResource({uri:'design://systems/linear%2F..%2F..%2F.env/design.md'}), /not found/);
     assert.ok((await client.listTools()).tools.some(tool=>tool.name==='find-icons'));
     for (const target of ['react', 'html', 'dtcg']) {
-      const kit = await client.callTool({name:'get-design-system-kit',arguments:{target,designSystemId:'precision-light',component:'button'}});
+      const kit = await client.callTool({name:'get-design-system-kit',arguments:{target,designSystemId:'linear-quality',component:'button'}});
       assert.ok(!kit.isError, JSON.stringify(kit));
       const details = kit.structuredContent as Record<string, unknown>;
-      assert.deepEqual(details.designContext, {uri:'design://systems/precision-light/design.md',url:`${baseUrl()}/api/design-systems/precision-light/design.md`});
+      assert.deepEqual(details.designContext, {uri:'design://systems/linear-quality/design.md',url:`${baseUrl()}/api/design-systems/linear-quality/design.md`});
       assert.match(String(details.buildInstructions), /save as DESIGN.md if absent/);
       assert.ok(!JSON.stringify(kit).includes('# Linear design system'));
-      for(const id of ['bmw','lamborghini','brutalism','template-html-ppt-dracula']) {
+      for(const id of ['ant','ferrari','brutalism','template-html-ppt-catppuccin-mocha']) {
         const sourceKit=await client.callTool({name:'get-design-system-kit',arguments:{target,designSystemId:id,component:'button'}});
         assert.ok(!sourceKit.isError,JSON.stringify(sourceKit));
         const data=sourceKit.structuredContent as Record<string,any>;

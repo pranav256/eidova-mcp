@@ -2,7 +2,6 @@ import { Projects } from './projects.js';
 import { publicFetch, jsonResponse } from './public-fetch.js';
 import { safeFetchPublic } from './safe-fetch.js';
 import type { ProjectRulesStore } from './project-rules-store.js';
-import { extractFromSources, formatExtraction, summarizeExtraction } from '../vendor/upstream/runtime.mjs';
 
 export function apiDispatcher(projects: Projects, projectRules?: ProjectRulesStore): typeof fetch {
   return async (input, init) => {
@@ -66,6 +65,7 @@ export function apiDispatcher(projects: Projects, projectRules?: ProjectRulesSto
         }));
         for (const result of sheetResults) if (result.status === 'fulfilled' && result.value) sources.push(result.value);
         if (!sources.length) return jsonResponse({message:'No readable stylesheets found. Pass your CSS or rendered samples to extract-design-system.'},422);
+        const {extractFromSources,formatExtraction,summarizeExtraction}=await import('../vendor/upstream/runtime.mjs');
         const result = extractFromSources(sources,url.searchParams.get('name') ?? new URL(target).hostname);
         return jsonResponse({markdown:formatExtraction(result),summary:summarizeExtraction(result),notes:['CSS-only extraction. This service did not render the page; computed styles and dynamic themes may differ.']});
       }

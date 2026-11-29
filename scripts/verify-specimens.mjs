@@ -12,7 +12,7 @@ const origin=process.env.WEBSITE_REVIEW_URL||'http://127.0.0.1:5173';
 const website=path.resolve(process.env.WEBSITE_SOURCE_DIR||'../eidova-website');
 const directory=path.resolve(process.argv[2]||'.work/verification/specimens');
 const manifest=JSON.parse(await readFile(path.join(website,'src/previews/manifest.json'),'utf8'));
-const families=JSON.parse(await readFile(path.join(website,'src/design-families.json'),'utf8')).filter(family=>manifest.some(entry=>entry.id===family.representative));
+const families=JSON.parse(await readFile(path.join(website,'src/previews/source-catalog.json'),'utf8')).map(source=>({id:source.family,title:source.familyTitle,representative:source.id}));
 const save=(name,value)=>writeFile(path.join(directory,name+'.json'),JSON.stringify(value,null,2)+'\n');
 await mkdir(directory,{recursive:true});
 assert.equal(manifest.length,families.length);

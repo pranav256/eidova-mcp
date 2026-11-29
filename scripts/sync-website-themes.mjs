@@ -7,9 +7,9 @@ import { chromium } from 'playwright';
 import { buildWebsiteThemePalettes } from './website-theme-palettes.mjs';
 
 register();
-const {catalog,sourceItem} = await import('../src/catalog.ts');
-const {themeConsolidations} = await import('../src/theme-consolidations.ts');
+const {catalog,designFamilies,sourceItem} = await import('../src/catalog.ts');
 const {resolvedToken} = await import('../src/theme-adapter.ts');
+const {findBundledEntry} = await import('../src/bundled-resources.ts');
 
 // Public registry and integrity-checked bundled themes only. Never read the private capture archive.
 const website = path.resolve(process.argv[2] || fileURLToPath(new URL('../../eidova-website', import.meta.url)));
@@ -31,14 +31,15 @@ for (const entry of entries) {
   const normalizedDark = alternate ? {...normalized,...Object.fromEntries(Object.entries(alternate).map(([name,value])=>[name.startsWith('--')?name:'--'+name,value]))} : undefined;
   const darkTokens = normalizedDark ? {...tokens,...Object.fromEntries(Object.entries(normalizedDark).filter(([name])=>usedTokens.has(name)).map(([name,value])=>[name,entry.source==='bundled'?resolvedToken(normalizedDark,name,value):value]))} : undefined;
   const {category,source,componentSource,targets,license,sourceUri,sourceTokenUri,sourcePreviewUrl}=entry;
+  const original = await findBundledEntry('design-systems',entry.id);
   const preview=sourcePreviewUrl?new URL(sourcePreviewUrl):undefined;
-  palettes[entry.id] = { title:entry.title, tokens, darkTokens, metadata:{category,source,componentSource,targets,license,...(sourceUri?{sourceUri}:{}),...(sourceTokenUri?{sourceTokenUri}:{}),...(preview?{sourcePreviewUrl:preview.pathname+preview.search}:{})} };
+  palettes[entry.id] = { title:entry.title, tokens, darkTokens, metadata:{category:original?.category??category,source,componentSource,targets,license:original?.license??license,...(sourceUri?{sourceUri}:{}),...(sourceTokenUri?{sourceTokenUri}:{}),...(preview?{sourcePreviewUrl:preview.pathname+preview.search}:{})} };
 }
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined, headless:true });
 try {
   const page = await browser.newPage();
   const metadata = await page.evaluate(buildWebsiteThemePalettes,palettes);
   await writeFile(path.join(website,'src/catalog-themes.json'),JSON.stringify(metadata,null,2)+'\n');
-  await writeFile(path.join(website,'src/theme-consolidations.json'),JSON.stringify(themeConsolidations,null,2)+'\n');
-  console.log(`Synced ${entries.length} site themes and ${Object.keys(themeConsolidations).length} consolidations in both appearances with readable text and actions.`);
+  await writeFile(path.join(website,'src/design-families.json'),JSON.stringify(designFamilies,null,2)+'\n');
+  console.log(`Synced ${entries.length} approved site themes and ${designFamilies.length} families in both appearances with readable text and actions.`);
 } finally {await browser.close();}

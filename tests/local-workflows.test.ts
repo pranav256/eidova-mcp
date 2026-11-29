@@ -31,7 +31,7 @@ test('token diff preserves dark selector aliases and separate theme declarations
 });
 
 test('install preview resolves local dependencies and flags conflicts', async () => {
-  const result = await previewInstall('precision-light', ['button'], {
+  const result = await previewInstall('linear-quality', ['button'], {
     files: ['src/components/ui/button.tsx', 'src/lib/utils.ts'],
     paths: { ui: 'src/components/ui', lib: 'src/lib', css: 'src/index.css', utils: 'src/lib/utils.ts' },
     dependencies: { react: '19.2.0' },
@@ -78,7 +78,7 @@ test('standalone stdio serves catalog and persisted themes on loopback and respe
       const client=new Client({name:'stdio-registry-test',version:'1'});
       try {
         await client.connect(new StdioClientTransport({command:process.execPath,args:['--import',import.meta.resolve('tsx'),fileURLToPath(new URL('../src/stdio.ts',import.meta.url))],cwd:directory,...(configured?{env:{EIDOVA_BASE_URL:configured}}:{})}));
-        const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'precision-light',component:['button']}});
+        const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',component:['button']}});
         assert.ok(!kit.isError);const details=kit.structuredContent as {designContext:{url:string};installCommand:string};
         const origin=new URL(details.designContext.url).origin;
         assert.ok(details.installCommand.includes(origin+'/registry/'));

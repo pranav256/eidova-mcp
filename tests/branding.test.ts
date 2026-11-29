@@ -23,8 +23,8 @@ test('Eidova tool copy and generated files use current branding and supported co
       ['get-store-listing-guide',{}],
       ['get-motion-guide',{component:'stat-count'}],
       ['build-feature-map',{files:['src/app/settings/page.tsx'],product:'Eidova'}],
-      ['get-design-system-kit',{target:'react',designSystemId:'editorial-dark',component:'button'}],
-      ['get-design-system-kit',{target:'html',designSystemId:'editorial-dark'}],
+      ['get-design-system-kit',{target:'react',designSystemId:'vercel',component:'button'}],
+      ['get-design-system-kit',{target:'html',designSystemId:'vercel'}],
     ] as const) {
       const result=await client.callTool({name,arguments:args});
       assert.ok(!result.isError,JSON.stringify(result));

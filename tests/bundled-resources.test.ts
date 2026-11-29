@@ -27,8 +27,8 @@ test('Vercel excludes workspace files only at the repository root', async () => 
 
 test('the curated library includes distinct templates, plugins and their original assets', async () => {
   const entries=await bundledEntries();
-  assert.equal(entries.length,784);
-  for(const [kind,count] of Object.entries({'design-systems':152,skills:169,'design-templates':115,plugins:343,templates:3,catalogs:2})) {
+  assert.equal(entries.length,783);
+  for(const [kind,count] of Object.entries({'design-systems':152,skills:168,'design-templates':115,plugins:343,templates:3,catalogs:2})) {
     assert.equal(entries.filter(entry=>String(entry.kind)===kind).length,count,kind);
     assert.equal((await searchResources('',kind,20)).total,count,kind);
   }
@@ -42,11 +42,14 @@ test('the curated library includes distinct templates, plugins and their origina
   assert.equal((await searchResources('infographic','plugins')).matches.every(entry=>entry.kind==='plugins'),true);
 });
 
-test('curation keeps only current resources, shared bytes and the complete licensed craft workflow', async () => {
+test('curation keeps current resources and shared bytes without excluded workflows', async () => {
   const catalog=JSON.parse(await readFile(resourcePath('content/eidova/index.json'),'utf8'));
   assert.ok(!Object.hasOwn(catalog,'legacyEntries'));
   assert.equal(await findBundledEntry('plugins','design-systems-airbnb'),undefined);
   assert.equal(await findBundledEntry('skills','ui-ux-pro-max'),undefined);
+  assert.equal(await findBundledEntry('skills','unslop'),undefined);
+  const curator=await readFile(new URL('../scripts/curate-resources.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(curator,/importUnslop|fetch\(/);
   const root=resourcePath('content/eidova');
   const referenced=new Set(catalog.entries.flatMap((entry:any)=>entry.files.map((file:any)=>file.storagePath??`${entry.sourcePath??entry.kind+'/'+entry.id}/${file.path}`)));
   const documents=new Set(['index.json','LICENSE','design-systems/README.md','design-templates/AGENTS.md','skills/README.md']);
@@ -60,15 +63,9 @@ test('curation keeps only current resources, shared bytes and the complete licen
   const shared=await bundledFile('plugins','examples-open-design-landing',image);
   assert.deepEqual(shared!.bytes,original!.bytes);assert.ok(shared!.metadata.storagePath);
   assert.deepEqual((await bundledPreviewFile('plugins/_official/examples/open-design-landing/'+image))!.bytes,original!.bytes);
-  const skill=(await findBundledEntry('skills','unslop'))!;
-  const manifest=await bundledManifest(skill);
-  assert.equal(skill.license,'CC-BY-4.0');assert.equal(skill.entrypoint,'SKILL.md');
-  assert.match(manifest.repository,/heydamir\/unslop$/);
-  assert.match(manifest.licenses[0].sourceUrl,/97daa3e.*skills\/unslop\/LICENSE$/);
-  for(const file of ['SKILL.md','LICENSE','references/signs.md','references/tokens.md','references/refs/unslop-hero-after.webp','scripts/snapshot.mjs'])assert.ok(await bundledFile('skills','unslop',file));
   const metadata=shared!.metadata,previous=metadata.storagePath;
   try {
-    for(const path of ['../LICENSE','/etc/passwd','C:/Windows/win.ini','skills\\unslop\\LICENSE','skills/./unslop/LICENSE']) {
+    for(const path of ['../LICENSE','/etc/passwd','C:/Windows/win.ini','plugins\\example\\LICENSE','plugins/./example/LICENSE']) {
       metadata.storagePath=path;assert.equal(await bundledFile('plugins','examples-open-design-landing',image),null);
     }
     metadata.storagePath=previous;
@@ -80,8 +77,8 @@ test('curation keeps only current resources, shared bytes and the complete licen
 test('all imported files retain hashes, entrypoints and retrievable license notices', async () => {
   const entries=await bundledEntries();
   assert.equal(entries.filter(entry=>entry.kind==='design-systems').length,152);
-  assert.equal(entries.filter(entry=>entry.kind==='skills').length,169);
-  assert.equal(new Set(entries.map(entry=>entry.kind+'/'+entry.id)).size,784);
+  assert.equal(entries.filter(entry=>entry.kind==='skills').length,168);
+  assert.equal(new Set(entries.map(entry=>entry.kind+'/'+entry.id)).size,783);
   assert.match(await readFile(resourcePath('content/eidova/LICENSE'),'utf8'),/Apache License/);
   for(const entry of entries) {
     assert.ok(entry.name && entry.description);
@@ -91,7 +88,7 @@ test('all imported files retain hashes, entrypoints and retrievable license noti
   }
   const first=await searchResources('',undefined,20);
   const second=await searchResources('',undefined,20,20);
-  assert.equal(first.total,784);assert.equal(first.nextOffset,20);
+  assert.equal(first.total,783);assert.equal(first.nextOffset,20);
   assert.ok(!second.matches.some(entry=>first.matches.some(previous=>previous.uri===entry.uri)));
   assert.equal((await searchResources('linear','design-systems')).matches[0].id,'linear-app');
   assert.equal((await searchResources('linear')).matches[0].id,'linear-app');
@@ -111,7 +108,7 @@ test('core MCP search, manifests, nested files and HTTP downloads expose the sam
   try {
     await server.connect(b);await client.connect(a);
     const capabilities=JSON.parse(((await client.callTool({name:'get-capabilities',arguments:{}})).content as {text:string}[])[0].text);
-    assert.equal(capabilities.library.total,784);
+    assert.equal(capabilities.library.total,783);
     assert.equal(capabilities.library.kinds['design-templates'],115);
     const search=await client.callTool({name:'search-resources',arguments:{query:'linear',kind:'design-systems'}});
     assert.ok(!search.isError);
@@ -137,7 +134,7 @@ test('core MCP search, manifests, nested files and HTTP downloads expose the sam
     assert.equal(reassembled,(await bundledFile('design-systems','airbnb','DESIGN-zh.md'))!.bytes.toString('utf8'));
     for(const uri of ['file:///etc/passwd','https://example.com','design://eidova/skills/missing','design://eidova/design-systems/linear-app/files/%2E%2E%2FLICENSE','design://eidova/design-systems/linear-app/files/%ZZ'])assert.ok((await client.callTool({name:'read-resource',arguments:{uri}})).isError,uri);
     for(const extra of [{offset:-1},{offset:10000000},{limit:24001}])assert.ok((await client.callTool({name:'read-resource',arguments:{uri:translatedUri,...extra}})).isError);
-    assert.equal((await client.listResources()).resources.filter(resource=>/^design:\/\/eidova\/[^/]+\//.test(resource.uri)).length,784);
+    assert.equal((await client.listResources()).resources.filter(resource=>/^design:\/\/eidova\/[^/]+\//.test(resource.uri)).length,783);
     assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/license'})),/Apache License/);
     const entry=(await bundledEntries()).find(entry=>entry.id==='linear-app')!;
     const manifest=await client.readResource({uri:'design://eidova/design-systems/linear-app'});

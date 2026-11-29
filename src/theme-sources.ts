@@ -43,11 +43,19 @@ export function paletteFromCss(css:string):{css:string;signature:string}|null {
   return {css:`:root {\n${cssDeclarations(values)}\n}\n`,signature};
 }
 
-export async function themeSources() {
+let completeSources: Promise<ThemeSource[]> | undefined;
+
+export function themeSources(selectedIds?: ReadonlySet<string>): Promise<ThemeSource[]> {
+  if (selectedIds) return loadThemeSources(selectedIds);
+  return completeSources ??= loadThemeSources();
+}
+
+async function loadThemeSources(selectedIds?: ReadonlySet<string>) {
   const entries=await bundledEntries();
   const themes:ThemeSource[]=[];
   const signatures=new Set<string>();
   for(const entry of entries.filter(entry=>entry.kind==='design-systems')) {
+    if (selectedIds && !selectedIds.has(entry.id)) continue;
     const source=await bundledFile(entry.kind,entry.id,'tokens.css');
     if(!source)continue;
     const css=source.bytes.toString('utf8');
@@ -58,6 +66,11 @@ export async function themeSources() {
   for(const entry of entries.filter(entry=>entry.kind!=='design-systems')) {
     const files=entry.files.filter(file=>!file.binary&&file.bytes<=500000&&/\.(?:css|html)$/.test(file.path)&&!/tailwind\.css$/.test(file.path));
     for(const metadata of files) {
+      const prefix=entry.kind==='design-templates'||entry.kind==='templates'?'template':entry.kind.replace(/s$/,'');
+      const variant=metadata.path.includes('/themes/')?path.posix.basename(metadata.path,'.css'):'';
+      const fullId=`${prefix}-${entry.id}${variant?'-'+variant:''}`;
+      const id=fullId.length<=81?fullId:fullId.slice(0,68)+'-'+sha256Hex(fileUri(entry,metadata.path)).slice(0,12);
+      if (selectedIds && !selectedIds.has(id)) continue;
       const source=await bundledFile(entry.kind,entry.id,metadata.path);
       if(!source)continue;
       const text=source.bytes.toString('utf8');
@@ -65,11 +78,7 @@ export async function themeSources() {
       const palette=paletteFromCss(css);
       if(!palette||signatures.has(palette.signature))continue;
       signatures.add(palette.signature);
-      const prefix=entry.kind==='design-templates'||entry.kind==='templates'?'template':entry.kind.replace(/s$/,'');
-      const variant=metadata.path.includes('/themes/')?path.posix.basename(metadata.path,'.css'):'';
       const name=variant||entry.id.replace(/^examples-/,'').replace(/^html-ppt-?/,'')||entry.id;
-      const fullId=`${prefix}-${entry.id}${variant?'-'+variant:''}`;
-      const id=fullId.length<=81?fullId:fullId.slice(0,68)+'-'+sha256Hex(fileUri(entry,metadata.path)).slice(0,12);
       themes.push({id,name:titleCase(name),category:entry.category||'Resource palettes',entry,tokenFile:metadata.path,css:palette.css,
         ...(metadata.path.endsWith('.html')?{previewPath:metadata.path}:{})});
     }
