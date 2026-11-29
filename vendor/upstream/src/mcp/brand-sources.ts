@@ -79,13 +79,6 @@ const ROLE_MAP = {
 /** Derived from ROLE_MAP so the inference set and the mapping cannot drift. */
 const COMPUTED_ROLES = new Set(Object.keys(ROLE_MAP));
 
-/**
- * Every token name a rendered-page sample can produce, such as "primary" or
- * "radius-button". The free store check's fallback read lists these first, and its tests fail
- * when a name it lists is no longer produced here. [BD-987]
- */
-export const ROLE_TOKEN_NAMES = new Set(Object.values(ROLE_MAP).flatMap((styles) => Object.values(styles)));
-
 // Where each role lives in a page. Paired with ROLE_MAP's property lists to
 // GENERATE the in-page sampling script. Both consumers, the Worker route and
 // the console snippet in the tool description, interpolate the generated

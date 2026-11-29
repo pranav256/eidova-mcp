@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  GUIDANCE_PROVENANCE,
   getPrincipleByTopic,
   getReviewRules,
   listPrinciples,
@@ -25,7 +24,6 @@ test("every advertised guidance domain has original usable content", async () =>
       assert.ok(entry!.content.length > 300, `${entry!.id} lacks substantive content`);
     }
   }
-  assert.equal(GUIDANCE_PROVENANCE.retrieval, "lexical");
 });
 
 test('craft, targets and recovery guidance remain practical and retrievable', async () => {

@@ -4,8 +4,7 @@ import { SPACING_FINDING_COPY } from "../../inspection/finding-copy";
 import type { DensityReport, InspectionFinding, InspectionOverlayState, LayoutStateSnapshot, NativeAccessibilityNode } from "../../inspection";
 import { SPACING_INSPECTION_WIDGET_URI } from "../spacing-inspection-html";
 import type { RegisterToolDeps } from "./shared";
-import { CONTEXT_ARG, READ_ONLY_TOOL_ANNOTATIONS, loadSessionGuidance, mcpClientName } from "./shared";
-import { reviewDesignSystemStep } from "../session-guidance";
+import { CONTEXT_ARG, READ_ONLY_TOOL_ANNOTATIONS } from "./shared";
 
 const finiteNumber = z.number().finite();
 const rectSchema = z.object({
@@ -273,7 +272,7 @@ function resultTitle(total: number, full: boolean): string {
  * findings in an inline report with a concise text summary. It reports what the
  * layout actually is, rather than what the guidance says it should be.
  */
-export function registerInspectionTools({ server, provider, tracked, userId }: RegisterToolDeps): void {
+export function registerInspectionTools({ server, provider, tracked }: RegisterToolDeps): void {
   server.registerTool(
     "inspect-spacing",
     {
@@ -371,8 +370,6 @@ The capture reads visible layout geometry, computed spacing, corner radii, surfa
           };
         }
 
-        // The session lookup never throws, so it runs beside the rubric. [BD-1172]
-        const sessionLookup = loadSessionGuidance(provider, userId, mcpClientName(server));
         let rubric: Array<{ id: string; title: string }> = [];
         let rubricStatus: "loaded" | "unavailable" = "loaded";
         try {
@@ -419,7 +416,7 @@ The capture reads visible layout geometry, computed spacing, corner radii, surfa
         const findingsText = formatFindings(result.findings, result.states, detail === "full");
         // Clients that read an output schema pass only structuredContent to the
         // model, so the step goes in both places.
-        const nextStep = reviewDesignSystemStep(await sessionLookup);
+        const nextStep = "Fix critical and serious spacing findings, then recapture the affected rendered states.";
         const text = [
           `${status === "partial" ? "Partial geometry report" : "Complete geometry coverage"}. ${resultTitle(result.summary.total, detail === "full")}. Checked at ${formatWidths(captured)}.`,
           score !== undefined ? `Geometry finding-penalty score: ${score}/100 (100 minus 20 per critical, 10 per serious and 5 per moderate finding; not an overall quality rating).` : "",

@@ -6,16 +6,14 @@ import {
   slopClassFindings,
 } from "./class-rules";
 import type { Finding, LintConfig, LintInput, Severity } from "./types";
-import { isString } from "../guards";
 import { emptyHandlerFinding, linkWrapsButtonFinding, loadingLabelSwapFinding, overlayConditionalFinding, type BehaviourFinding } from "./behaviour-rules";
 import { COMPONENT_ELEMENT_CHECKS, toastCallHoldsInputFinding } from "./component-choice-rules";
 import { lintCodeRules } from "./code-rules";
 import { iconNudgeFindings } from "./icon-rules";
-import { pxIsHouseStyle, pxLengthClassFindings, pxLengthStyleFindings, reactStyleNumberCss } from "./length-rules";
+import { pxLengthClassFindings, pxLengthStyleFindings, reactStyleNumberCss } from "./length-rules";
 import { layoutTransitionClassFindings, layoutTransitionStyleFindings } from "./motion-rules";
 import { ReviewBudgetExceeded } from "./template-masks";
 import { lintStylesheet, lintTemplateCopy, lintTemplateMarkup } from "./template-rules";
-import { matchesPathGlob } from "./path-glob";
 import {
   arbitraryValueFindings,
   dynamicClassFindings,
@@ -166,9 +164,7 @@ function elementHasOnlyIconChild(element: ts.JsxElement): boolean {
   if (children.length !== 1) return false;
   const only = children[0];
   if (!ts.isJsxElement(only) && !ts.isJsxSelfClosingElement(only)) return false;
-  // SAFETY: narrowing inside the guard chain that validates this value.
-  const tag = only as ts.JsxElement | ts.JsxSelfClosingElement;
-  const tagName = ts.isJsxElement(tag) ? getJsxTagName(tag.openingElement) : getJsxTagName(tag);
+  const tagName = ts.isJsxElement(only) ? getJsxTagName(only.openingElement) : getJsxTagName(only);
   if (!tagName) return false;
   return /icon$/i.test(tagName) || /^icon/i.test(tagName) || /^(Lucide|Phosphor|Tabler|Solar)/.test(tagName);
 }
@@ -200,13 +196,6 @@ export const STATIC_TOKEN_RULE_IDS = new Set([
   "token/raw-palette",
   "token/px-length",
 ]);
-
-/** A file under an exempt path is linted with no element rules; every other rule still runs. [BD-853] */
-function withElementExemptions(path: string, config: LintConfig): LintConfig {
-  const fromConfigFolder = config.pathsFrom ? `${config.pathsFrom}/${path}` : path;
-  const exempt = config.rules.elementExemptions?.some((exemption) => matchesPathGlob(fromConfigFolder, exemption.path));
-  return exempt ? { ...config, rules: { ...config.rules, elements: {} } } : config;
-}
 
 const TOO_COMPLEX = "review/too-complex";
 
@@ -243,8 +232,7 @@ export function lintFile(input: LintInput, baseConfig: LintConfig, context: Proj
   return reviewable(input, () => lintReviewableFile(input, baseConfig, context));
 }
 
-function lintReviewableFile(input: LintInput, baseConfig: LintConfig, context: ProjectContext | null, accessibilityOnly = false): Finding[] {
-  const config = withElementExemptions(input.path, baseConfig);
+function lintReviewableFile(input: LintInput, config: LintConfig, context: ProjectContext | null, accessibilityOnly = false): Finding[] {
   if (/\.css$/i.test(input.path)) return [...lintStylesheet(input, config), ...(config.rules.wcag?.enabled === false ? [] : explicitContrastFindings(input))];
   // An icon file is measured once over the whole review, in lintFiles.
   if (/\.svg$/i.test(input.path)) return [];
@@ -799,7 +787,7 @@ function lintReviewableFile(input: LintInput, baseConfig: LintConfig, context: P
         });
       }
 
-      if (isString(value) && HARDCODED_COLOR_RE.test(value)) {
+      if (HARDCODED_COLOR_RE.test(value)) {
         HARDCODED_COLOR_RE.lastIndex = 0;
         const inArbitrary = TAILWIND_ARBITRARY_RE.test(value);
         TAILWIND_ARBITRARY_RE.lastIndex = 0;
@@ -917,18 +905,11 @@ function lintReviewableFile(input: LintInput, baseConfig: LintConfig, context: P
 /** Cross-file evidence controls for one deterministic source-review batch. */
 export interface LintOptions {
   fontEvidence?: "complete" | "partial";
-  fontEvidenceInputs?: readonly LintInput[];
-  fontSubjectInputs?: readonly LintInput[];
   /** The project's theme and UI component files, for the class contract checks. [BD-817] */
   project?: ProjectInputs;
-  /**
-   * Other source files from the reviewed files' own package. When they write
-   * arbitrary lengths in px, the product's convention wins over the rem rule.
-   */
-  lengthSamples?: readonly LintInput[];
 }
 
-/** Reviews changed UI sources while using optional dependency files only as font evidence. */
+/** Reviews the supplied UI sources and their project context. */
 export function lintFiles(
   inputs: LintInput[],
   config: LintConfig,
@@ -939,13 +920,12 @@ export function lintFiles(
   for (const input of inputs) {
     all.push(...lintFile(input, config, context));
   }
-  const keepPx = pxIsHouseStyle(options.lengthSamples ?? []);
   return [
-    ...(keepPx ? all.filter((finding) => finding.ruleId !== "token/px-length") : all),
+    ...all,
     ...(config.rules.icons?.enabled === false ? [] : iconNudgeFindings(inputs)),
     ...fontIntegrityFindings(
-      [...inputs, ...(options.fontSubjectInputs ?? [])],
-      [...inputs, ...(options.fontSubjectInputs ?? []), ...(options.fontEvidenceInputs ?? [])],
+      inputs,
+      inputs,
       options.fontEvidence !== "partial",
     ),
   ];

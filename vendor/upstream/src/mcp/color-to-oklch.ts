@@ -281,11 +281,6 @@ export function toOklch(value: string): string | null {
   return rgba ? rgbaToOklch(rgba) : null;
 }
 
-/** True when a CSS value looks like a color this module can normalize. */
-export function isColorValue(value: string): boolean {
-  return toOklch(value) !== null;
-}
-
 /** The four channels of an `oklch()` value, with alpha defaulted to 1. */
 export interface OklchChannels {
   l: number;

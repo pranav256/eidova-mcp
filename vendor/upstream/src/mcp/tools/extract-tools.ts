@@ -8,7 +8,7 @@ import {
   READ_ONLY_TOOL_ANNOTATIONS,
   truncateToTokens,
 } from "./shared";
-import { baseScheme, brandMaterial, collectCssVars, formatExtraction, summarizeExtraction, type BrandMaterial, type ExtractionSummary } from "../extract-design-system";
+import { formatExtraction, summarizeExtraction, type BrandMaterial, type ExtractionSummary } from "../extract-design-system";
 import { redactUrl } from "../../redact";
 import type { DsTopResult } from "../../design-systems/record-search";
 import { buildRoleSampleScript, extractFromSources, type BrandSource } from "../brand-sources";
@@ -58,19 +58,6 @@ const DUAL_THEME_NOTE =
 function singleThemeNote(scheme: "light" | "dark"): string {
   const other = scheme === "light" ? "dark" : "light";
   return `This site has a ${scheme} theme only. Ship that scheme alone: do not add a ${other} mode or a \`prefers-color-scheme\` switch the brand does not have.`;
-}
-
-/**
- * Fills `paintedScheme` for an API answer that lacks it: one cached before the
- * API read the background, or from a server deployed before this change. Drop
- * it once those cache entries have expired. [BD-1152]
- */
-function withPaintedScheme(input: ExtractionSummary): ExtractionSummary {
-  // An answer from a server deployed before BD-1309 carries no material, so it is read here.
-  const summary = input.material || !input.tokensCss ? input : { ...input, material: brandMaterial(input.tokensCss) };
-  if (summary.paintedScheme || summary.themeMode !== "light" || !summary.tokensCss) return summary;
-  const painted = baseScheme(collectCssVars(summary.tokensCss).light);
-  return painted ? { ...summary, themeMode: painted, paintedScheme: painted } : summary;
 }
 
 type ThemeFacts = { themeMode?: string; paintedScheme?: "light" | "dark"; material?: BrandMaterial };
@@ -242,19 +229,17 @@ Slow by nature (a real browser loads the page): expect 10 to 45 seconds. For CSS
           };
         }
         // SAFETY: the JSON contract of this payload; the producing side owns the shape.
-        const body = (await res.json()) as { markdown: string; notes?: string[]; summary?: ExtractionSummary };
+        const body = (await res.json()) as { markdown: string; notes?: string[]; summary: ExtractionSummary };
         // The degradation note leads, so truncation can never silently drop it.
         const raw = body.notes?.length ? `> ${body.notes.join("\n> ")}\n\n${body.markdown}` : body.markdown;
         const text = fitSheet(raw, maxTokens);
-        const summary = body.summary && withPaintedScheme(body.summary);
-        // An answer cached before the API returned `summary` has none, so the
-        // text alone goes back until that cache entry expires. [BD-1142]
+        const summary = body.summary;
         const result = {
           content: [{ type: "text" as const, text: withNextSteps(text, summary) }],
-          ...(summary && { structuredContent: withLoopFirst(summary) }),
+          structuredContent: withLoopFirst(summary),
         };
         // Named last, so a read that fails on its way out never counts as the choice.
-        if (summary?.primary) topResults.push({ id: siteId(url, summary.name) });
+        if (summary.primary) topResults.push({ id: siteId(url, summary.name) });
         return result;
       });
     },

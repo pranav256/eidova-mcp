@@ -16,29 +16,12 @@ export interface DashboardStructureInput {
   componentSources?: DashboardComponentSources;
 }
 
-/** One metric supplied by a dashboard fixture. */
-export interface DashboardMetricInput {
-  label: string;
-  value: string;
-}
-
 /** One record supplied by a dashboard fixture. */
 export interface DashboardRecordInput {
   title: string;
   detail: string;
   meta: string;
   status: string;
-}
-
-/** Fixture fields the dashboard review derives its contract from. */
-export interface DashboardFixture {
-  stats?: DashboardMetricInput[];
-  records?: DashboardRecordInput[];
-  steps: Array<{
-    title: string;
-    description: string;
-    action: string;
-  }>;
 }
 
 /** Installed component sources used to verify compound composition. */
@@ -347,27 +330,6 @@ function hasUnsupportedInterpretationClaim(
     || !expectedTitles.some((title) =>
       mentionedTitles.some((mentioned) => mentioned.toLowerCase() === title.toLowerCase())
     );
-}
-
-/** Derives one factual dashboard takeaway from the unchanged fixture. */
-export function deriveDashboardInterpretation(
-  fixture: Pick<DashboardFixture, "records" | "stats">,
-): string | undefined {
-  const ranked = (fixture.records ?? []).flatMap((record) => {
-    const value = numericStatus(record.status);
-    return value === undefined ? [] : [{ record, value }];
-  });
-  if (ranked.length >= 2) {
-    const highest = ranked.reduce((best, item) => item.value > best.value ? item : best);
-    return `${highest.record.title} has the highest reported rate at ${highest.record.status}.`;
-  }
-  if (ranked[0]) {
-    return `${ranked[0].record.title} is reported at ${ranked[0].record.status}.`;
-  }
-  const record = fixture.records?.[0];
-  if (record) return `${record.title} is reported as ${record.status}.`;
-  const stat = fixture.stats?.[0];
-  return stat ? `${stat.label} is ${stat.value}.` : undefined;
 }
 
 function componentOpeningTags(source: string, binding: string): string[] {

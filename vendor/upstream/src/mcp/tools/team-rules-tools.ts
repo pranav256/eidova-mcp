@@ -2,10 +2,9 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { PROJECT_RULE_MAX_BYTES, TEAM_RULES_MAX_BYTES, projectRuleKindValues } from "../../schema";
 import { PROJECT_RULE_NAME_MAX_CHARS, resolveProjectRuleSlot, type ProjectRuleKind, type ProjectRuleSlot } from "../../project-rules";
-import type { DataProvider, TeamRuleProposeOutcome, TeamRulesSaveOutcome } from "../data-provider";
+import type { DataProvider, TeamRulesSaveOutcome } from "../data-provider";
 import { formatComponentRulesForKit, matchComponentRuleTopics } from "../component-rules";
 import { formatProjectContext } from "../project-rules-answer";
-import { teamRuleProposalParts } from "../team-rule-proposal";
 import { TEAM_RULES_OUTLINE, TEAM_RULES_SCOPE } from "../team-rules-outline";
 import type { RegisterToolDeps } from "./shared";
 import { APP_BASE_URL, CONTEXT_ARG, READ_ONLY_TOOL_ANNOTATIONS } from "./shared";
@@ -43,13 +42,6 @@ This account has no team rules yet. Draft them with the person now, so every age
 6. Then ${FRESH_AGENT_TEST}
 
 ${TEAM_RULES_OUTLINE}`;
-
-/** Tells an agent that reads the rules how a correction becomes a rule. [BD-1050] */
-const PROPOSE_HINT =
-  "When the person corrects a design, copy or UX choice you made and the correction should hold for every build, call propose-team-rule with it. The person approves it before any agent follows it.";
-
-/** Where the person approves or rejects a proposed rule. */
-const TEAM_RULES_PAGE = `${APP_BASE_URL}/dashboard/settings/team-rules`;
 
 /**
  * Reads the account's team rules [BD-922]. Resolves to an empty string when the
@@ -96,19 +88,6 @@ async function saveFailure(
       : "This account already has different team rules, so nothing was replaced. Call get-team-rules and show the person the saved rules beside your draft. Call set-team-rules again with replaceExisting: true only after they agree to replace them.";
   } catch (error) {
     return `The rules were not saved. ${error instanceof Error ? error.message : String(error)}`;
-  }
-}
-
-/** The answer when a proposal was not kept, so the agent never reports one. [BD-1050] */
-async function proposeFailure(
-  propose: () => Promise<TeamRuleProposeOutcome>,
-): Promise<string | null> {
-  try {
-    return (await propose()) === "proposed"
-      ? null
-      : `This account already has the most proposed rules that can wait. Ask the person to approve or reject them at ${TEAM_RULES_PAGE}, then propose this one again.`;
-  } catch (error) {
-    return `The rule was not proposed. ${error instanceof Error ? error.message : String(error)}`;
   }
 }
 
@@ -180,8 +159,7 @@ const COMPONENT_RULES_PRECEDENCE = "These rules come with the components. Where 
 
 /**
  * Registers `get-team-rules`, which serves the account's own team rules to its
- * agents, `propose-team-rule`, which keeps one rule for the person to approve,
- * and `set-team-rules`, which saves a draft the person approved.
+ * agents, and `set-team-rules`, which saves a draft the person approved.
  */
 export function registerTeamRulesTools(deps: RegisterToolDeps): void {
   const { server, provider, track, userId } = deps;
@@ -233,19 +211,15 @@ Returns the team's own Markdown document. When the team has none yet, it returns
       const teamText = markdown
         ? `# Team rules\n\n${TEAM_RULES_SCOPE}\n\n${fenced(markdown)}`
         : project ? "" : DRAFTING_BRIEF;
-      // The hint names propose-team-rule only where that tool exists.
-      const hint = provider.proposeTeamRule ? PROPOSE_HINT : "";
       return {
         content: [{
           type: "text" as const,
-          text: [[teamText, project?.text, componentRules].filter(Boolean).join("\n\n---\n\n"), hint].filter(Boolean).join("\n\n"),
+          text: [teamText, project?.text, componentRules].filter(Boolean).join("\n\n---\n\n"),
         }],
         ...(project?.failed && { isError: true }),
       };
     },
   );
-
-  registerProposeTeamRule(deps);
 
   // A server that cannot save rules does not offer the tool, so no agent is
   // told its draft was kept when it was not. Either kind of save is enough.
@@ -358,65 +332,6 @@ Call this only after the person has read the whole draft and said to save it. Ne
         content: [{
           type: "text" as const,
           text: `Saved the team rules. Every agent on this account now reads them, and get-review-rules and check-comprehension check work against them.\n\nNext, ${FRESH_AGENT_TEST}`,
-        }],
-      };
-    },
-  );
-}
-
-/**
- * Registers `propose-team-rule` [BD-1050], which turns a person's correction
- * into one proposed rule. The rule waits for the person on the Team rules page,
- * so text an agent read somewhere never reaches other agents without them.
- */
-function registerProposeTeamRule({ server, provider, track, userId }: RegisterToolDeps): void {
-  // A server that cannot keep proposals does not offer the tool.
-  const proposeTeamRule = provider.proposeTeamRule?.bind(provider);
-  if (!proposeTeamRule) return;
-
-  server.registerTool(
-    "propose-team-rule",
-    {
-      title: "Propose a Team Rule",
-      description: `Propose one team rule when the person corrects a design, copy or UX choice you made and the correction should hold for every future build, such as "no gradients on buttons" or "say workspace, never project". Do not propose a fix that only this task needs.
-
-The rule waits for the person: no agent follows it until they approve it on the Team rules page. After the call, tell the person the rule in one line and where to approve it.`,
-      inputSchema: z.object({
-        rule: teamRuleProposalParts.rule
-          .describe("The rule as one sentence, in the person's own terms. Up to 500 characters."),
-        why: teamRuleProposalParts.why
-          .describe("Why the rule exists, from what the person said. Up to 300 characters."),
-        where: teamRuleProposalParts.where
-          .describe("The screens, components or copy it covers. Up to 200 characters."),
-        context: CONTEXT_ARG,
-      }),
-      // A proposal adds a row the person reviews and replaces nothing. The same
-      // rule proposed twice waits once. The rule stays private to the account.
-      annotations: {
-        readOnlyHint: false,
-        destructiveHint: false,
-        idempotentHint: true,
-        openWorldHint: false,
-      },
-    },
-    async ({ rule, why, where, context }) => {
-      const start = Date.now();
-      const failure = await proposeFailure(() => proposeTeamRule(userId, { rule, why, where }));
-      // Telemetry records sizes and the outcome only, never the rule.
-      track(
-        "propose-team-rule",
-        { context, characters: rule.length + why.length + where.length },
-        {
-          durationMs: Date.now() - start,
-          isError: Boolean(failure),
-          outputPreview: failure ? "team rule not proposed" : "team rule proposed",
-        },
-      );
-      if (failure) return { content: [{ type: "text" as const, text: failure }], isError: true };
-      return {
-        content: [{
-          type: "text" as const,
-          text: `Proposed the rule. No agent follows it yet: the person approves or rejects it at ${TEAM_RULES_PAGE}. Tell them the rule in one line and where to approve it.`,
         }],
       };
     },

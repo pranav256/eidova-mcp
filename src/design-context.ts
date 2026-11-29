@@ -1,10 +1,11 @@
-import { baseUrl, catalog, sourceItem, tokensCss } from './catalog.js';
+import { baseUrl, sourceItem, systemWithComponents } from './catalog.js';
 import { sha256Hex } from './hash.js';
 
 export async function designContext(id: string): Promise<string | null> {
-  const system = (await catalog()).find(item => item.id === id);
+  const system = (await systemWithComponents(id, {includeComponents:false}))?.metadata;
   if (!system) return null;
-  const [globals, css] = await Promise.all([sourceItem(id, 'globals'), tokensCss(id)]);
+  const globals = await sourceItem(id, 'globals');
+  const css = globals.files?.find(file => file.path.endsWith('.css'))?.content ?? '';
   const registry = `${baseUrl()}/registry/${id}`;
   const tokenSections = Object.entries(globals.cssVars ?? {}).map(([scope, values]) => [
     `### Registry scope: \`cssVars.${scope}\``,

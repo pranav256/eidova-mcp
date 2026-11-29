@@ -47,15 +47,6 @@ export const REVIEW_TOOLS: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The guidance and review tools: the loop that the review nudge and the review
- * ordering read. Design system calls join them in `SESSION_LEDGER_TOOLS`.
- */
-export const SESSION_LOOP_TOOLS: ReadonlySet<string> = new Set([
-  ...GUIDANCE_TOOLS,
-  ...REVIEW_TOOLS,
-]);
-
-/**
  * Tools that pick or install a design system. One of them in the window means
  * the session already chose its system, so no result asks for that step
  * again. [BD-1139]
@@ -73,17 +64,6 @@ export const DESIGN_SYSTEM_TOOLS: ReadonlySet<string> = new Set([
  * with none. [BD-1337]
  */
 export const BRAND_READ_TOOL = "extract-from-url";
-
-/**
- * Every tool the session lookup reads from the ledger. The stdio relay records
- * all of them except `find-design-system`, which its own /v1 route records, so
- * no call lands twice. Status polls and icon searches stay out of the window.
- */
-export const SESSION_LEDGER_TOOLS: ReadonlySet<string> = new Set([
-  ...SESSION_LOOP_TOOLS,
-  ...DESIGN_SYSTEM_TOOLS,
-  BRAND_READ_TOOL,
-]);
 
 /** One earlier tool call in the session window, as the ledger holds it. */
 export interface RecentGuidanceCall {

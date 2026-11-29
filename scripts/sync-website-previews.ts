@@ -6,7 +6,15 @@ import assert from 'node:assert/strict';
 import { designFamilies, sourceItem } from '../src/catalog.js';
 
 const website=path.resolve(process.argv[2]??fileURLToPath(new URL('../../eidova-website',import.meta.url)));
-const names=['button','input','card','dialog','table','sidebar'];
+const componentExports={
+  button:'Button',
+  input:'Input',
+  card:'Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter',
+  dialog:'Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription',
+  table:'Table, TableHeader, TableBody, TableRow, TableHead, TableCell',
+  sidebar:'Sidebar, SidebarHeader, SidebarContent, SidebarGroup, SidebarItem, SidebarFooter',
+};
+const names=Object.keys(componentExports);
 const manifest=[];
 async function writeSource(destination:string,content:string) {
   const existing=await readFile(destination,'utf8').catch((error:NodeJS.ErrnoException)=>{if(error.code==='ENOENT')return '';throw error;});
@@ -52,17 +60,16 @@ for(const source of sources) {
   const fonts=id==='monochrome-industrial'?['@fontsource/space-grotesk/latin-400.css','@fontsource/space-grotesk/latin-500.css','@fontsource/space-mono/latin-400.css','@fontsource/space-mono/latin-700.css','@fontsource/doto/latin-400.css','@fontsource/doto/latin-500.css','@fontsource/doto/latin-700.css']:['editorial-dark','vibrant-dark'].includes(id)?['@fontsource/inter/latin-400.css','@fontsource/inter/latin-500.css']:[];
   const sidebar=await sourceItem(id,'sidebar');
   const sidebarUsesLabel=(sidebar.files??[]).some(file=>/label:\s*string/.test(file.content));
-  await writeSource(path.join(directory,'index.ts'),fonts.map(font=>`import '${font}';`).join('\n')+'\n'+names.map(name=>`export * from './components/ui/${name}';`).join('\n')+`\nimport css from './${cssFile.path}?inline';\nexport { css };\nexport const headingFont=${JSON.stringify(headingFont)};\nexport const sidebarUsesLabel=${sidebarUsesLabel};\n`);
+  await writeSource(path.join(directory,'index.ts'),fonts.map(font=>`import '${font}';`).join('\n')+'\n'+Object.entries(componentExports).map(([name,exports])=>`export { ${exports} } from './components/ui/${name}';`).join('\n')+`\nimport css from './${cssFile.path}?inline';\nexport { css };\nexport const headingFont=${JSON.stringify(headingFont)};\nexport const sidebarUsesLabel=${sidebarUsesLabel};\n`);
   manifest.push({id,family:source.family,hashes});
 }
 await writeSource(path.join(website,'src/previews/manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 await writeFile(path.join(website,'src/design-families.json'),JSON.stringify(designFamilies,null,2)+'\n');
 assert.equal(manifest.length,sources.length);
 const notices=[['registry-MIT.txt',fileURLToPath(new URL('../assets/LICENSE',import.meta.url))],['tabler-MIT.txt',fileURLToPath(new URL('../assets/TABLER-LICENSE',import.meta.url))],...['geist','inter','space-grotesk','space-mono','doto'].map(font=>[font+'-OFL.txt',path.join(website,'node_modules/@fontsource',font,'LICENSE')])];
-for(const folder of ['licenses','public/licenses']) {
-  await mkdir(path.join(website,folder),{recursive:true});
-  for(const[name,source]of notices)await copyFile(source,path.join(website,folder,name));
-}
+const licenseDirectory=path.join(website,'public/licenses');
+await mkdir(licenseDirectory,{recursive:true});
+for(const[name,source]of notices)await copyFile(source,path.join(licenseDirectory,name));
 // Verify synchronization without altering any public registry source.
 for(const entry of manifest) for(const [file,hash] of Object.entries(entry.hashes)) assert.equal(createHash('sha256').update(await readFile(path.join(website,'src/previews/kits',entry.id,file))).digest('hex'),hash);
 console.log(`Synced ${manifest.length} isolated specimens from exact public React registry files.`);

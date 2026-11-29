@@ -13,7 +13,6 @@ import { RECORDING_PROBE_FILENAME, RECORDING_PROBE_SCRIPT } from "../video/recor
 import { formatVideoPlan, planVideo, planVideoInputSchema } from "../video/plan-video";
 import {
   FRAME_CHECKLIST,
-  type RenderFrames,
   renderFramesInputSchema,
   stillCommands,
 } from "../video/render-frames";
@@ -119,44 +118,20 @@ The script reads the file and prints numbers. It writes nothing and sends nothin
   );
 }
 
-function registerRenderVideoFrames({ server, tracked }: RegisterToolDeps, renderFrames?: RenderFrames): void {
+function registerRenderVideoFrames({ server, tracked }: RegisterToolDeps): void {
   server.registerTool(
     "render-video-frames",
     {
       title: "Render Video Frames",
       description: `Render chosen frames of a Remotion composition with the project's own Remotion CLI, so you look at your work before the full render. Rendering runs the project's code, so pass only a project the user owns.
 
-${renderFrames
-    ? "This server runs on the user's machine: pass projectDir and it renders each frame there and returns the images."
-    : "This server cannot reach the user's files, so it returns one npx remotion still command per frame. Run them in the project and read each PNG back."}
+This server returns one npx remotion still command per frame. Run them in the project and read each PNG back.
 
 Pick the first, the settled and the last frame of each beat. Then check every image against the returned checklist and fix what fails before rendering the film.`,
       inputSchema: renderFramesInputSchema.extend({ context: CONTEXT_ARG }),
-      annotations: renderFrames
-        ? { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true }
-        : READ_ONLY_TOOL_ANNOTATIONS,
+      annotations: READ_ONLY_TOOL_ANNOTATIONS,
     },
-    async ({ context, ...input }) => tracked("render-video-frames", { context, frames: input.frames.length, local: Boolean(renderFrames && input.projectDir) }, async () => {
-      if (renderFrames && input.projectDir) {
-        const projectDir = input.projectDir;
-        try {
-          const frames = await renderFrames({ ...input, projectDir });
-          return {
-            content: [
-              text(`Rendered ${frames.length} frame${frames.length === 1 ? "" : "s"} of ${input.composition} at scale ${input.scale}. Check each one:\n\n${FRAME_CHECKLIST}`),
-              ...frames.flatMap((frame) => [
-                text(`Frame ${frame.frame}: ${frame.path}`),
-                { type: "image" as const, data: frame.data, mimeType: "image/png" },
-              ]),
-            ],
-          };
-        } catch (error) {
-          return {
-            isError: true,
-            content: [text(`The render failed: ${error instanceof Error ? error.message : String(error)}\n\nRun the commands yourself to see Remotion's full output:\n\n${stillCommands(input).join("\n")}`)],
-          };
-        }
-      }
+    async ({ context, ...input }) => tracked("render-video-frames", { context, frames: input.frames.length }, async () => {
       return {
         content: [text([
           "Run these in the Remotion project, then read each PNG back and check it:",
@@ -176,5 +151,5 @@ Pick the first, the settled and the last frame of each beat. Then check every im
 export function registerVideoTools(deps: RegisterToolDeps): void {
   registerPlanVideo(deps);
   registerCutScreenRecording(deps);
-  registerRenderVideoFrames(deps, deps.renderFrames);
+  registerRenderVideoFrames(deps);
 }

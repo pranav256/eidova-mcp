@@ -27,30 +27,3 @@ const DEV_TOOLS_MOUNT = "{import.meta.env.DEV && <Agentation />}";
 
 /** The setup a host does itself, as one paragraph for the kit's text. */
 export const DEV_TOOLS_SETUP = `In a Vite project, then add to \`src/main.tsx\`, after the imports, \`${DEV_TOOLS_IMPORT_LINES[0]}\` and \`${DEV_TOOLS_IMPORT_LINES[2]}\`, and render \`${DEV_TOOLS_MOUNT}\` beside \`<App />\`. In another framework, mount them the same way in its entry file, in development only. They are the inspection tools the user marks a wrong element with; a production build leaves them out.`;
-
-// The line that ends an import statement: a one-line import, or the closing
-// line of a multi-line one. Only after the last of these is a safe place to insert.
-const IMPORT_END = /^(import\b.*|\s*\}.*\bfrom\s+)?["'][^"']+["'];?\s*$/;
-
-/**
- * Adds both tools to a Vite entry file: the import lines after the last
- * import, and the toolbar beside the first `<App />`. Returns null when the
- * file has no import, or `<App />` has no JSX parent to hold a sibling, so
- * the caller warns instead of writing a file that cannot build.
- */
-export function withDevTools(mainTsx: string): string | null {
-  const app = "<App />";
-  const at = mainTsx.indexOf(app);
-  // A bare `render(<App />)` cannot take a sibling; only `<Parent>...<App />` can.
-  if (at < 0 || !mainTsx.slice(0, at).trimEnd().endsWith(">")) return null;
-  const lines = mainTsx.split("\n");
-  let lastImport = -1;
-  lines.forEach((line, index) => { if (IMPORT_END.test(line) && /\bimport\b|\bfrom\b/.test(line)) lastImport = index; });
-  if (lastImport < 0) return null;
-  lines.splice(lastImport + 1, 0, ...DEV_TOOLS_IMPORT_LINES);
-  const source = lines.join("\n");
-  const start = source.indexOf(app);
-  const end = start + app.length;
-  const indent = source.slice(source.lastIndexOf("\n", start) + 1, start).replace(/\S/g, " ");
-  return `${source.slice(0, end)}\n${indent}${DEV_TOOLS_MOUNT}${source.slice(end)}`;
-}

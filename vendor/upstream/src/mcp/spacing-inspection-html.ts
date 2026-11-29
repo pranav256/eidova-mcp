@@ -82,7 +82,6 @@ h1 { margin: 0; color: var(--ink); font-size: 23px; font-weight: 600; letter-spa
 .stage { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: var(--shadow-lg); }
 .shot { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; }
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wire { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .mark { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .mark.critical { stroke: var(--critical); }
 .mark.serious { stroke: var(--serious); }
@@ -222,10 +221,6 @@ ul.evidence { padding-inline-start: 1rem; }
     var height = state.viewport.height;
     var byId = {};
     state.elements.forEach(function (element) { byId[element.id] = element; });
-    var wire = state.screenshotDataUrl ? "" : state.elements.map(function (element) {
-      var r = element.rect;
-      return '<rect class="wire" x="' + r.x + '" y="' + r.y + '" width="' + r.width + '" height="' + r.height + '" />';
-    }).join("");
     var placed = [];
     function placeLabel(rect, labelWidth) {
       var x = Math.max(0, Math.min(width - labelWidth, rect.x));
@@ -262,7 +257,7 @@ ul.evidence { padding-inline-start: 1rem; }
           '<text class="label-text" x="' + (box.x + 7) + '" y="' + (box.y + 12) + '">' + esc(label) + '</text>' : "");
       }).join("");
     }).join("");
-    return '<svg class="overlay" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Measured spacing findings for ' + esc(state.name) + '">' + wire + marks + '</svg>';
+    return '<svg class="overlay" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="Measured spacing findings for ' + esc(state.name) + '">' + marks + '</svg>';
   }
 
   function paddingEvidence(finding) {

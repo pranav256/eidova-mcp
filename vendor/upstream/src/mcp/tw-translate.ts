@@ -183,7 +183,7 @@ function applyVariant(selector: string, variant: string): string | null {
   if (GROUP_PEER[variant]) return GROUP_PEER[variant](selector);
   if (TW_VARIANTS_EXTRACTED[variant] && !PSEUDO_ELEMENTS[variant] && !STATE_VARIANTS[variant]) {
     const suffix = TW_VARIANTS_EXTRACTED[variant];
-    return suffix.startsWith(":") ? `${selector}${suffix}` : `${selector}${suffix}`;
+    return `${selector}${suffix}`;
   }
   const da = dataAriaVariant(variant);
   if (da) return da(selector);
@@ -356,8 +356,7 @@ const FONT_WEIGHT: CssValueTable = {
 const STATIC: CssValueTable = {
   // display / box
   block: "display:block", "inline-block": "display:inline-block", inline: "display:inline",
-  flex: "display:flex", "inline-flex": "display:inline-flex", grid: "display:grid",
-  "inline-grid": "display:inline-grid", hidden: "display:none", contents: "display:contents",
+  flex: "display:flex", "inline-flex": "display:inline-flex", hidden: "display:none", contents: "display:contents",
   invisible: "visibility:hidden", visible: "visibility:visible", "sr-only-x": "",
   table: "display:table", "table-cell": "display:table-cell", "table-row": "display:table-row",
   // flex / grid
@@ -374,8 +373,7 @@ const STATIC: CssValueTable = {
   "justify-around": "justify-content:space-around", "justify-evenly": "justify-content:space-evenly",
   "self-center": "align-self:center", "self-start": "align-self:flex-start", "self-end": "align-self:flex-end",
   "self-stretch": "align-self:stretch",
-  "content-center": "align-content:center", "place-items-center": "place-items:center",
-  "place-content-center": "place-content:center",
+  "content-center": "align-content:center",
   // position
   relative: "position:relative", absolute: "position:absolute", fixed: "position:fixed",
   sticky: "position:sticky", static: "position:static",
@@ -384,7 +382,7 @@ const STATIC: CssValueTable = {
   "w-full": "width:100%", "h-full": "height:100%", "w-screen": "width:100vw",
   "h-screen": "height:100vh", "min-h-screen": "min-height:100vh", "w-fit": "width:fit-content",
   "h-fit": "height:fit-content", "w-auto": "width:auto", "h-auto": "height:auto",
-  "min-w-0": "min-width:0", "max-w-full": "max-width:100%", "min-h-0": "min-height:0",
+  "max-w-full": "max-width:100%",
   "size-full": "width:100%;height:100%",
   // overflow / misc
   "overflow-hidden": "overflow:hidden", "overflow-auto": "overflow:auto",
@@ -429,22 +427,7 @@ const STATIC: CssValueTable = {
   "shadow-lg": "box-shadow:var(--shadow-lg, 0 10px 15px -3px oklch(0 0 0 / 0.1))",
   "shadow-xl": "box-shadow:var(--shadow-xl, 0 20px 25px -5px oklch(0 0 0 / 0.1))",
   "shadow-2xl": "box-shadow:var(--shadow-2xl, 0 25px 50px -12px oklch(0 0 0 / 0.25))",
-  "opacity-0": "opacity:0", "opacity-50": "opacity:0.5", "opacity-100": "opacity:1",
-  "ring-0": "box-shadow:0 0 0 0", "outline-none": "outline:2px solid transparent;outline-offset:2px",
-  // transitions
-  "transition-none": "transition-property:none",
-  transition: "transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms",
-  "transition-colors": "transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms",
-  "transition-transform": "transition-property:transform;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms",
-  "transition-opacity": "transition-property:opacity;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms",
-  "transition-shadow": "transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms",
-  "duration-75": "transition-duration:75ms", "duration-100": "transition-duration:100ms",
-  "duration-150": "transition-duration:150ms", "duration-200": "transition-duration:200ms",
-  "duration-300": "transition-duration:300ms", "duration-500": "transition-duration:500ms",
-  "ease-linear": "transition-timing-function:linear",
-  "ease-in": "transition-timing-function:cubic-bezier(0.4,0,1,1)",
-  "ease-out": "transition-timing-function:cubic-bezier(0,0,0.2,1)",
-  "ease-in-out": "transition-timing-function:cubic-bezier(0.4,0,0.2,1)",
+  "outline-none": "outline:2px solid transparent;outline-offset:2px",
   // z-index
   "z-0": "z-index:0", "z-10": "z-index:10", "z-20": "z-index:20", "z-30": "z-index:30",
   "z-40": "z-index:40", "z-50": "z-index:50", "z-auto": "z-index:auto",
@@ -457,19 +440,7 @@ const STATIC: CssValueTable = {
   // table / misc
   "border-collapse": "border-collapse:collapse", "border-separate": "border-collapse:separate",
   "table-auto": "table-layout:auto", "table-fixed": "table-layout:fixed",
-  "align-middle": "vertical-align:middle", "align-top": "vertical-align:top",
-  "align-bottom": "vertical-align:bottom", "align-baseline": "vertical-align:baseline",
-  "list-none": "list-style-type:none", "list-disc": "list-style-type:disc",
-  "list-decimal": "list-style-type:decimal", "appearance-none": "appearance:none",
-  "resize-none": "resize:none", "isolate": "isolation:isolate",
-  "object-cover": "object-fit:cover", "object-contain": "object-fit:contain",
-  "object-center": "object-position:center", "aspect-square": "aspect-ratio:1/1",
-  "aspect-video": "aspect-ratio:16/9", "aspect-auto": "aspect-ratio:auto",
-  "backdrop-blur-sm": "backdrop-filter:blur(4px)", "backdrop-blur": "backdrop-filter:blur(8px)",
-  "backdrop-blur-md": "backdrop-filter:blur(12px)", "backdrop-blur-lg": "backdrop-filter:blur(16px)",
-  "backdrop-blur-xl": "backdrop-filter:blur(24px)", "backdrop-blur-2xl": "backdrop-filter:blur(40px)",
   "backdrop-blur-3xl": "backdrop-filter:blur(64px)", "backdrop-blur-none": "backdrop-filter:blur(0)",
-  "underline-offset-2": "text-underline-offset:2px", "underline-offset-4": "text-underline-offset:4px",
   "rounded-xs": "border-radius:var(--radius-xs, 0.125rem)",
 };
 
@@ -656,15 +627,10 @@ export function resolveArbitraryDeclaration(
 // vars the animate-in/animate-out keyframes consume. [BD-163]
 function animateModifier(base: string): string | null {
   const spin: CssValueTable = {
-    "animate-spin": "animation:spin 1s linear infinite",
-    "animate-pulse": "animation:pulse 2s cubic-bezier(0.4,0,0.6,1) infinite",
-    "animate-bounce": "animation:bounce 1s infinite",
-    "animate-ping": "animation:ping 1s cubic-bezier(0,0,0.2,1) infinite",
     "animate-accordion-down": "animation:accordion-down 0.2s ease-out",
     "animate-accordion-up": "animation:accordion-up 0.2s ease-out",
     "animate-collapsible-down": "animation:collapsible-down 0.2s ease-out",
     "animate-collapsible-up": "animation:collapsible-up 0.2s ease-out",
-    "animate-none": "animation:none",
   };
   if (spin[base]) return spin[base];
   let m = base.match(/^(fade|zoom)-(in|out)-(\d+)$/);

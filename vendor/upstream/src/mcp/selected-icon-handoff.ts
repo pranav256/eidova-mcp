@@ -1,6 +1,5 @@
 import { z } from "zod";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { CATALOG_ICON_LIBRARY_ASSIGNMENTS, resolveDesignSystemIcons } from "../design-systems/presentation";
 import type { DataProvider, DesignSystemMetadata } from "./data-provider";
 
 /** Exact icon identity shared by registry metadata and kit handoffs. */
@@ -16,7 +15,6 @@ export type SelectedKitIcons = z.infer<typeof selectedIconSchema>;
 
 /** Read the existing catalog assignment without inventing a fallback selection. */
 export async function catalogKitIcons(metadata: DesignSystemMetadata, provider: DataProvider): Promise<SelectedKitIcons | undefined> {
-  if (CATALOG_ICON_LIBRARY_ASSIGNMENTS[metadata.id]) return resolveDesignSystemIcons({ id: metadata.id });
   if (!metadata.iconLibraryId) return undefined;
   const library = await provider.getIconLibraryById(metadata.iconLibraryId);
   if (!library) return undefined;

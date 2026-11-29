@@ -24,6 +24,8 @@ test('DTCG exports resolve typed aliases, keep mode scope and preserve unsupport
   assert.equal(document.alias.$type,'color');assert.equal(document.alias.$value,'{color}');assert.equal(document.chained.$value,'{alias}');assert.equal(document.dark.alias.$value,'{dark.color}');
   assert.equal(result.report.aliases,3);assert.equal(result.report.unsupportedTokens,5);assert.ok(!document.calc&&!document.font&&!document.cycleA&&!document.badWeight);
   const retained=document.$extensions['org.eidova.export'].unsupported;assert.equal(retained.calc.$value,'calc(1rem - 4px)');assert.equal(retained.badWeight.$value,5000);
+  assert.deepEqual(retained.font,{$type:'fontFamily',$value:['var(--missing-font)','sans-serif']});
+  assert.equal(retained.cycleA.$value,'var(--cycleB)');assert.equal(retained.cycleB.$value,'var(--cycleA)');
   assert.ok(document.radius.$type);assert.equal(document.$schema,undefined);
 });
 

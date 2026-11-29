@@ -1,49 +1,5 @@
-export { inspectSpacing, DEFAULT_SPACING_SCALE } from "./spacing";
-export {
-  closestDensity,
-  densityCss,
-  densityDeclarations,
-  densityFromBrandWords,
-  densityFromCss,
-  densityKitNote,
-  parseDensity,
-  resolveProjectDensity,
-  roleRem,
-  DENSITY_MODES,
-  DENSITY_STEPS,
-  LAYOUT_ROLES,
-  ROLE_CSS_VARS,
-  ROLE_LABELS,
-  type DensityMode,
-  type LayoutRole,
-  type LayoutRoleValues,
-  type ResolvedDensity,
-} from "./density";
-export { inspectDensity, measureLayoutRoles, type DensityInspection } from "./density-roles";
-export { captureSpacingSnapshot, SPACING_CAPTURE_SCRIPT } from "./capture-script";
+export { inspectSpacing } from "./spacing";
+export { DENSITY_MODES, LAYOUT_ROLES } from "./density";
+export { SPACING_CAPTURE_SCRIPT } from "./capture-script";
 export { nativeTreeToState, type NativeAccessibilityNode } from "./native-tree";
-export type {
-  AlignmentEdge,
-  CompareSize,
-  DeclaredDensity,
-  DensityReport,
-  DensityRoleMeasurement,
-  DensitySource,
-  ExpectedSymmetry,
-  InspectionEvidence,
-  InspectionFinding,
-  InspectionOverlayState,
-  InspectionSeverity,
-  InspectionSummary,
-  LayoutComputedStyle,
-  LayoutCornerRadius,
-  LayoutCornerRadii,
-  LayoutEdges,
-  LayoutElementSnapshot,
-  LayoutRect,
-  LayoutStateSnapshot,
-  LayoutViewport,
-  OverlayElement,
-  SpacingInspectionInput,
-  SpacingInspectionResult,
-} from "./types";
+export type { DensityReport, InspectionFinding, InspectionOverlayState, LayoutStateSnapshot } from "./types";

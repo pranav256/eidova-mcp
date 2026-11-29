@@ -1,12 +1,9 @@
 import {
-  PROJECT_RULE_MAX_BYTES,
   PROJECT_RULE_NAME_MAX_CHARS,
-  PROJECT_RULES_MAX_PER_PROJECT,
-  TEAM_RULES_MAX_BYTES,
   projectRuleKindValues,
 } from "./schema";
 
-export { PROJECT_RULE_NAME_MAX_CHARS, PROJECT_RULES_MAX_PER_PROJECT };
+export { PROJECT_RULE_NAME_MAX_CHARS };
 
 /** One kind of project rule: the guidelines, a part rule, a brand-wide ban or a spec. [BD-1052] */
 export type ProjectRuleKind = (typeof projectRuleKindValues)[number];
@@ -41,9 +38,6 @@ export interface ProjectScreenContext {
    */
   specScreens?: string[];
 }
-
-/** The kinds that describe one part or value. */
-const PART_RULE_KINDS: ReadonlySet<ProjectRuleKind> = new Set(["use", "never", "pairing"]);
 
 /**
  * A screen or part name as the store keeps it: trimmed, lower case, with runs
@@ -84,42 +78,4 @@ export function resolveProjectRuleSlot(input: {
     return { error: `A "${kind}" rule needs the part or value it is about.` };
   }
   return { slot: { kind, screen, part } };
-}
-
-/** Largest text the slot takes, in UTF-8 bytes: the guidelines get the team rules cap. */
-export function projectRuleMaxBytes(kind: ProjectRuleKind): number {
-  return kind === "guidelines" ? TEAM_RULES_MAX_BYTES : PROJECT_RULE_MAX_BYTES;
-}
-
-/**
- * Picks what one screen needs from all of a project's rules [BD-1052]. Part
- * rules count when the agent named the part, or when a spec on this screen is
- * about it. Every other part comes back by name only, so the answer stays
- * small however many rules the project keeps. Without a screen there are no
- * specs.
- */
-export function selectScreenContext(
-  entries: readonly ProjectRuleEntry[],
-  request: { screen?: string; parts?: readonly string[] },
-): ProjectScreenContext {
-  const screen = normalizeRuleName(request.screen);
-  const specs = screen
-    ? entries
-        .filter((entry) => entry.kind === "spec" && entry.screen === screen)
-        .sort((a, b) => a.part.localeCompare(b.part))
-    : [];
-  const named = (request.parts ?? []).map(normalizeRuleName).filter(Boolean);
-  const wanted = new Set([...named, ...specs.map((spec) => spec.part).filter(Boolean)]);
-  const partRules = entries.filter((entry) => PART_RULE_KINDS.has(entry.kind));
-  const rules = partRules
-    .filter((entry) => !entry.part || wanted.has(entry.part))
-    .sort((a, b) => a.part.localeCompare(b.part) || a.kind.localeCompare(b.kind));
-  const otherParts = [...new Set(partRules.map((entry) => entry.part))]
-    .filter((part) => part && !wanted.has(part))
-    .sort((a, b) => a.localeCompare(b));
-  const guidelines = entries.find((entry) => entry.kind === "guidelines")?.markdown ?? "";
-  const specScreens = [...new Set(entries.filter((entry) => entry.kind === "spec").map((entry) => entry.screen))]
-    .filter((name) => name !== screen)
-    .sort((a, b) => a.localeCompare(b));
-  return { guidelines, rules, specs, otherParts, specScreens };
 }

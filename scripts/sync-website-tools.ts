@@ -27,6 +27,6 @@ try {
     }),
   }));
   data.publicTools=data.tools.length;
-  await writeFile(file,JSON.stringify(data,null,2)+'\n');
+  await writeFile(file,JSON.stringify({publicTools:data.publicTools,tools:data.tools},null,2)+'\n');
   console.log(`Synced ${data.tools.length} tools to ${file}`);
 } finally {await rm(directory,{recursive:true,force:true});}

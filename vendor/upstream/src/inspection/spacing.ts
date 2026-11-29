@@ -36,7 +36,7 @@ function uniqueMeasurements(values: number[], tolerance: number): number[] {
   const sorted = [...values].sort((a, b) => a - b);
   const unique: number[] = [];
   for (const value of sorted) {
-    if (!unique.some((item) => Math.abs(item - value) <= tolerance)) unique.push(value);
+    if (!unique.length || value - unique[unique.length - 1] > tolerance) unique.push(value);
   }
   return unique;
 }

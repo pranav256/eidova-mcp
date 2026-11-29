@@ -4,8 +4,6 @@
 // HTML styled exclusively with the DS's own CSS custom properties:
 //  - ChatGPT renders DS_PREVIEW_WIDGET_HTML inline as an Apps SDK widget
 //    (registered as a ui:// resource; data arrives via window.openai.toolOutput).
-//  - Claude and other clients get a self-contained document from
-//    buildDsPreviewDocument() to render as an HTML artifact.
 //
 // Fidelity note: real component bodies are Tailwind-built and need a Tailwind
 // pass, so the preview shows the system's actual tokens (palette, type, radius,
@@ -25,19 +23,6 @@ import {
 // tokens. Inlined in the widget so the in-widget component showcase renders the
 // real component families in the system's own look. [BD-117]
 import { DS_KIT_CSS } from "./html-kit";
-
-export interface DsPreviewData {
-  /** Display name of the design system or generated project. */
-  name: string;
-  /** CSS that defines the token custom properties (`:root{--background:...}`). */
-  tokensCss: string;
-  /** Owner-facing project / DS page on better-design.com (the "Open" link). May require login. */
-  viewUrl?: string;
-  /** Public, cookieless showcase URL used to generate preview assets. */
-  previewUrl?: string;
-  /** shadcn install command, when generation has completed. */
-  installCommand?: string;
-}
 
 /** Rebuild a `:root{}` / `.dark{}` token stylesheet from shadcn registry cssVars. */
 export function cssFromRegistryVars(cssVars: {
@@ -247,15 +232,6 @@ export function variantBody(content: string, name: string): string | null {
     ),
   );
   return m ? m[1] : null;
-}
-
-/** Does this variant fill itself with the design system's primary token? */
-function fillsWithPrimaryToken(body: string): boolean {
-  return (
-    /(?<![\w-])bg-primary(?![\w-])/.test(body) ||
-    /bg-\[[^\]]*--[\w-]*primary/.test(body) ||
-    /\[background(?:-image)?:[^\]]*--[\w-]*primary/.test(body)
-  );
 }
 
 /** The variant React renders when no variant prop is supplied. */
@@ -654,80 +630,6 @@ const PREVIEW_BASE_CSS = `
   .bd-dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--primary, oklch(0.3 0 0)); flex: none; }
   .bd-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--secondary, oklch(0.95 0 0)); color: var(--secondary-foreground, oklch(0.25 0 0)); }
 `;
-
-const SWATCH_TOKENS = ["background", "foreground", "primary", "secondary", "accent", "muted", "border"];
-
-// A small, realistic app vignette rendered entirely from the system's tokens
-// (type, color, radius, depth) so the preview reads like a real product screen
-// in the DS's style, not a token inventory. Shared structure with the widget's
-// client-side fallbackBody — keep the two in sync. [BD-92]
-function dsVignetteHtml(name: string, swatches: string): string {
-  const nm = escapeHtml(name);
-  return `<div class="bd-app">
-    <div class="bd-appbar"><span class="bd-logo">${nm}</span></div>
-    <div class="bd-hero-card">
-      <h3 class="bd-h">Build something in ${nm}.</h3>
-      <p class="bd-p">A starter screen styled entirely with this system's tokens: type, color, radius and depth, ready to vibecode on.</p>
-      <div class="bd-row"><button class="bd-btn bd-btn-primary">Get started</button><button class="bd-btn bd-btn-outline">Learn more</button></div>
-    </div>
-    <div class="bd-grid">
-      <div class="bd-stat"><span class="bd-stat-n">2,481</span><span class="bd-stat-l">Active users</span></div>
-      <div class="bd-stat"><span class="bd-stat-n">98%</span><span class="bd-stat-l">Uptime</span></div>
-      <div class="bd-stat"><span class="bd-stat-n">4.9</span><span class="bd-stat-l">Rating</span></div>
-    </div>
-    <div class="bd-list">
-      <div class="bd-li"><span class="bd-dot"></span><span class="bd-grow">New project created</span><span class="bd-pill">now</span></div>
-      <div class="bd-li"><span class="bd-dot"></span><span class="bd-grow">Components installed</span><span class="bd-pill">87</span></div>
-      <div class="bd-li"><span class="bd-dot"></span><span class="bd-grow">Theme applied</span><span class="bd-badge">done</span></div>
-    </div>
-    <div class="bd-swatches">${swatches}</div>
-  </div>`;
-}
-
-function previewBodyHtml(d: DsPreviewData): string {
-  const swatches = SWATCH_TOKENS.map(
-    (t) => `<div class="bd-swatch" style="background: var(--${t}, transparent)" title="--${t}"></div>`,
-  ).join("");
-  return `
-  ${dsVignetteHtml(d.name, swatches)}
-  ${
-    d.viewUrl
-      ? `<div class="bd-foot"><div class="bd-links"></div><a class="bd-view" href="${escapeHtml(d.viewUrl)}" target="_blank" rel="noopener">View in Better Design</a></div>`
-      : ""
-  }`;
-}
-
-// Registry-supplied CSS lands verbatim inside a <style> block; a literal
-// "</style" sequence would close it early and let markup escape into the
-// document. "<" never appears in valid CSS outside strings/comments, so
-// neutralizing the sequence is lossless for real stylesheets.
-function sanitizeCss(css: string): string {
-  return css.replace(/<\/style/gi, "<\\/style");
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-/** Self-contained preview page: render as an HTML artifact (Claude) or serve as a file. */
-export function buildDsPreviewDocument(d: DsPreviewData): string {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(d.name)} preview</title>
-<style>
-${sanitizeCss(d.tokensCss)}
-body { margin: 0; padding: 24px; background: var(--background, oklch(0.98 0 0)); display: flex; justify-content: center; }
-${PREVIEW_BASE_CSS}
-</style>
-</head>
-<body>
-${previewBodyHtml(d)}
-</body>
-</html>`;
-}
 
 /**
  * Cross-client MCP Apps widget (renders inline in BOTH Claude and ChatGPT).

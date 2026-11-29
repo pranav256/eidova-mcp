@@ -53,12 +53,3 @@ export const MOTION_PROFILES = {
     "--ease-in": "cubic-bezier(0.895, 0.03, 0.685, 0.22)",
   },
 } as const satisfies Record<string, MotionProfile>;
-
-/**
- * Tailwind v4's defaults, pointed at the tokens. A bare `transition-*` class
- * reads these, so a system's components follow its motion with no edit.
- */
-export const MOTION_TAILWIND_WIRES = [
-  ["--default-transition-duration", "var(--transition-duration-fast)"],
-  ["--default-transition-timing-function", "var(--ease-out)"],
-] as const;
