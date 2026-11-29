@@ -261,16 +261,6 @@ export function buildExtractionResult(
   };
 }
 
-/**
- * The deliberate single-CSS public entry, kept for library callers. Note the
- * MCP tool no longer uses it: the tool routes every input, pasted CSS
- * included, through brand-sources' extractFromSources, which additionally
- * applies vendor-name aliases and reports sources/aliased. [BD-491]
- */
-export function extractDesignSystem(css: string, name?: string): ExtractionResult {
-  return buildExtractionResult(collectCssVars(css), name);
-}
-
 function orderedEntries(tokens: Record<string, string>): [string, string][] {
   const names = Object.keys(tokens);
   const rank = (n: string) => {
@@ -296,15 +286,6 @@ function renderBlock(selector: string, tokens: Record<string, string>): string {
  */
 export function toBrandSheet(result: ExtractionResult): string {
   return sheetBlocks(result).join("\n\n");
-}
-
-/**
- * Records the density measured on the rendered page. It joins the `:root`
- * block as `--layout-density`, so create-design-system keeps it when the sheet
- * comes back as `brandCss`. [BD-1230]
- */
-export function withLayoutDensity(result: ExtractionResult, density: DensityMode): ExtractionResult {
-  return { ...result, density };
 }
 
 /**

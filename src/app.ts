@@ -100,7 +100,6 @@ app.get('/api/design-systems/:id/design.md',async (req,res)=> {
   res.type('text/markdown').send(markdown);
 });
 app.post('/api/workspace-key',(_req,res)=> {
-  res.setHeader('Cache-Control','no-store');
   res.json({key:randomBytes(32).toString('base64url'),note:'Keep this workspace capability key private. It is not recoverable by an email account.'});
 });
 app.get('/registry/:system/:component.json',async (req,res)=> {
@@ -118,7 +117,6 @@ function identity(req:Request) {
   return workspaceId(bearer);
 }
 app.all(mcpPath,async (req,res)=> {
-  res.setHeader('Cache-Control','no-store');
   if (req.method !== 'POST') {res.status(405).json({jsonrpc:'2.0',error:{code:-32000,message:'Use MCP Streamable HTTP POST requests.'},id:null});return;}
   let owner:string|undefined;
   try {owner=identity(req);} catch {res.status(401).json({error:'Invalid workspace key format'});return;}
@@ -133,7 +131,6 @@ app.all(mcpPath,async (req,res)=> {
   catch {res.locals.errorClass='transport';if (!res.headersSent) res.status(500).json({error:'MCP request failed'});close();}
 });
 app.all(/^\/api\/(?:projects|fragments|v1)\//,async (req,res)=> {
-  res.setHeader('Cache-Control','no-store');
   let owner:string|undefined;
   try {owner=identity(req);} catch {res.status(401).json({error:'Invalid workspace key format'});return;}
   const response=await apiDispatcher(new Projects(store,owner),new ProjectRulesStore(store,owner))(baseUrl()+req.originalUrl,{method:req.method,body:['GET','HEAD'].includes(req.method)?undefined:JSON.stringify(req.body)});

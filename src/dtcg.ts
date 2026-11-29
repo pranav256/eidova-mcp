@@ -9,12 +9,12 @@ type Token=Record<string,unknown>&{$value:unknown;$type?:string};
 /** Keep valid typed tokens and aliases; retain unsupported CSS as extension data. */
 export function normalizeDtcg(input:string) {
   const document=JSON.parse(input) as Record<string,unknown>;
-  const tokens=new Map<string,{token:Token;parent:Record<string,unknown>;key:string;mode?:string;original:Token}>();
+  const tokens=new Map<string,{token:Token;parent:Record<string,unknown>;key:string;mode?:string}>();
   function collect(group:Record<string,unknown>,path:string[]=[],mode?:string) {
     for(const[key,value]of Object.entries(group)) {
       if(key.startsWith('$')||!value||typeof value!=='object'||Array.isArray(value))continue;
       const node=value as Record<string,unknown>,next=[...path,key];
-      if(Object.hasOwn(node,'$value'))tokens.set(next.join('.'),{token:node as Token,parent:group,key,mode,original:structuredClone(node) as Token});
+      if(Object.hasOwn(node,'$value'))tokens.set(next.join('.'),{token:node as Token,parent:group,key,mode});
       else {
         const ext = node.$extensions as Record<string, unknown> | undefined;
         const isDark = ext?.['io.eidova.mode'] === 'dark';
@@ -40,7 +40,7 @@ export function normalizeDtcg(input:string) {
     visiting.delete(path);resolved.set(path,type);return type;
   }
   const unsupported:Record<string,Token>=Object.create(null);
-  for(const[path,entry]of tokens)if(!resolve(path)){unsupported[path]=entry.original;delete entry.parent[entry.key];}
+  for(const[path,entry]of tokens)if(!resolve(path)){unsupported[path]=entry.token;delete entry.parent[entry.key];}
   delete document.$schema;
   document.$extensions={...(document.$extensions as Record<string,unknown>??{}),'org.eidova.export':{formatVersion:'2025.10',unsupported}};
   return {document,report:{formatVersion:'2025.10',typedTokens:tokens.size-Object.keys(unsupported).length,aliases,unsupportedTokens:Object.keys(unsupported).length}};

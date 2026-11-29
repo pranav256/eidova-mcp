@@ -13,22 +13,12 @@ export type PrincipleListItem = Pick<Principle, 'id' | 'title' | 'topic' | 'alia
 export interface PrincipleSearchResult extends Principle { matchScore: number }
 export type ReviewRule = ContentReviewRule;
 
-export const GUIDANCE_PROVENANCE = {
-  author: "Eidova contributors and authorized library owners",
-  source: "Editable local library; original seed guidance and owner-managed imports",
-  license: "MIT for the original seed; retain the rights of imported material",
-  retrieval: "lexical",
-  limitations: "General engineering guidance; validate decisions with real users and rendered evidence. Automated checks do not certify accessibility.",
-} as const;
-
 const library = await loadContentLibrary(process.env.EIDOVA_CONTENT_LIBRARY ?? resourcePath('content/library.json'));
-const corpus: Principle[] = library.principles;
-const reviewCorpus: ReviewRule[] = library.reviewRules;
 
 // Keep the seed data private and return copies so a caller cannot alter the
 // guidance seen by the next client in a shared, long-lived process.
-export const principles: readonly Principle[] = Object.freeze(corpus.map(entry => Object.freeze({ ...entry, aliases: Object.freeze([...entry.aliases]) as unknown as string[] })));
-export const reviewRules: readonly ReviewRule[] = Object.freeze(reviewCorpus.map(entry => Object.freeze({ ...entry })));
+export const principles: readonly Principle[] = Object.freeze(library.principles.map(entry => Object.freeze({ ...entry, aliases: Object.freeze([...entry.aliases]) as unknown as string[] })));
+export const reviewRules: readonly ReviewRule[] = Object.freeze(library.reviewRules.map(entry => Object.freeze({ ...entry })));
 
 const stopWords = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "how", "i", "in", "is", "it", "of", "on", "or", "the", "this", "to", "use", "with"]);
 const terms = (value: string): string[] => [...new Set(value.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(term => !stopWords.has(term));

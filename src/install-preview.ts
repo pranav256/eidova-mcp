@@ -1,6 +1,6 @@
 import { posix } from 'node:path';
 import { z } from 'zod';
-import { catalog, registryItem } from './catalog.js';
+import { registryItem, systemWithComponents } from './catalog.js';
 
 const projectPath = z.string().min(1).max(500).transform(path => path.replaceAll('\\', '/').replace(/^\.\//, ''))
   .refine(path => !!path && !/[:\u0000-\u001f]/.test(path) && !path.startsWith('/') && !path.split('/').includes('..'), 'Use a project-relative path.');
@@ -14,7 +14,7 @@ const inventorySchema = z.object({
 
 export async function previewInstall(system: string, components: string[], input: unknown) {
   const inventory = inventorySchema.parse(input);
-  const theme = (await catalog()).find(item => item.id === system);
+  const theme = (await systemWithComponents(system, { includeComponents: false }))?.metadata;
   if (!theme) throw new Error('Unknown React theme: ' + system);
   if (!components.length || components.some(name => !theme.components.includes(name))) {
     throw new Error('Select one or more component names from the theme, such as button or globals.');
@@ -25,6 +25,7 @@ export async function previewInstall(system: string, components: string[], input
   const registryDependencies = new Set<string>();
   const visited = new Set<string>();
   const origin = 'https://eidova-mcp.vercel.app';
+  const prefix = origin + '/registry/' + system + '/';
 
   function add(path: string, component: string) {
     const target = posix.normalize(path);
@@ -46,7 +47,6 @@ export async function previewInstall(system: string, components: string[], input
     if (item.css || item.cssVars) add(inventory.paths.css, component);
     for (const dependency of item.dependencies ?? []) dependencies.add(dependency);
     for (const dependency of item.registryDependencies ?? []) {
-      const prefix = origin + '/registry/' + system + '/';
       if (dependency.startsWith(prefix) && dependency.endsWith('.json')) await visit(dependency.slice(prefix.length, -5));
       else if (dependency === 'utils' && existing.has(posix.normalize(inventory.paths.utils))) continue;
       else registryDependencies.add(dependency);

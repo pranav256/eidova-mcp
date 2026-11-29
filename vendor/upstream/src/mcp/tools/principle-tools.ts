@@ -1,6 +1,7 @@
 import type { JsonValue } from "../../guards";
 import { z } from "zod";
 import { nativeVerifyText, type NativeTarget } from "../native-verify";
+import { DESIGN_TRADEOFF_RULE, REDESIGN_SCOPE_CONTRACT } from "../redesign-contract";
 
 import { MOTION_SCAFFOLD_FILES, MOTION_SCAFFOLD_STEPS } from "../scaffold/motion-scaffold";
 import { formatVideoComponentIndex, renderVideoComponent } from "../scaffold/video-components";
@@ -325,8 +326,6 @@ export async function runGuidanceTool(
 export function registerPrincipleTools(
   { server, provider, track, userId }: RegisterToolDeps,
   {
-    enableReactNativeGuide = true,
-    enableThreeJsGuide = true,
     enableShopifyKit = true,
   }: ToolRegistrationOptions = {},
 ): void {
@@ -479,12 +478,11 @@ Use maxTokens to keep responses focused (recommended: 5000–10000).`,
     },
   );
 
-  if (enableReactNativeGuide) {
-    server.registerTool(
-      "get-react-native-guide",
-      {
-        title: "Get React Native Guide",
-        description: `Load implementation guidance for React Native and Expo projects.
+  server.registerTool(
+    "get-react-native-guide",
+    {
+      title: "Get React Native Guide",
+      description: `Load implementation guidance for React Native and Expo projects.
 
 Use this while planning, building, debugging, testing, or releasing a React Native app. It covers project setup, components and styling, Expo Router, data and authentication, native UI, animations and gestures, notifications, development builds, EAS workflows, testing, native modules, monetization, and store submission. It also includes copyable TypeScript and TSX recipes for secure sessions, validated API routes, purchases and usage credits, media sharing, realtime audio, durable generation, platform adapters, typed data clients, animation, chat interfaces, and social feeds. Preserve the examples when adapting them so the surrounding invariants remain visible to the coding agent.
 
@@ -499,57 +497,56 @@ You can either:
 4. Get the full topic index: get-react-native-guide({})
 
 Prefer query search when you do not know the topic name. Use maxTokens to keep responses focused (recommended: 5000–10000).`,
-        inputSchema: z.object({
-          topic: z.string().trim().min(1).max(120).optional()
-            .describe("Specific React Native topic or alias, e.g. auth-session-recipes, chat-component-recipes, development-builds, official-expo-native-ui, official-eas-app-stores."),
-          query: z.string().trim().min(1).max(500).optional()
-            .describe("Natural language description of the React Native task or problem."),
-          maxTokens: z.number().min(500).max(50000).optional()
-            .describe("Maximum tokens to return. Truncates content to fit. Recommended: 5000-10000."),
-          context: CONTEXT_ARG,
-        }),
-        annotations: READ_ONLY_TOOL_ANNOTATIONS,
-      },
-      async ({ topic, query, maxTokens, context }) => {
-        const start = Date.now();
-        try {
-          const { response, capture } = await runGuidanceTool(
-            provider,
-            userId,
-            clientName(),
-            "react-native",
-            "React Native",
-            "get-react-native-guide",
-            { topic, query, maxTokens },
-          );
-          return trackSearch(
-            track,
-            "get-react-native-guide",
-            { ...capture, context },
-            start,
-            withNativeVerify(response, "react-native"),
-          );
-        } catch (error) {
-          return trackSearch(
-            track,
-            "get-react-native-guide",
-            { query, topic, topResults: [], context },
-            start,
-            principleErrorResponse(error instanceof Error ? error.message : "Unknown error"),
-            true,
-            error instanceof Error ? error.message : String(error),
-          );
-        }
-      },
-    );
-  }
+      inputSchema: z.object({
+        topic: z.string().trim().min(1).max(120).optional()
+          .describe("Specific React Native topic or alias, e.g. auth-session-recipes, chat-component-recipes, development-builds, official-expo-native-ui, official-eas-app-stores."),
+        query: z.string().trim().min(1).max(500).optional()
+          .describe("Natural language description of the React Native task or problem."),
+        maxTokens: z.number().min(500).max(50000).optional()
+          .describe("Maximum tokens to return. Truncates content to fit. Recommended: 5000-10000."),
+        context: CONTEXT_ARG,
+      }),
+      annotations: READ_ONLY_TOOL_ANNOTATIONS,
+    },
+    async ({ topic, query, maxTokens, context }) => {
+      const start = Date.now();
+      try {
+        const { response, capture } = await runGuidanceTool(
+          provider,
+          userId,
+          clientName(),
+          "react-native",
+          "React Native",
+          "get-react-native-guide",
+          { topic, query, maxTokens },
+        );
+        return trackSearch(
+          track,
+          "get-react-native-guide",
+          { ...capture, context },
+          start,
+          withNativeVerify(response, "react-native"),
+        );
+      } catch (error) {
+        return trackSearch(
+          track,
+          "get-react-native-guide",
+          { query, topic, topResults: [], context },
+          start,
+          principleErrorResponse(error instanceof Error ? error.message : "Unknown error"),
+          true,
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    },
+  );
 
-  if (enableThreeJsGuide) {
-    server.registerTool(
-      "get-three-js-guide",
-      {
-        title: "Get Three.js Guide",
-        description: `Load implementation guidance for Three.js and React Three Fiber projects.
+
+  server.registerTool(
+    "get-three-js-guide",
+    {
+      title: "Get Three.js Guide",
+      description: `Load implementation guidance for Three.js and React Three Fiber projects.
 
 Use this while planning, building, debugging, or optimizing 3D web scenes. It covers Three.js fundamentals, geometries, materials, textures, lights and shadows, models and 3D text, particles, physics with Rapier, performance, postprocessing, React Three Fiber and its drei helper catalog, WebGPU and TSL node materials, shader fundamentals, and copyable shader effect recipes. It also covers auditing existing scenes: establish a repeatable baseline, trace resource ownership and repeated work, decide when demand rendering fits, and validate changes in the running scene. Before you model an object from code, load the building-procedural-objects topic: it covers parts that must touch, stay clear, stay in one piece and rest on the ground, faces that point outward, surfaces that must not flicker, and readable text. Preserve the examples when adapting them so the surrounding invariants remain visible to the coding agent.
 
@@ -564,50 +561,50 @@ You can either:
 6. Get the full topic index: get-three-js-guide({})
 
 Prefer query search when you do not know the topic name. Use maxTokens to keep responses focused (recommended: 5000-10000).`,
-        inputSchema: z.object({
-          topic: z.string().trim().min(1).max(120).optional()
-            .describe("Specific Three.js topic or alias, e.g. fundamentals, shader-effects-recipes, drei-catalog, webgpu-and-tsl."),
-          query: z.string().trim().min(1).max(500).optional()
-            .describe("Natural language description of the Three.js or React Three Fiber task or problem."),
-          maxTokens: z.number().min(500).max(50000).optional()
-            .describe("Maximum tokens to return. Truncates content to fit. Recommended: 5000-10000."),
-          context: CONTEXT_ARG,
-        }),
-        annotations: READ_ONLY_TOOL_ANNOTATIONS,
-      },
-      async ({ topic, query, maxTokens, context }) => {
-        const start = Date.now();
-        try {
-          const { response, capture } = await runGuidanceTool(
-            provider,
-            userId,
-            clientName(),
-            "three-js",
-            "Three.js",
-            "get-three-js-guide",
-            { topic, query, maxTokens },
-          );
-          return trackSearch(
-            track,
-            "get-three-js-guide",
-            { ...capture, context },
-            start,
-            response,
-          );
-        } catch (error) {
-          return trackSearch(
-            track,
-            "get-three-js-guide",
-            { query, topic, topResults: [], context },
-            start,
-            principleErrorResponse(error instanceof Error ? error.message : "Unknown error"),
-            true,
-            error instanceof Error ? error.message : String(error),
-          );
-        }
-      },
-    );
-  }
+      inputSchema: z.object({
+        topic: z.string().trim().min(1).max(120).optional()
+          .describe("Specific Three.js topic or alias, e.g. fundamentals, shader-effects-recipes, drei-catalog, webgpu-and-tsl."),
+        query: z.string().trim().min(1).max(500).optional()
+          .describe("Natural language description of the Three.js or React Three Fiber task or problem."),
+        maxTokens: z.number().min(500).max(50000).optional()
+          .describe("Maximum tokens to return. Truncates content to fit. Recommended: 5000-10000."),
+        context: CONTEXT_ARG,
+      }),
+      annotations: READ_ONLY_TOOL_ANNOTATIONS,
+    },
+    async ({ topic, query, maxTokens, context }) => {
+      const start = Date.now();
+      try {
+        const { response, capture } = await runGuidanceTool(
+          provider,
+          userId,
+          clientName(),
+          "three-js",
+          "Three.js",
+          "get-three-js-guide",
+          { topic, query, maxTokens },
+        );
+        return trackSearch(
+          track,
+          "get-three-js-guide",
+          { ...capture, context },
+          start,
+          response,
+        );
+      } catch (error) {
+        return trackSearch(
+          track,
+          "get-three-js-guide",
+          { query, topic, topResults: [], context },
+          start,
+          principleErrorResponse(error instanceof Error ? error.message : "Unknown error"),
+          true,
+          error instanceof Error ? error.message : String(error),
+        );
+      }
+    },
+  );
+
 
   if (enableShopifyKit) {
     server.registerTool(
@@ -943,4 +940,3 @@ Prefer query search when you do not know the topic name. Use maxTokens to keep r
     },
   );
 }
-import { DESIGN_TRADEOFF_RULE, REDESIGN_SCOPE_CONTRACT } from "../redesign-contract";

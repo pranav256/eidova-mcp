@@ -844,9 +844,22 @@
       "sha256": "619dd7b43e5e592b80f7e13c15a3feb768609d31457e9880f07f35d05e9ecd65"
     }
   ],
-  "retainedSourceFiles": 146,
+  "retainedSourceFiles": 107,
   "omittedUnusedFiles": [
+    "vendor/upstream/src/agent-feedback.ts",
+    "vendor/upstream/src/design-config-options.ts",
+    "vendor/upstream/src/design-panel-cards.ts",
+    "vendor/upstream/src/design-systems/presentation.ts",
+    "vendor/upstream/src/lint/class-candidates.ts",
+    "vendor/upstream/src/lint/path-glob.ts",
+    "vendor/upstream/src/mcp-attribution.ts",
+    "vendor/upstream/src/mcp-debug-log.ts",
     "vendor/upstream/src/mcp/clients.ts",
+    "vendor/upstream/src/mcp/design-panel-css.ts",
+    "vendor/upstream/src/mcp/design-panel-fonts.generated.ts",
+    "vendor/upstream/src/mcp/design-panel-html.ts",
+    "vendor/upstream/src/mcp/design-panel-workspace.ts",
+    "vendor/upstream/src/mcp/directory-listing.ts",
     "vendor/upstream/src/mcp/figma-draw.ts",
     "vendor/upstream/src/mcp/figma-kit-gaps.ts",
     "vendor/upstream/src/mcp/figma-kit-tokens.ts",
@@ -864,40 +877,111 @@
     "vendor/upstream/src/mcp/figma-prototype.ts",
     "vendor/upstream/src/mcp/figma-relay-server.ts",
     "vendor/upstream/src/mcp/figma-relay.ts",
+    "vendor/upstream/src/mcp/flow-scaffold.ts",
+    "vendor/upstream/src/mcp/html-flows.ts",
+    "vendor/upstream/src/mcp/inspiration.ts",
+    "vendor/upstream/src/mcp/instructions.ts",
+    "vendor/upstream/src/mcp/kit-api-index.ts",
+    "vendor/upstream/src/mcp/kit-icons.ts",
+    "vendor/upstream/src/mcp/length-samples.ts",
+    "vendor/upstream/src/mcp/mobile-kit-references.ts",
+    "vendor/upstream/src/mcp/mobile-primitives.ts",
+    "vendor/upstream/src/mcp/page-skeleton.ts",
+    "vendor/upstream/src/mcp/panel-data.ts",
+    "vendor/upstream/src/mcp/project-id-line.ts",
+    "vendor/upstream/src/mcp/shopify-accordion.ts",
+    "vendor/upstream/src/mcp/shopify-icons.generated.ts",
+    "vendor/upstream/src/mcp/shopify-icons.ts",
+    "vendor/upstream/src/mcp/shopify-kit.ts",
+    "vendor/upstream/src/mcp/shopify-primitives.ts",
+    "vendor/upstream/src/mcp/swiftui-starter.ts",
+    "vendor/upstream/src/mcp/team-rule-proposal.ts",
+    "vendor/upstream/src/mcp/tool-names.ts",
+    "vendor/upstream/src/mcp/tools/claim-tools.ts",
+    "vendor/upstream/src/mcp/tools/design-maker-tools.ts",
+    "vendor/upstream/src/mcp/tools/design-panel-tools.ts",
+    "vendor/upstream/src/mcp/tools/feedback-tools.ts",
+    "vendor/upstream/src/mcp/tools/final-ui-review-tools.ts",
+    "vendor/upstream/src/mcp/tools/inspiration-tools.ts",
+    "vendor/upstream/src/mcp/tools/project-change-tools.ts",
+    "vendor/upstream/src/mcp/version.ts",
     "vendor/upstream/src/mcp/video/index.ts",
-    "vendor/upstream/src/mcp-attribution.ts",
-    "vendor/upstream/src/mcp-debug-log.ts",
+    "vendor/upstream/src/schema.ts",
     "vendor/upstream/src/terms.ts"
   ],
-  "retentionNote": "Original files records describe the complete source-map recovery. Only the 146 modules reached by the build entry or retained tests remain in the active checkout; unused modules are preserved in Git history and the original source map.",
+  "retentionNote": "Original files records describe the complete source-map recovery. The active checkout retains 107 modules for the build entry and tests. Unused modules, replaced discovery and generation callbacks, unavailable original installers, native and Shopify compilers, disabled panel/account/reporting capabilities and the replaced database schema are preserved in Git history and the original source map.",
   "localModifications": {
-    "date": "2026-11-25",
-    "description": "Eidova source accessibility/opaque contrast detection, evidence-scoped reports, coverage-aware spacing and consistent HTML hover states. Original files[].sha256 retain recovered upstream hashes.",
+    "date": "2026-11-29",
+    "description": "Eidova accessibility, contrast, evidence and coverage fixes; pruned unreachable modules, replaced callbacks and original installer/platform branches; narrowed registrations and removed unused helpers while preserving active tool behavior. Original files[].sha256 remain unchanged.",
     "hashEncoding": "UTF-8 with LF line endings",
     "files": [
+      {
+        "path": "vendor/upstream/src/guards.ts",
+        "sha256": "219b3766a1c2883ce6e7256f72fd7bc1b397b379d037046ef7933b2c535216ff"
+      },
       {
         "path": "vendor/upstream/src/inspection/capture-script.ts",
         "sha256": "b7e1a18c1a095aa1e0d3f38601ee22632cd3c9fc09612caf33be0dcbaf00df8c"
       },
       {
+        "path": "vendor/upstream/src/inspection/density.ts",
+        "sha256": "a1804251bcce40e0e255e8b48c8777ef36827618d365c52a209fb44f645030a5"
+      },
+      {
+        "path": "vendor/upstream/src/inspection/index.ts",
+        "sha256": "339fdadf3dd853d733da30725b7659b7de0a56f624ee5b093a6eb628fc167627"
+      },
+      {
         "path": "vendor/upstream/src/inspection/spacing.ts",
-        "sha256": "0ed3e89dfa7fb61c55e9283dfe0014451b06da0a27b40f22a522df680726a4a2"
+        "sha256": "1b44c1a192201a6b7987c3cc91f8d473b748f5824d110fb6331fe29583d648e2"
       },
       {
         "path": "vendor/upstream/src/lint/class-contract-rules.ts",
         "sha256": "ed397c3c62ec3c2b313dfd46cb56907afd71b6c97b97c963d085dd6a4a9d87d8"
       },
       {
+        "path": "vendor/upstream/src/lint/config.ts",
+        "sha256": "eee1135f304894f2277f4470336a9feb2dbee2eefc141fd9f639ef11edd84e5b"
+      },
+      {
+        "path": "vendor/upstream/src/lint/contrast-rules.ts",
+        "sha256": "ab0f0259f41d83ee323bf7615caf610c403e9f25bb876f0396d283793beb5dcb"
+      },
+      {
         "path": "vendor/upstream/src/lint/engine.ts",
-        "sha256": "8792823e4c56cb6ef532ebee50d47736ba7e3f2e3a415686b5c4ad98792b29fa"
+        "sha256": "e41a01d0d1041f24ce25ebe3b07f6394941ab878b73536e12551d9347a0e4812"
+      },
+      {
+        "path": "vendor/upstream/src/lint/index.ts",
+        "sha256": "6bf21e69ce81a0587c22863f879a642d61d75afa706de58a2d830732a6955bae"
+      },
+      {
+        "path": "vendor/upstream/src/lint/length-rules.ts",
+        "sha256": "5fa68b0225554a58b55bf9dbb76cdeb82224ae8d4f90c5dc72f7877711781fca"
       },
       {
         "path": "vendor/upstream/src/lint/project-context.ts",
         "sha256": "4d2081765d386eee69533fd5cf82f83d1e7b0e6dd13c6ea53e38fc70d465d3f1"
       },
       {
+        "path": "vendor/upstream/src/lint/report.ts",
+        "sha256": "5c1bb474bc697dcb9242238094519ac8f5dbe5523c09c794598b66b83ffd1589"
+      },
+      {
         "path": "vendor/upstream/src/lint/template-rules.ts",
         "sha256": "2f7c7add62330d49e6fb8369601e9a730040cdfc2db8bc82829ef489dca576db"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/brand-sources.ts",
+        "sha256": "cdacafb32a608de9bf5ee85a54bbc2405861f90e7c1ecaf0d3f7e9d00bce4d8a"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/color-to-oklch.ts",
+        "sha256": "9a8e7e212035af58cc901108b37e4ddeba64a559bc1219cc67fabe1b49fe0023"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/component-rules.ts",
+        "sha256": "e8adbf7b60a6d238464d9c45e3313c315343ef745210df1c98d945bcf1b9b46a"
       },
       {
         "path": "vendor/upstream/src/mcp/comprehension/analyze.ts",
@@ -916,32 +1000,128 @@
         "sha256": "5834f94959346df031afc79b03443e09d4d63a2e606520b4b251412bda2986f9"
       },
       {
-        "path": "vendor/upstream/src/mcp/tools/comprehension-tools.ts",
-        "sha256": "e29ad8631f902a7ddaeb178d1fdc41e49fcc08a2e71a5d2d5c1446dca3a8e033"
+        "path": "vendor/upstream/src/mcp/dev-tools.ts",
+        "sha256": "39041cc848d041b502bfd89a48e277b8983bee0dae014ee4c5f7c6ae11e9ecdb"
       },
       {
-        "path": "vendor/upstream/src/mcp/tools/extract-tools.ts",
-        "sha256": "aa3e2f6494bc64286b78dc3e8199cae1c11beef2ec58a92189c92ef6ae5e0573"
+        "path": "vendor/upstream/src/mcp/extract-design-system.ts",
+        "sha256": "124cb35f8485331062974ef20b019e4bb294ad071e5e03f1c589b4ac05096c30"
       },
       {
-        "path": "vendor/upstream/src/mcp/tools/inspection-tools.ts",
-        "sha256": "d7edf39c0a3556c2f83b07691d11e0d74567f31dbd7320ad8c0705e3857a55dd"
-      },
-      {
-        "path": "vendor/upstream/src/lint/report.ts",
-        "sha256": "5c1bb474bc697dcb9242238094519ac8f5dbe5523c09c794598b66b83ffd1589"
-      },
-      {
-        "path": "vendor/upstream/src/lint/contrast-rules.ts",
-        "sha256": "ab0f0259f41d83ee323bf7615caf610c403e9f25bb876f0396d283793beb5dcb"
-      },
-      {
-        "path": "vendor/upstream/src/mcp/review-tool.ts",
-        "sha256": "c4dfc8ee3e2416fd5d8e14934a8f6dbe6136c901174049a62a8ca65592e7a67b"
+        "path": "vendor/upstream/src/mcp/guardrails.ts",
+        "sha256": "5a886e1181afd7fe03899ffe016f60aec8062e94cc7a6a8e504006d88a406baa"
       },
       {
         "path": "vendor/upstream/src/mcp/html-kit.ts",
         "sha256": "582e26f7e37d2b75f65b9e4e62b7122fb5127eb4e3228e6ce432293f11d0cebb"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/index.ts",
+        "sha256": "8087c6024a8dc69aca5407ccd12f0e0e60855cb87c284417b3ce6be0bf03c852"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/preview-html.ts",
+        "sha256": "26744d904577f3745c64d4ef8c7ab73d520489fa6156c8ea40740d433760dc19"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/redesign-contract.ts",
+        "sha256": "44d80ffa9b7dd4ef9ee69d9bde2f61717ec2b9545b62ac7205d929e3caebdf8d"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/review-tool.ts",
+        "sha256": "1daf995df75e919b9c87d438aa2e3d4518259e33e1ef779fe82ab2e0e0d5112f"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/selected-icon-handoff.ts",
+        "sha256": "f9461386eac4f971903d5eda4aef9a27628eadcd610c9ce866b9ed4f2cc6901e"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/session-guidance.ts",
+        "sha256": "ee99fefb08605b2fbbf44bf033e60676d72cced356ccc652bb256b3a7bb30849"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/spacing-inspection-html.ts",
+        "sha256": "77794cac11b5e46efc2764d0d8007dbfe7fb0e4c7b4b8af48d051a6c57856494"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/store-listing.ts",
+        "sha256": "914ece7ffede93202144618c0a839d83177471775d0bbfc46b63e10657a8880a"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools.ts",
+        "sha256": "1e1719d29d033592a01d362c53c0462a11ea706e0bfed02e95d3b8f8b6b2606c"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/comprehension-tools.ts",
+        "sha256": "e29ad8631f902a7ddaeb178d1fdc41e49fcc08a2e71a5d2d5c1446dca3a8e033"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/dashboard-review-tools.ts",
+        "sha256": "0de4212832c3647c9539933453b4ad3de375e1df3a7ace5a0fa66b59cc34ae43"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/design-config-tools.ts",
+        "sha256": "9df51d8f5cceea876f613db50fda526a2cc0889a62414d8658fd0330f92368d3"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/design-system-tools.ts",
+        "sha256": "1508c612f484e166576674e70aa32a7f7e35b0c0d8da439c65f56794e438cdd6"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/extract-tools.ts",
+        "sha256": "a111c878063659f67167b8b883ac18e1609eafa0b49394913f91f99429f31974"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/icon-tools.ts",
+        "sha256": "9da5f482aba2986ffb9bd76a24889c38c2da4cb62c3b56901f536c746ee58411"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/illustration-tools.ts",
+        "sha256": "21423408e9163b823513e5cb40f4b43c02a6e2d9f6217958005fb774320eb79c"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/inspection-tools.ts",
+        "sha256": "37abd7df3eb56d665d7d5938dba72284d7082bcc47f906eced4e8b75158c7608"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/principle-tools.ts",
+        "sha256": "6429bac0c3dea3dc275c3654254d55eafe5c9cd20044e0fc30e300726ede9c9b"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/shared.ts",
+        "sha256": "00fef8851ee7728f04838f3229f92642921bb7304c908b72e3b87c525f7f52f1"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/team-rules-tools.ts",
+        "sha256": "6734a7ee057dff3f8b588ea3b4246463b7a785b19c64b58ae9e0e12c6651411a"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tools/video-tools.ts",
+        "sha256": "1cb08039b5b6a57db7d3e40bd2bd7df798951c3a2e2f6ad134ee865a0e7dd3e8"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/tw-translate.ts",
+        "sha256": "ce5e5760765c3ff1cf2a020354fca9d2add5a8cb2de5437fd1aae55eeff23bc3"
+      },
+      {
+        "path": "vendor/upstream/src/mcp/video/render-frames.ts",
+        "sha256": "2c2870090829089c59bbe7c59dedd5de3ba2e73e78ff6b81e2475bb1a2ad0550"
+      },
+      {
+        "path": "vendor/upstream/src/motion-tokens.ts",
+        "sha256": "9e4374b3ebfadd6a5f9d0153131d0ea7f9e88e6db890d54cb449f16f1731c1b0"
+      },
+      {
+        "path": "vendor/upstream/src/project-rules.ts",
+        "sha256": "6719bb6640cd6b6386b046590f7e8a5eeba9e02bd296f5438768d8ba06ac76e2"
+      },
+      {
+        "path": "vendor/upstream/src/registry-css.ts",
+        "sha256": "f0e437286635bd0f00ea076197e8a396ba4b6fbf703992eebe23d92245e8dea0"
+      },
+      {
+        "path": "vendor/upstream/src/review-capture.ts",
+        "sha256": "e0209f868190133bd7edc699585b82047ff18533ca63ec2d22299130289aad3d"
       }
     ]
   }

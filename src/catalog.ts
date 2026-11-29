@@ -43,8 +43,7 @@ const familyBySystem=new Map(familyLibrary.families.flatMap(family=>family.membe
 if(familyBySystem.size!==familyLibrary.families.reduce((count,family)=>count+family.members.length,0)) throw new Error('A theme belongs to more than one family.');
 const bundledFamilies = [...new Set(adaptedThemes.map(entry=>entry.category))].map(category => {
   const members = adaptedThemes.filter(entry=>entry.category===category).map(entry=>entry.id).sort();
-  const representative = members.find(id=>selectedThemeIds.has(id)) ?? members[0];
-  return {id:`bundled-${category.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}`,title:category,representative,
+  return {id:`bundled-${category.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}`,title:category,representative:members[0],
     description:`${category} themes adapted from bundled source palettes, typography and corner geometry.`,
     axes:['source palette','source typography','source corner geometry'],useCases:[`${category} interfaces`],
     tradeoff:'React uses the shared Minimal Light scaffold with source tokens. Read the original source preview and DESIGN.md for distinctive composition, materials and font licensing.',members};
@@ -213,7 +212,7 @@ export async function registryItem(system: string, component: string, origin = b
   const item = await sourceItem(system, component);
   const localImports=(item.files??[]).flatMap(file=>[...file.content.matchAll(/from\s+["']\.\/([a-z0-9_-]+)(?:\.[tj]sx?)?["']/gi)].map(match=>match[1])).filter(name=>info.components.includes(name)&&name!==component);
   item.registryDependencies=[...new Set([...(item.registryDependencies??[]),...localImports])];
-  item.registryDependencies = item.registryDependencies?.map(dep => {
+  item.registryDependencies = item.registryDependencies.map(dep => {
     const match = dep.match(/\/registry\/([^/]+)\/([^/]+)\.json$/);
     if (match) return `${origin}/registry/${match[1]}/${match[2]}.json`;
     return info.components.includes(dep) ? `${origin}/registry/${system}/${dep}.json` : dep;
@@ -238,7 +237,7 @@ export async function systemWithComponents(id: string, options: {includeComponen
   const metadata = (await selectedCatalog()).find(s => s.id === id);
   if (!metadata) return null;
   const names = options.componentNames ?? metadata.components;
-  const unknown = names.filter(name => !metadata.components.includes(name));
+  const unknown = options.componentNames?.filter(name => !metadata.components.includes(name)) ?? [];
   if (unknown.length) throw new Error(`Unknown components in ${id}: ${unknown.join(', ')}. Read this theme's designContext for available names.`);
   const components = options.includeComponents === false ? [] : await Promise.all(names.map(async name => {
     const item = await sourceItem(id, name);

@@ -18,11 +18,6 @@ export type ListingField =
   | "marketingUrl"
   | "privacyPolicyUrl";
 
-/** Narrows a string, such as a command-line argument, to a listing field. */
-export function isListingField(value: string): value is ListingField {
-  return LISTING_FIELD_RULES.some((rule) => rule.field === value);
-}
-
 /** One field's rule, read from Apple's App Store Connect help on 14 October 2026. */
 export interface ListingFieldRule {
   field: ListingField;
@@ -52,58 +47,6 @@ export const LISTING_FIELD_RULES: readonly ListingFieldRule[] = [
   { field: "marketingUrl", label: "Marketing URL", url: true },
   { field: "privacyPolicyUrl", label: "Privacy policy URL", url: true, required: true },
 ];
-
-/** The text of one locale. Keywords are joined with commas, the form Apple stores. */
-export type ListingLocale = Partial<Record<ListingField, string>>;
-
-/** One problem with a field, worded for the person who must fix it. */
-export interface ListingIssue {
-  locale: string;
-  field: ListingField;
-  /** `error` blocks a push; `warning` does not. */
-  level: "error" | "warning";
-  message: string;
-}
-
-/** Counts a value the way Apple counts it for that field. */
-export function measureField(rule: ListingFieldRule, value: string): number {
-  return rule.unit === "bytes" ? new TextEncoder().encode(value).length : [...value].length;
-}
-
-/** Checks one locale against Apple's limits. */
-export function checkListingLocale(locale: string, fields: ListingLocale): ListingIssue[] {
-  const issues: ListingIssue[] = [];
-  for (const rule of LISTING_FIELD_RULES) {
-    const value = (fields[rule.field] ?? "").trim();
-    const issue = (level: ListingIssue["level"], message: string) =>
-      issues.push({ locale, field: rule.field, level, message });
-    if (!value) {
-      if (rule.required) issue("error", `${rule.label} is empty. App Store Connect needs it before review.`);
-      continue;
-    }
-    if (rule.url && !/^https?:\/\/\S+\.\S+/.test(value)) {
-      issue("error", `${rule.label} is not a web address. Start it with https://.`);
-    }
-    const length = measureField(rule, value);
-    if (rule.max !== undefined && length > rule.max) {
-      issue("error", `${rule.label} is ${length - rule.max} ${rule.unit} over Apple's limit of ${rule.max}.`);
-    }
-    if (rule.min !== undefined && length < rule.min) {
-      issue("error", `${rule.label} needs at least ${rule.min} ${rule.unit}.`);
-    }
-  }
-  const keywords = (fields.keywords ?? "").split(",").map((word) => word.trim()).filter(Boolean);
-  const short = keywords.filter((word) => [...word].length <= 2);
-  if (short.length) {
-    issues.push({
-      locale,
-      field: "keywords",
-      level: "warning",
-      message: `Apple ignores keywords of two characters or fewer: ${short.join(", ")}.`,
-    });
-  }
-  return issues;
-}
 
 /** One device folder under `store-listing/screenshots/<locale>/`. */
 export interface ScreenshotDevice {
@@ -152,92 +95,8 @@ export const SCREENSHOT_DEVICES: readonly ScreenshotDevice[] = [
   { id: "ipad-11", label: "iPad 11 inch", family: "ipad", sizes: [[1668, 2420], [1668, 2388], [1640, 2360], [1488, 2266]] },
 ];
 
-/** Sizes Apple still lists that the listing refuses, with the size to use instead. */
-const OLDER_SIZES: readonly { size: readonly [number, number]; label: string; use: string }[] = [
-  { size: [750, 1334], label: "iPhone 4.7 inch", use: "iphone-6.3" },
-  { size: [640, 1136], label: "iPhone 4 inch", use: "iphone-6.3" },
-  { size: [640, 960], label: "iPhone 3.5 inch", use: "iphone-6.3" },
-  { size: [1668, 2224], label: "iPad 10.5 inch", use: "ipad-13" },
-  { size: [1536, 2048], label: "iPad 9.7 inch", use: "ipad-13" },
-];
-
 /** Apple's per-device ceiling for one locale. */
 export const MAX_SCREENSHOTS_PER_DEVICE = 10;
-
-/** What a screenshot file is, read from its header. */
-export interface ImageFacts {
-  width: number;
-  height: number;
-  format: "png" | "jpeg" | "other";
-  /** An alpha channel or a transparency chunk, which Apple refuses. */
-  alpha: boolean;
-}
-
-/** Where a screenshot belongs, or why it belongs nowhere. */
-export type ScreenshotPlacement =
-  | { ok: true; device: ScreenshotDevice; orientation: "portrait" | "landscape" }
-  | { ok: false; reason: string };
-
-const matches = (facts: ImageFacts, [w, h]: readonly [number, number]) =>
-  (facts.width === w && facts.height === h) || (facts.width === h && facts.height === w);
-
-/** Files one image under its device by pixel size, or says why it cannot be filed. */
-export function placeScreenshot(facts: ImageFacts): ScreenshotPlacement {
-  const size = `${facts.width} x ${facts.height}`;
-  if (facts.format === "other") {
-    return { ok: false, reason: "App Store Connect takes PNG or JPEG files only." };
-  }
-  if (facts.alpha) {
-    return {
-      ok: false,
-      reason: `This ${facts.format.toUpperCase()} has a transparency layer, which App Store Connect refuses. Export it without alpha.`,
-    };
-  }
-  for (const device of SCREENSHOT_DEVICES) {
-    for (const accepted of device.sizes) {
-      if (matches(facts, accepted)) {
-        return { ok: true, device, orientation: facts.width < facts.height ? "portrait" : "landscape" };
-      }
-    }
-  }
-  const older = OLDER_SIZES.find((entry) => matches(facts, entry.size));
-  if (older) {
-    return {
-      ok: false,
-      reason: `${size} is the ${older.label} size. Apple scales that from a larger set, so make it at one of the ${labelOf(older.use)} sizes: ${sizeList(older.use)}.`,
-    };
-  }
-  const nearest = nearestDevice(facts);
-  return {
-    ok: false,
-    reason: `${size} is not a size App Store Connect accepts. The closest device is ${nearest.label}: ${sizeList(nearest.id)}.`,
-  };
-}
-
-function labelOf(id: string): string {
-  return SCREENSHOT_DEVICES.find((device) => device.id === id)?.label ?? id;
-}
-
-function sizeList(id: string): string {
-  const device = SCREENSHOT_DEVICES.find((entry) => entry.id === id);
-  return (device?.sizes ?? []).map(([w, h]) => `${w} x ${h}`).join(", ");
-}
-
-function nearestDevice(facts: ImageFacts): ScreenshotDevice {
-  const ratio = Math.min(facts.width, facts.height) / Math.max(facts.width, facts.height);
-  let best = SCREENSHOT_DEVICES[0]!;
-  let bestDistance = Infinity;
-  for (const device of SCREENSHOT_DEVICES) {
-    for (const [w, h] of device.sizes) {
-      const distance = Math.abs(w / h - ratio) * 10 + Math.abs(w * h - facts.width * facts.height) / (w * h);
-      if (distance < bestDistance) {
-        bestDistance = distance;
-        best = device;
-      }
-    }
-  }
-  return best;
-}
 
 /** The guide `get-store-listing-guide` returns, built from the same tables the command enforces. */
 export function storeListingGuide(): string {

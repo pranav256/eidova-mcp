@@ -24,13 +24,12 @@ Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence i
 # eidova-website
 npm ci
 $env:VITE_MCP_URL='http://localhost:3000/mcp'
-$env:VITE_REGISTRY_ORIGIN='http://localhost:3000'
 $env:MCP_PROXY_ORIGIN='http://localhost:3000'
 npm run build
 npm run preview -- --port 5174
 ```
 
-Vite preview serves the built files. Use the explicit registry origin above and the local catalog proxy setting for local review; production proxy rewrites are a separate configuration. Never put private keys in `VITE_*` variables.
+Vite preview serves the built files. Use the local API proxy setting for local review; production proxy rewrites are a separate configuration. Never put private keys in `VITE_*` variables.
 
 ## Vercel and coordinated URLs
 
@@ -41,7 +40,6 @@ The Node API functions have a 60-second maximum. Link a **private** Vercel Blob 
 | API `EIDOVA_BASE_URL` | Public API origin; otherwise uses the Vercel production project hostname |
 | API `EIDOVA_WEBSITE_URL` | Website origin used for family specimen links |
 | Website `VITE_MCP_URL` | The same API origin plus `/mcp` |
-| Website `VITE_REGISTRY_ORIGIN` | The same API origin |
 | Website `vercel.json` rewrites | `/api/catalog` and `/registry/*` point to that API |
 | Local `MCP_PROXY_ORIGIN` | Development/local-preview API origin |
 | `server.json` remotes | Public `/mcp` URL, verified after deployment |
@@ -54,7 +52,7 @@ The source, package, CLI and local checkout names use Eidova. GitHub repositorie
 
 The website alias `eidova.vercel.app` and API alias `eidova-mcp.vercel.app` are assigned to the Vercel projects. Source uses `https://eidova-mcp.vercel.app/mcp` as the canonical endpoint for all tools. Client connections go directly to the API; website catalog/registry rewrites and optional `/mcp` forwarding also target the branded API alias. Do not point API rewrites back to the website, which would create a loop.
 
-Before production rollout, set API `EIDOVA_BASE_URL=https://eidova-mcp.vercel.app` and `EIDOVA_WEBSITE_URL=https://eidova.vercel.app`, and website `VITE_MCP_URL=https://eidova-mcp.vercel.app/mcp`, `VITE_REGISTRY_ORIGIN=https://eidova-mcp.vercel.app`. Existing environment overrides take precedence over source defaults. Deploy API support for `/server.json` first, then the website routing and assets. Verify POST initialization/discovery and tool calls on branded `/mcp`, registry downloads, `/server.json`, website `/AGENTS.md` and `/llms.txt`. Keep the API's WAF enforcement in the request path.
+Before production rollout, set API `EIDOVA_BASE_URL=https://eidova-mcp.vercel.app` and `EIDOVA_WEBSITE_URL=https://eidova.vercel.app`, and website `VITE_MCP_URL=https://eidova-mcp.vercel.app/mcp`. Existing environment overrides take precedence over source defaults. Deploy API support for `/server.json` first, then the website routing and assets. Verify POST initialization/discovery and tool calls on branded `/mcp`, registry downloads, `/server.json`, website `/AGENTS.md` and `/llms.txt`. Keep the API's WAF enforcement in the request path.
 
 ## Release sequence
 
@@ -85,12 +83,12 @@ npm run verify:consumers
 npm run test:redesign
 npm run test:resources
 npm run test:page-themes
-node scripts/review-global-theme.mjs
+node scripts/review-page-themes.mjs --global-only
 ```
 
 The browser scripts use Edge on Windows or installed Playwright Chromium elsewhere. `PLAYWRIGHT_CHANNEL` can select another installed channel. On Linux, install Chromium with `npx playwright install --with-deps chromium`; the CI browser job pins Ubuntu 24.04 for the locked Playwright 1.56.1 version. Clean consumers use actual shadcn 4.23.0, React 19.2, Tailwind 4.3.5, Vite 7.3.7 and Next 16.4.6, and run only against a local registry.
 
-`npx tsx scripts/sync-website-tools.ts` synchronizes the sibling website tool directory from actual public and owner discovery, including descriptions and input schemas. Run it after changing exposed tool contracts.
+`npx tsx scripts/sync-website-tools.ts` synchronizes the sibling website tool directory from actual public discovery, including descriptions and input schemas. Run it after changing exposed tool contracts.
 
 `npm run sync:previews` copies exact public source and required licensed fonts/notices into the sibling website. `node scripts/sync-website-themes.mjs ../eidova-website` regenerates catalog tokens and appearance metadata without rewriting the source registry. The website keeps its reference design by default; the landing navbar applies selected themes while component specimens stay isolated. Restart the MCP after registry/content edits because source is cached per process.
 

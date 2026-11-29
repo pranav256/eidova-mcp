@@ -27,8 +27,6 @@ export const renderFramesInputSchema = z.object({
     .describe("Frame numbers to render. Pick the first, the settled and the last frame of each beat."),
   entry: z.string().regex(ENTRY).default("src/index.ts").describe("Remotion entry point, relative to the project."),
   scale: z.number().min(0.1).max(1).default(0.5).describe("Render scale. 0.5 keeps the images small enough to read back."),
-  projectDir: z.string().min(1).max(1024).optional()
-    .describe("Absolute path of the Remotion project. The local server renders there and returns the images."),
   props: z.record(z.string(), z.unknown())
     .refine((value) => JSON.stringify(value).length <= MAX_PROPS_CHARS, `Keep props under ${MAX_PROPS_CHARS} characters of JSON.`)
     .optional()
@@ -37,17 +35,6 @@ export const renderFramesInputSchema = z.object({
 
 /** A parsed render-video-frames request. */
 export type RenderFramesInput = z.infer<typeof renderFramesInputSchema>;
-
-/** One rendered frame, as the local runner returns it. */
-export interface RenderedFrame {
-  frame: number;
-  path: string;
-  /** PNG bytes, base64. */
-  data: string;
-}
-
-/** Renders frames on the user's machine. Only the stdio server has one. */
-export type RenderFrames = (input: RenderFramesInput & { projectDir: string }) => Promise<RenderedFrame[]>;
 
 /** The output path one frame renders to, relative to the project. */
 export function framePath(composition: string, frame: number): string {

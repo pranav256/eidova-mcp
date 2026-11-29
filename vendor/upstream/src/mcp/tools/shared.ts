@@ -1,15 +1,9 @@
-import type { ReadInspiration } from "../inspiration";
-import type { RenderFrames } from "../video/render-frames";
-import type { InstallKit } from "../install-kit";
-import type { WriteIcons } from "../write-icons";
-import type { WriteKitFiles } from "../write-kit-files";
 import type { ReviewCapture } from "../../review-capture";
 import type { JsonValue } from "../../guards";
 import { createHash } from "node:crypto";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { DataProvider } from "../data-provider";
-import type { CaptureDashboardBrowser } from "../dashboard-browser-capture";
 import type { DsTopResult } from "../../design-systems/record-search";
 import { PRESENTATION_RUNTIME_RULE } from "../presentation-runtime";
 import { DESIGN_TRADEOFF_RULE, REDESIGN_SCOPE_CONTRACT } from "../redesign-contract";
@@ -195,8 +189,6 @@ export const PREVIEW_OUTPUT_SCHEMA = z.object({
   previewUrl: z.string().optional().describe("Public, cookieless showcase URL used to generate preview assets. Falls back to viewUrl."),
   shotUrl: z.string().optional().describe("Real screenshot of the showcase page for the self-contained preview widget."),
   installCommand: z.string().optional().describe("shadcn install command, when complete."),
-  installedTo: z.string().optional().describe("The project folder this server installed the design system into. Build there; run no setup command."),
-  localInstall: z.boolean().optional().describe("True when this server runs on the user's machine and installs the design system itself: call get-design-system-kit again with install: true."),
   newProjectCommand: z.string().optional().describe("Creates a Vite + React + TypeScript project with Tailwind v4, the @/* alias and components.json, for when there is no project yet. Run it, then run installCommand inside the new my-app folder."),
   installLibrary: z.enum(["base-ui", "radix", "mixed"]).optional().describe("Actual component library flavor installed by installCommand."),
   installNote: z.string().optional().describe("Important install flavor or fallback note for clients that read only structuredContent."),
@@ -218,8 +210,8 @@ export const BUILD_INSTRUCTIONS_FIELD = z.string().min(1).optional().describe("R
  * Shopify target is off-pilot the schema must not name it either: no themeFiles
  * field, and no field documentation that mentions the target. [BD-369]
  */
-export function buildKitOutputSchema(enableShopifyKit = true) {
-  const shared = enableShopifyKit ? "HTML and Shopify targets." : "HTML target only.";
+export function buildKitOutputSchema() {
+  const shared = "HTML target only.";
   const base = PREVIEW_OUTPUT_SCHEMA.extend({
     buildInstructions: BUILD_INSTRUCTIONS_FIELD,
     iconLibrary: selectedIconSchema.optional().describe("The design system's existing icon family and variant. Reuse it; do not select another pack."),
@@ -256,19 +248,13 @@ export function buildKitOutputSchema(enableShopifyKit = true) {
       .describe("React Native and SwiftUI targets only. Tokens that need a browser to resolve, a calc(), a var(), or a relative oklch(), so they carry no native value. Set them by hand if the screen needs them. A token whose mode is dark matters more: the dark palette inherits the light value for any key it does not set, so a dropped dark override reads as the light colour on a dark screen."),
   });
 
-  if (!enableShopifyKit) return base;
-
   return base.extend({
-    supportedInstallationScope: z.literal("full-storefront-only").optional().describe("Shopify full kit is not page-scoped. Withhold installation for a page-only task until isolated files and styles exist."),
-    iconMaterialStatus: z.enum(["current", "legacy-unverified"]).optional().describe("Shopify stored glyph metadata is current, or legacy and unverified. This is not rendered review evidence."),
     themeFiles: z
       .array(z.object({ path: z.string().min(1), content: z.string().min(1) }))
       .optional()
-      .describe("Shopify target only. Theme files to write verbatim at each path: the per-system CSS asset, the Liquid snippets, and the theme editor sections."),
+      .describe("Private archive only. Captured theme files returned verbatim; no installation is performed."),
   });
 }
-
-export const BUILD_KIT_OUTPUT_SCHEMA = buildKitOutputSchema();
 
 // Optional agent-intent field added to non-search tool schemas so the caller can
 // state WHY it invoked the tool. Search tools already carry a natural-language
@@ -380,16 +366,6 @@ export type TrackedToolRunner = <TArgs, TResult>(
 
 export interface RegisterToolDeps {
   server: McpServer;
-  /** Renders video frames on the user's machine. Only the stdio server passes one. [BD-1133] */
-  renderFrames?: RenderFrames;
-  /** Sets up the project and installs a design system. Only the stdio server passes one. [BD-1262] */
-  installKit?: InstallKit;
-  /** Saves install-icons files into the project; stdio only. [BD-1278] */
-  writeIcons?: WriteIcons;
-  /** Saves a SwiftUI or React Native kit into the app folder; stdio only. [BD-1336] */
-  writeKitFiles?: WriteKitFiles;
-  /** Reads reference screens from the corpus, so a mobile kit can show how shipped apps built the screen. [BD-1349] */
-  readInspiration?: ReadInspiration;
   provider: DataProvider;
   tracked: TrackedToolRunner;
   track: TrackToolUsage;
@@ -409,8 +385,6 @@ export interface RegisterToolDeps {
    * API key instead. [BD-495]
    */
   userId?: string;
-  /** Server-owned browser capture. Without it, dashboard finalization stays incomplete. */
-  captureDashboardBrowser?: CaptureDashboardBrowser;
 }
 
 /**
@@ -459,24 +433,6 @@ export async function loadSessionGuidance(
     if (timer) clearTimeout(timer);
   }
 }
-
-export const SEARCH_TOOLS: ReadonlySet<string> = new Set([
-  "find-design-system",
-  "get-ui-principle",
-  "get-ux-principle",
-  "get-react-native-guide",
-  "get-swiftui-guide",
-  "get-three-js-guide",
-  "get-shopify-guide",
-  "get-sales-principle",
-  "get-motion-guide",
-  "get-widget-guide",
-  "get-review-rules",
-  "find-icon-library",
-  "find-icons",
-  "create-design-system",
-  "get-design-system-kit",
-]);
 
 /** Pulls the first text block out of an MCP tool result, for telemetry previews. */
 export function extractOutputPreview<TResult>(result: TResult): string | undefined {

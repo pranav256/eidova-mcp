@@ -1,7 +1,6 @@
-import './public-fetch.js';
 import { createMcpServer, registerReviewTool } from '../vendor/upstream/runtime.mjs';
 import { z } from 'zod';
-import { baseUrl, catalog, designFamilies, searchCatalog, sourceItem } from './catalog.js';
+import { baseUrl, catalog, designFamilies, searchCatalog, sourceItem, systemWithComponents } from './catalog.js';
 import { toolDescriptions, workflowNote } from './tool-descriptions.js';
 import { readFile } from 'node:fs/promises';
 import { resourcePath } from './resources.js';
@@ -39,7 +38,6 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
   const projects=new Projects(store,identity);
   const toolNames=new Set<string>();
   function configureTool(name:string,config:RuntimeConfig,callback:RuntimeCallback) {
-    if(unavailable.has(name)&&!(name==='get-inspiration'&&privateArchive))return null;
     let inputSchema=config.inputSchema instanceof z.ZodObject?config.inputSchema:z.object(config.inputSchema??{});
     let outputSchema=config.outputSchema instanceof z.ZodObject?config.outputSchema:config.outputSchema?z.object(config.outputSchema):undefined;
     let description=toolDescriptions[name]??config.description;
@@ -50,10 +48,6 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
         break;
       case 'review-ui-code':
         inputSchema=z.object({files:z.array(z.object({path:z.string().min(1).max(400),content:z.string().max(120000)})).min(1).max(24),context:z.string().max(280).optional()});
-        break;
-      case 'get-inspiration':
-        description='Search saved private reference sets. Returns inert captured content and source hashes; no requests or scripts are executed.';
-        callback=(args:Parameters<PrivateArchive['inspiration']>[0])=>privateArchive!.inspiration(args);
         break;
       case 'get-design-system-kit': {
         const componentName=z.string().regex(/^(?:_shared|[a-z0-9][a-z0-9_-]{0,80})$/);
@@ -67,31 +61,6 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
         }
         break;
       }
-      case 'create-design-system':
-        inputSchema=z.object({prompt:z.string().trim().min(1).max(10000),baseDesignSystemId:z.string().max(81).optional(),brandCss:z.string().max(50000).optional(),userConfirmedCustom:z.boolean().optional()});
-        callback=async(args:{prompt:string;baseDesignSystemId?:string;brandCss?:string;userConfirmedCustom?:boolean})=>{
-          if(!args.baseDesignSystemId&&!args.brandCss&&!args.userConfirmedCustom)return failure('Choose a base with find-design-system and pass baseDesignSystemId, or provide brandCss.');
-          const project=await projects.create({value:args.prompt,designSystemId:args.baseDesignSystemId,brandCss:args.brandCss});
-          return text(`Theme ready: ${project.name}\nProject id: ${project.id}\nInstall: npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json\nThis theme reuses its selected base's component implementations.`,{projectId:project.id,projectUrl:`${baseUrl()}/projects/${project.id}`,status:'completed'});
-        };
-        break;
-      case 'get-design-system-status':
-        callback=async({projectId}:{projectId:string})=>{
-          const project=await projects.get(projectId);
-          if(!project)return failure('Project not found. Use create-design-system to create a theme or pass an existing projectId.');
-          const tokens=await projects.css(project),viewUrl=`${baseUrl()}/projects/${project.id}`;
-          return text(`Theme ready: ${project.name}\n${viewUrl}\nInstall: npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json`,{status:'completed',name:project.name,viewUrl,tokensCss:tokens,installCommand:`npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json`});
-        };
-        break;
-      case 'find-design-system':
-        inputSchema=z.object({query:z.string().trim().min(1).max(2000),limit:z.number().int().min(1).max(8).optional(),requiredComponents:z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]{0,80}$/)).min(1).max(12).optional()});
-        callback=async({query,limit=5,requiredComponents}:{query:string;limit?:number;requiredComponents?:string[]})=>{
-          const results=(await searchCatalog(query,limit,requiredComponents)).filter(item=>item.matchScore>0);
-          const matches=results.map(item=>({id:item.id,name:item.title,description:item.family.description,personality:item.personality.join(', '),family:item.family.title,variant:item.variant,font:item.font,radius:item.borderRadius,source:item.source,componentSource:item.componentSource,matchedTerms:item.matchedTerms,useCases:item.family.useCases,tradeoff:item.family.tradeoff,previewUrl:item.source==='bundled'?(item.sourcePreviewUrl??`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.id}`):`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.family.representative}`,next:{tool:'get-design-system-kit',arguments:{target:'react',designSystemId:item.id,component:requiredComponents??['button','input']}}}));
-          const result={buildInstructions:workflowNote,matches,...(!matches.length?{nextStep:'Try a family name, style or font, or remove component requirements; no matching systems were found.'}:{})};
-          return text([workflowNote,...matches.map(item=>`${item.name} (${item.id}): ${item.useCases.join('; ')}. ${item.tradeoff}`),matches.length?`Next: get-design-system-kit with the selected designSystemId, target:react, component:${JSON.stringify(requiredComponents??['button','input'])}.`:result.nextStep].join('\n\n'),result);
-        };
-        break;
       case 'get-ui-principle':
       case 'get-ux-principle':
         if(!privateArchive) {
@@ -133,7 +102,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
       callback=async(args:Record<string,unknown>,extra:unknown)=>{
         if(args.designSystemId&&args.projectId)return failure('Use designSystemId or projectId, not both.');
         if(name==='get-design-system-kit'&&privateArchive&&['react-native','swiftui','shopify'].includes(String(args.target)))return privateArchive.kit(args as Parameters<PrivateArchive['kit']>[0]);
-        const info=args.designSystemId?(await catalog()).find(item=>item.id===args.designSystemId):undefined;
+        const info=typeof args.designSystemId==='string'?(await systemWithComponents(args.designSystemId,{includeComponents:false}))?.metadata:undefined;
         if(name==='get-design-system-kit') {
           if(args.designSystemId&&!info)return failure('Theme not found. Use find-design-system to choose a valid ID. Nothing was installed.');
           if(privateArchive&&args.install)return failure('Automatic installation is unavailable. Call with install:false to retrieve a kit.');
@@ -209,8 +178,36 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
       } catch(error) {return failure(error instanceof Error?error.message:'Tool request failed. Check the inputs and retry.');}
     }};
   }
-  const server=createMcpServer({provider:createProvider(store,identity),apiFetch:apiDispatcher(projects,new ProjectRulesStore(store,identity)),name:'Eidova',version:'0.2.0',userId:identity,instructions:workflowNote,authContext:identity?{kind:'api-key',apiKey:'local-workspace'}:undefined,enableDesignPanel:false,enableMobileKits:Boolean(privateArchive),enableShopifyKit:Boolean(privateArchive),enableReviewUiCode:true,configureTool});
+  const server=createMcpServer({provider:createProvider(store,identity),apiFetch:apiDispatcher(projects,new ProjectRulesStore(store,identity)),name:'Eidova',version:'0.2.0',userId:identity,instructions:workflowNote,authContext:identity?{kind:'api-key',apiKey:'local-workspace'}:undefined,enableShopifyKit:Boolean(privateArchive),configureTool});
   registerReviewTool(server);
+  server.registerTool('create-design-system',{inputSchema:z.object({prompt:z.string().trim().min(1).max(10000),baseDesignSystemId:z.string().max(81).optional(),brandCss:z.string().max(50000).optional(),userConfirmedCustom:z.boolean().optional()})},async(args:{prompt:string;baseDesignSystemId?:string;brandCss?:string;userConfirmedCustom?:boolean})=>{
+    if(!args.baseDesignSystemId&&!args.brandCss&&!args.userConfirmedCustom)return failure('Choose a base with find-design-system and pass baseDesignSystemId, or provide brandCss.');
+    const project=await projects.create({value:args.prompt,designSystemId:args.baseDesignSystemId,brandCss:args.brandCss});
+    return text(`Theme ready: ${project.name}\nProject id: ${project.id}\nInstall: npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json\nThis theme reuses its selected base's component implementations.`,{projectId:project.id,projectUrl:`${baseUrl()}/projects/${project.id}`,status:'completed'});
+  });
+  server.registerTool('get-design-system-status',{inputSchema:z.object({projectId:z.string().min(1),context:z.string().max(280).optional()}),outputSchema:{status:z.string(),name:z.string(),viewUrl:z.string().optional(),tokensCss:z.string(),installCommand:z.string().optional()},_meta:{ui:{resourceUri:'ui://widget/ds-preview-v12.html'},'ui/resourceUri':'ui://widget/ds-preview-v12.html','openai/outputTemplate':'ui://widget/ds-preview-v12.html'}},async({projectId}:{projectId:string})=>{
+    const project=await projects.get(projectId);
+    if(!project)return failure('Project not found. Use create-design-system to create a theme or pass an existing projectId.');
+    const tokens=await projects.css(project),viewUrl=`${baseUrl()}/projects/${project.id}`;
+    return text(`Theme ready: ${project.name}\n${viewUrl}\nInstall: npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json`,{status:'completed',name:project.name,viewUrl,tokensCss:tokens,installCommand:`npx shadcn@latest add ${baseUrl()}/api/projects/${project.id}/registry/all.json`});
+  });
+  server.registerTool('find-design-system',{inputSchema:z.object({query:z.string().trim().min(1).max(2000),limit:z.number().int().min(1).max(8).optional(),requiredComponents:z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]{0,80}$/)).min(1).max(12).optional()})},async({query,limit=5,requiredComponents}:{query:string;limit?:number;requiredComponents?:string[]})=>{
+    const results=(await searchCatalog(query,limit,requiredComponents)).filter(item=>item.matchScore>0);
+    const matches=results.map(item=>({id:item.id,name:item.title,description:item.family.description,personality:item.personality.join(', '),family:item.family.title,variant:item.variant,font:item.font,radius:item.borderRadius,source:item.source,componentSource:item.componentSource,matchedTerms:item.matchedTerms,useCases:item.family.useCases,tradeoff:item.family.tradeoff,previewUrl:item.source==='bundled'?(item.sourcePreviewUrl??`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.id}`):`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.family.representative}`,next:{tool:'get-design-system-kit',arguments:{target:'react',designSystemId:item.id,component:requiredComponents??['button','input']}}}));
+    const result={buildInstructions:workflowNote,matches,...(!matches.length?{nextStep:'Try a family name, style or font, or remove component requirements; no matching systems were found.'}:{})};
+    return text([workflowNote,...matches.map(item=>`${item.name} (${item.id}): ${item.useCases.join('; ')}. ${item.tradeoff}`),matches.length?`Next: get-design-system-kit with the selected designSystemId, target:react, component:${JSON.stringify(requiredComponents??['button','input'])}.`:result.nextStep].join('\n\n'),result);
+  });
+  if(privateArchive)server.registerTool('get-inspiration',{
+    description:'Search saved private reference sets. Returns inert captured content and source hashes; no requests or scripts are executed.',
+    inputSchema:{
+      type:z.enum(['app-store-screenshots','app-screens','html-flows']),
+      category:z.string().trim().min(1).max(60).optional(),
+      platform:z.enum(['ios','android','web']).optional(),
+      query:z.string().trim().min(1).max(120).optional(),
+      limit:z.number().int().min(1).max(6).optional(),
+      context:z.string().max(280).optional(),
+    },
+  },args=>privateArchive.inspiration(args));
   if(!privateArchive)server.registerTool('get-shopify-guide',{inputSchema:{topic:z.string().max(120).optional(),query:z.string().max(2000).optional()}},async({topic,query})=>{
     if(topic&&query)return failure('Pass topic or query, not both. Omit both to list the index.');
     if(topic){const rule=await getPrincipleByTopic(topic,'shopify');return rule?text(rule.content):failure('Topic not found; omit topic for the available index.');}
@@ -224,7 +221,6 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     const entries=await bundledEntries();
     return text(JSON.stringify({version:'0.2.0',systems:(await catalog()).length,families:designFamilies.length,library:{total:entries.length,kinds:Object.fromEntries(bundledKinds.map(kind=>[kind,entries.filter(entry=>entry.kind===kind).length])),readTool:'read-resource',searchTool:'search-resources'},tools:[...toolNames],iconSearch:{tool:'find-icons',fallback:'Preserve icons embedded in the kit, use text labels and omit extra decorative icons.'},generation:'deterministic base reuse and supplied token overrides',retrieval:'lexical',execution:'source, evidence and commands only; no hosted installation/rendering',dashboardCapture:'Local browser capture: eidova-mcp review-browser <loopback-url>; hosted browser capture unavailable.',keyRecovery:'unavailable',endpoint:`${baseUrl()}/mcp`,omitted:[...unavailable].filter(name=>name!=='get-inspiration'||!privateArchive),privateWorkspace:Boolean(identity),...(privateArchive?{archive:privateArchive.summary()}:{})}));
   });
-  const workflow=awaitWorkflow;
   server.registerResource('eidova-license','design://eidova/license',{mimeType:'text/plain',description:'Apache-2.0 license for the bundled Eidova content; package overrides are linked in each manifest.'},async uri=>({contents:[{uri:uri.href,mimeType:'text/plain',text:await readFile(resourcePath('content/eidova/LICENSE'),'utf8')}]}));
   server.registerResource('eidova-bundles',new ResourceTemplate('design://eidova/{kind}/{id}',{
     list:async()=>({resources:(await bundledEntries()).map(entry=>({uri:entryUri(entry),name:`Eidova: ${entry.name} (${entry.kind})`,mimeType:'application/json',description:entry.description}))}),
@@ -260,4 +256,4 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
   for(const [name,prompt] of [['choose-theme','Find a distinctive design family for this screen. Preserve an existing product design. Retrieve only needed React components.'],['preserve-brand','Extract my supplied brand CSS, retain its identity and components, then suggest the smallest necessary changes.'],['review-form','Review my supplied form source and copy. Ask for rendered DOM evidence where visual checks require it. Report actionable findings.']]) server.registerPrompt(name,{description:prompt},async()=>({messages:[{role:'user',content:{type:'text',text:prompt}}]}));
   return server;
 }
-const awaitWorkflow=readFile(resourcePath('content/workflow.md'),'utf8');
+const workflow=readFile(resourcePath('content/workflow.md'),'utf8');

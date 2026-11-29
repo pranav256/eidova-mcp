@@ -108,6 +108,4 @@ for (const name of included) {
 const catalog = { repository, revision, license: 'Apache-2.0 with per-package license declarations and asset notices', excludedFiles, entries };
 await writeFile(path.join(destination, 'index.json'), JSON.stringify(catalog, null, 2) + '\n');
 const website = process.argv[3];
-if (website) await writeFile(path.resolve(website, 'src/resource-catalog.json'), JSON.stringify({ repository, revision,
-  entries: entries.map(({files, licensePaths, ...entry}) => ({...entry, fileCount: files.length})) }, null, 2) + '\n');
 console.log(JSON.stringify({revision, ...await curateResources(website)}));

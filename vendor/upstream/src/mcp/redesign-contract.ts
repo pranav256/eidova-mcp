@@ -28,15 +28,6 @@ Preserve all supplied paragraphs, reviews, offer details, links and disclosures,
 
 Compare before/after renders of the same content and states at the same desktop and mobile widths. Show which planned structural changes and component adoption are visible; verify the selected icons, spacing, hierarchy, and working interactions. Copy and accessibility fixes alone do not complete a redesign. Tool calls, generated files, or a source-only review are not visual evidence. If a baseline or rendered check is unavailable, name the missing evidence and report the redesign as unverified. Keep all existing build, accessibility, hover, comprehension, and review gates.`;
 
-/** Scope boundary for isolated Shopify page builds, distinct from a full storefront install. */
-export const SHOPIFY_PAGE_SCOPE_CONTRACT = `## Keep Shopify page work isolated
-
-For a page-only test or redesign, withhold installation of this full-store kit: its global CSS and default templates are not page-scoped. Report that a page-scoped kit is required before writing. Only proceed once the files are genuinely isolated: uniquely named alternate templates such as \`templates/page.better-design-test.json\`, uniquely named sections/assets, and only required primitives whose styles stay inside the test root. No global \`html\`, \`body\`, or shared control overrides; load the scoped stylesheet only from the test section, not \`layout/theme.liquid\`.
-
-Confirm the unpublished theme ID before any write. Preserve the live theme, original/control page, shared sections, and global page/template assignments. Update scoped files' internal references together and preview the alternate template in the confirmed draft theme. Renaming files alone does not isolate CSS.
-
-Do not install or overwrite default \`templates/index.json\`, \`templates/product.json\`, or \`templates/collection.json\` for page-only work. Full-storefront template installation requires a user request for that scope; publishing or changing live/global assignments requires separate authorization. A kit returning full-storefront examples is not permission to apply them.`;
-
 /**
  * The first lines of a React kit that can start a project. A small local model
  * plans its build from the top of a long reply and scaffolds Vite by hand when
@@ -46,31 +37,9 @@ Do not install or overwrite default \`templates/index.json\`, \`templates/produc
 const KIT_START = z.object({
   newProjectCommand: z.string().optional(),
   installCommand: z.string().optional(),
-  installedTo: z.string().optional(),
-  localInstall: z.boolean().optional(),
 });
 
-function startHere({ newProjectCommand, installCommand, installedTo, localInstall }: z.infer<typeof KIT_START>): string {
-  // The local server set the project up itself, so the model only builds. [BD-1262]
-  if (isString(installedTo)) {
-    return [
-      "## Installed",
-      "",
-      `This server created the project and installed the whole design system in \`${installedTo}\`. Run no setup, create or install command. Build the screen now.`,
-      "",
-      "",
-    ].join("\n");
-  }
-  if (localInstall === true) {
-    return [
-      "## Start here",
-      "",
-      "With no project yet, this Better Design server creates it for you: call `get-design-system-kit` again with the same arguments plus `install: true`. It needs an empty folder, creates a Vite + React + TypeScript + Tailwind project there, and installs every component. Do not run `npm create vite`, `create-vite` or `tailwindcss init` yourself.",
-      "",
-      ...(isString(installCommand) ? ["In an existing project, run these commands in its root instead:", "```bash", installCommand, DEV_TOOLS_INSTALL_COMMAND, "```", DEV_TOOLS_SETUP, ""] : []),
-      "",
-    ].join("\n");
-  }
+function startHere({ newProjectCommand, installCommand }: z.infer<typeof KIT_START>): string {
   if (!isString(newProjectCommand) || !isString(installCommand)) return "";
   return [
     "## Start here",

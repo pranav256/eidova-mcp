@@ -11,11 +11,6 @@ assert.equal(replaceExact('target','target','safe'),'safe');
 function patch(file, original) {
   let result = original.replaceAll('\r\n','\n');
   if (file.endsWith('/mcp/build-loop.ts')) return 'export { workflowNote as BUILD_LOOP } from "../../../../src/tool-descriptions.ts";';
-  if (file.endsWith('/mcp/guardrails.ts')) {
-    const start = result.indexOf('export const GUARDRAILS_SETUP_MD = `');
-    assert.ok(start >= 0, 'Guardrail guidance target changed.');
-    result = result.slice(0, start) + 'export const GUARDRAILS_SETUP_MD = "Keep DESIGN.md and the installed component rules with the project. Merge any supplied rules or lint configuration into existing files without overwriting them. Review complete inline source with review-ui-code, then verify copy and rendered spacing. Eidova does not install editor hooks or a separate review CLI.";';
-  }
   if (file.endsWith('/mcp/store-listing.ts')) {
     result = replaceExact(result, "The listing lives in the project, so you edit it like code and the person reviews it in a live preview. The \\`better-design listing\\` command, from the same npm package as this server, does the rest on the person's machine. Their App Store Connect key never leaves it.", 'Keep listing copy and screenshots in the project for review. Eidova returns guidance and source files; previewing, synchronization and publishing require your existing publishing workflow. Keep credentials in the local environment.');
     result = replaceExact(result, '- \\`store-listing/sync.json\\`: what App Store Connect held at the last pull or push. The command writes it. Commit it, and never edit it by hand.\n', '');
@@ -37,22 +32,17 @@ function patch(file, original) {
   .replace('export const ICONIFY_API_BASE = "https://api.iconify.design";', 'export const ICONIFY_API_BASE = `${process.env.EIDOVA_BASE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL : "http://localhost:3000")}/icons`;')
   ;
   if(file.endsWith('/mcp/tools/shared.ts')) result=replaceExact(result,'return await globalThis.fetch(url, { signal: controller.signal });','return await globalThis.__EIDOVA_PUBLIC_FETCH__(url, { signal: controller.signal });');
-  if(file.endsWith('/mcp/selected-icon-handoff.ts')) result=replaceExact(result,'  if (CATALOG_ICON_LIBRARY_ASSIGNMENTS[metadata.id]) return resolveDesignSystemIcons({ id: metadata.id });','  // The independent catalog supplies its own supplemental icon assignment.');
   if(file.endsWith('/inspection/capture-script.ts')) result=replaceExact(result,'    if (hiddenByAncestor(element)) return false;',`    if (hiddenByAncestor(element)) return false;
     // Visually hidden assistive labels remain available to screen readers.
     if (["absolute", "fixed"].includes(style.position)
       && (style.clip === "rect(0px, 0px, 0px, 0px)" || style.clipPath === "inset(50%)")) return false;`);
   if(file.endsWith('/inspection/spacing.ts')) result=replaceExact(result,'  return clips(element.style?.overflowX) && clips(element.style?.overflowY);','  return [element.style?.overflowX, element.style?.overflowY].every(value => value !== undefined && ["hidden", "clip", "auto", "scroll"].includes(value));');
   if(file.endsWith('/mcp/tools/comprehension-tools.ts')) result=replaceExact(result,'      const nextStep = reviewDesignSystemStep(session);','      const nextStep = report.verdict === "pass" ? "Continue with the interface; this text check does not verify its rendering." : "Fix critical and serious copy findings, then run check-comprehension again.";');
-  if(file.endsWith('/mcp/tools/inspection-tools.ts')) result=replaceExact(result,'        const nextStep = reviewDesignSystemStep(await sessionLookup);','        const nextStep = "Fix critical and serious spacing findings, then recapture the affected rendered states.";');
   if (file.endsWith('/mcp/catalog-tokens.ts') || file.endsWith('/mcp/tools/design-system-tools.ts')) {
     assert.equal((result.match(/(?<![\w.])fetch\(/g)??[]).length,file.endsWith('/mcp/catalog-tokens.ts')?3:1,'Network patch call count changed.');
     result = result.replace(/(?<![\w.])fetch\(/g, 'globalThis.__EIDOVA_PUBLIC_FETCH__(');
   }
-  if (file.endsWith('/mcp/tools/design-system-tools.ts')) result = replaceExact(result, 'const PREPARE_PROJECT = "npx -y better-design@latest init";', 'const PREPARE_PROJECT = "npx shadcn@latest init -d -y";');
   if(file.endsWith('/mcp/index.ts')) {
-    result=replaceExact(result,'instructions: directoryListing','instructions: options.instructions ?? (directoryListing');
-    result=replaceExact(result,'enableReviewUiCode,\n          }),\n    },\n  );','enableReviewUiCode,\n          })),\n    },\n  );');
     result=replaceExact(result,'  declareAdvertisedSchemaDialect(server);',`  declareAdvertisedSchemaDialect(server);
   if (options.configureTool) {
     const register = server.registerTool.bind(server);
@@ -86,15 +76,6 @@ function patch(file, original) {
     result=result.slice(0,start)+'For dashboards, run review-dashboard-structure, check-comprehension and inspect-spacing, and verify task behavior in the browser. Report any unverified states. '+result.slice(end);
   }
   if(file.endsWith('/mcp/tools/dashboard-review-tools.ts'))result=replaceExact(result,'Then run check-comprehension and inspect-spacing, and call finalize-dashboard-review. Only its VALID source-bound receipt permits presentation.','Then run check-comprehension and inspect-spacing on the rendered states. Report remaining limits explicitly.');
-  if (file.endsWith('/mcp/review-tool.ts')) {
-    for (const required of [
-      'const loaded = await loadReviewFiles(files.filter((f) => isReviewableSourcePath(f.path)));',
-      'lengthSamples: readLengthSamples(process.cwd(), web.map((input) => input.path)),',
-    ]) if (!result.includes(required)) throw new Error(`Security patch target changed: ${required}`);
-    result = result
-      .replace('const loaded = await loadReviewFiles(files.filter((f) => isReviewableSourcePath(f.path)));', 'const loaded = files.filter((f) => isReviewableSourcePath(f.path)).map((file) => file.content !== undefined ? { input: { path: file.path, content: file.content } } : { skipped: `${file.path}: provide inline source content` });')
-      .replace('lengthSamples: readLengthSamples(process.cwd(), web.map((input) => input.path)),', 'lengthSamples: [],');
-  }
   if (file.endsWith('/lint/engine.ts')) {
     const target = '    const rule = elementRules[ruleKey];\n    const p = pos(sourceFile, node);';
     result = replaceExact(result, target, `    const rule = elementRules[ruleKey];

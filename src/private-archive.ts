@@ -77,10 +77,10 @@ export class PrivateArchive {
       && (request.type!=='app-screens' || !request.platform || request.platform===set.platform)
       && (request.type!=='app-store-screenshots' || !request.category || normalized(request.category)===normalized(set.category ?? ''))
     ).map(set => {
-      const title=normalized(set.title);
+      const title=normalized(set.title),query=normalized(set.query ?? '');
       // Match saved set names and original query, never arbitrary text in reference HTML.
-      const matches=words.filter(word=>title.includes(word) || normalized(set.query ?? '').includes(word)).length;
-      const score=words.reduce((sum,word)=>sum+(title.includes(word)?2:normalized(set.query ?? '').includes(word)?1:0),0);
+      const matches=words.filter(word=>title.includes(word) || query.includes(word)).length;
+      const score=words.reduce((sum,word)=>sum+(title.includes(word)?2:query.includes(word)?1:0),0);
       return {set,score,matches};
     }).filter(item=>!words.length || item.matches===words.length).sort((a,b)=>b.score-a.score || a.set.title.localeCompare(b.set.title));
     const limit=Math.min(request.limit ?? (request.type==='html-flows'?2:3),request.type==='html-flows'?3:6);

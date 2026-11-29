@@ -1,15 +1,11 @@
 import type { JsonValue } from "../guards";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { readFile, realpath, stat } from "node:fs/promises";
-import { homedir } from "node:os";
-import { isAbsolute, parse, relative, resolve } from "node:path";
 import { z } from "zod";
-import { readLengthSamples } from "./length-samples";
 import {
   fontEvidenceFor,
   formatFindingsReport,
   lintFiles,
-  mergeReviewConfig,
+  DEFAULT_REVIEW_CONFIG,
   STATIC_TOKEN_RULE_IDS,
   summarise,
   swiftFindings,
@@ -86,46 +82,6 @@ export function projectFromFiles(files: LintInput[]): ProjectInputs {
   };
 }
 
-/** One file the caller named: its source, or the reason it could not be read. */
-type LoadedFile = { input: LintInput } | { skipped: string };
-
-/**
- * Reads each named file the caller sent without content, from inside the
- * project the server runs in. Agents sent a fragment or a placeholder instead
- * of a whole page, so the review passed a stripe it never saw; a path lets the
- * tool read what is on disk. A path that leaves the project, a file it cannot
- * read and a file over the size cap are skipped and named. [BD-1157]
- */
-export async function loadReviewFiles(
-  files: Array<{ path: string; content?: string }>,
-  root: string = process.cwd(),
-): Promise<LoadedFile[]> {
-  const base = await realpath(root);
-  // A host can start the server in the home folder or at the disk root, and
-  // that is not a project: read nothing from disk there.
-  const notAProject = base === parse(base).root || base === (await realpath(homedir()).catch(() => homedir()));
-  return Promise.all(files.map(async (file): Promise<LoadedFile> => {
-    if (file.content !== undefined) return { input: { path: file.path, content: file.content } };
-    if (notAProject) return { skipped: `${file.path}: the server is not running in a project folder, so send the content` };
-    try {
-      const full = await realpath(resolve(base, file.path));
-      const rel = relative(base, full);
-      if (rel.startsWith("..") || isAbsolute(rel)) return { skipped: `${file.path}: outside the project` };
-      // The file a link points to must be source too, so a link named theme.css
-      // cannot hand the review a secrets file.
-      if (!isReviewableSourcePath(full)) return { skipped: `${file.path}: not a source file` };
-      const info = await stat(full);
-      // Bytes before reading: one character takes at most four in UTF-8.
-      if (!info.isFile() || info.size > MAX_FILE_CHARS * 4) return { skipped: `${file.path}: not a regular file under the size cap` };
-      const content = await readFile(full, "utf8");
-      if (content.length > MAX_FILE_CHARS) return { skipped: `${file.path}: over ${MAX_FILE_CHARS} characters` };
-      return { input: { path: file.path, content } };
-    } catch {
-      return { skipped: `${file.path}: not readable` };
-    }
-  }));
-}
-
 /**
  * Registers `review-ui-code` on an MCP server. Call it only from the stdio
  * server: the lint engine pulls in the TypeScript compiler, which the Worker
@@ -159,15 +115,15 @@ get-review-rules gives you the judgment rules to apply yourself. This tool is th
 
 This reports source findings only; a clean result means no deterministic issues were found in the supplied source. It cannot verify computed or inherited colors, dynamic label/name values, actual keyboard behavior, rendered hierarchy, or interactive states. Those checks remain unverified until a browser or person checks them.
 
-Send each file's path and leave out content to have the tool read the whole file from disk. Fix every critical and serious finding, then call it again on the fixed source. Findings feed the same loop as a human code review: read, fix, re-check.`,
+Send each file's path and complete inline content. Fix every critical and serious finding, then call it again on the fixed source. Findings feed the same loop as a human code review: read, fix, re-check.`,
       inputSchema: z.object({
         files: z
           .array(
             z.object({
               path: z.string().trim().min(1).max(400)
                 .describe("Repo-relative file path, e.g. components/signup-form.tsx."),
-              content: z.string().max(MAX_FILE_CHARS).optional()
-                .describe("The file's full source. Leave it out to have the tool read the file at `path` from the project on disk, which is the safer way to send a whole page."),
+              content: z.string().max(MAX_FILE_CHARS)
+                .describe("The file's complete inline source. The reviewer does not read files from disk."),
             }),
           )
           .min(1)
@@ -179,18 +135,16 @@ Send each file's path and leave out content to have the tool read the whole file
     },
     async ({ files, context }) => {
       const start = Date.now();
-      const loaded = await loadReviewFiles(files.filter((f) => isReviewableSourcePath(f.path)));
-      const skipped = [...files.filter(f => !isReviewableSourcePath(f.path)).map(f => `${f.path}: unsupported source type; send HTML/JSX/TSX, CSS, SVG or SwiftUI source`), ...loaded.flatMap((f) => ("skipped" in f ? [f.skipped] : []))];
-      const reviewable: LintInput[] = loaded.flatMap((f) => ("input" in f ? /\.html?$/i.test(f.input.path) ? [f.input, asReviewInput(f.input)] : [f.input] : []));
+      const skipped = files.filter((file) => !isReviewableSourcePath(file.path)).map((file) => `${file.path}: unsupported source type; send HTML/JSX/TSX, CSS, SVG or SwiftUI source`);
+      const reviewable: LintInput[] = files.filter((file) => isReviewableSourcePath(file.path)).flatMap((file) => /\.html?$/i.test(file.path) ? [file, asReviewInput(file)] : [file]);
       // SwiftUI files have their own rules; the web engine parses the rest.
       const swift = reviewable.filter((input) => /\.swift$/i.test(input.path));
       const web = reviewable.filter((input) => !/\.swift$/i.test(input.path));
       const findings = [
         ...(web.length
-          ? lintFiles(web, mergeReviewConfig(), {
+          ? lintFiles(web, DEFAULT_REVIEW_CONFIG, {
               fontEvidence: fontEvidenceFor(web),
               project: projectFromFiles(web),
-              lengthSamples: readLengthSamples(process.cwd(), web.map((input) => input.path)),
             })
           : []),
         ...swift.flatMap(swiftFindings),

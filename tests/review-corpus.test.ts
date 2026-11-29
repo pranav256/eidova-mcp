@@ -2,6 +2,18 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {inspectSpacing} from '../vendor/upstream/runtime.mjs';
 
+test('spacing tolerance compares each value with the last accepted measurement',()=>{
+  const report=inspectSpacing({spacingScale:[16],tolerance:2,states:[{
+    name:'Spacing samples',viewport:{width:390,height:844},elements:[{
+      id:'sample',rect:{x:24,y:80,width:200,height:80},
+      style:{padding:{top:4,right:3,bottom:1,left:4}},
+    }],
+  }]});
+  const finding=report.findings.find(item=>item.ruleId==='spacing/off-scale-value');
+  assert.ok(finding);
+  assert.match(finding.message,/uses 2 off-scale spacing values.*1px, 4px\./);
+});
+
 test('a heading and description may wrap differently while peer text cells remain checked',()=>{
   const row=(tag:string)=>({name:'Reference row',viewport:{width:1440,height:1000},elements:[
     {id:'row',rect:{x:20,y:20,width:800,height:60}},

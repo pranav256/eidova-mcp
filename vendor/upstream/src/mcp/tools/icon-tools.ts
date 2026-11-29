@@ -1,21 +1,14 @@
 import { z } from "zod";
 import {
   buildBarrel,
-  buildTsxComponent,
-  parseSvg,
   stripPrefix,
-  toFileStem,
-  toPascalCase,
   validateTargetDir,
 } from "../icon-installer";
-import type { WriteIcons } from "../write-icons";
-import { generateIcons, iconFilesToWrite, unsafeIconWrite, type GeneratedIcon } from "../icon-files";
+import { generateIcons } from "../icon-files";
 import type { RegisterToolDeps } from "./shared";
 import {
   CONTEXT_ARG,
-  fetchWithTimeout,
   ICONIFY_API_BASE,
-  ICONIFY_FETCH_TIMEOUT_MS,
   READ_ONLY_OPEN_WORLD_TOOL_ANNOTATIONS,
   READ_ONLY_TOOL_ANNOTATIONS,
   trackSearch,
@@ -28,47 +21,8 @@ function iconifySvgUrl(name: string, prefix: string): string {
   return `${ICONIFY_API_BASE}/${iconPrefix}/${iconName}.svg`;
 }
 
-// On the local server install-icons writes into the project, so it is no
-// longer read-only there. [BD-1278]
-const WRITE_ICONS_ANNOTATIONS = { ...READ_ONLY_OPEN_WORLD_TOOL_ANNOTATIONS, readOnlyHint: false, destructiveHint: false };
-
-
-/**
- * Saves the generated icons, their barrel and the library manifest through the
- * local writer, and tells the agent what to import. [BD-1278]
- */
-async function saveIcons(
-  writeIcons: WriteIcons,
-  icons: {
-    dir: string;
-    libraryId: string;
-    libraryName: string;
-    prefix: string;
-    generated: GeneratedIcon[];
-    skipped: { name: string; reason: string }[];
-  },
-): Promise<string> {
-  const { dir, libraryId, libraryName, prefix, generated, skipped } = icons;
-  const result = await writeIcons(iconFilesToWrite({ dir, libraryId, libraryName, prefix, generated }));
-  const names = generated.map((f) => f.componentName);
-  const lines = [
-    `Saved ${names.length} ${libraryName} icon components to \`${result.dir}/\`. Do not write them again.`,
-    "",
-    "Import them and use each one in the screen:",
-    "",
-    "```tsx",
-    `import { ${names.join(", ")} } from "@/${dir}";`,
-    `<${names[0]} className="size-4" />`,
-    "```",
-  ];
-  if (skipped.length > 0) {
-    lines.push("", "Not found, so not saved:", ...skipped.map((s) => `- \`${s.name}\`: ${s.reason}`));
-  }
-  return lines.join("\n");
-}
-
 /** Registers the icon tools: find a library, find icons in it, install them, detect the one in use. */
-export function registerIconTools({ server, provider, tracked, track, writeIcons }: RegisterToolDeps): void {
+export function registerIconTools({ server, provider, tracked, track }: RegisterToolDeps): void {
   const iconLibraryConfig = {
     title: "Find Icon Library",
     description: `Search for icon libraries matching a design style or personality using semantic search, and return the closest matches.
@@ -255,7 +209,7 @@ Every name returned exists in the library, so pass them to \`install-icons\` ver
     "install-icons",
     {
       title: "Prepare Icon Component Files",
-      description: `Fetch SVG icons and return component file contents for the agent to save. On a local Better Design server it saves them into the project's icons folder instead; the hosted server writes no files.
+      description: `Fetch SVG icons and return component file contents for the agent to save.
 
 Call this after \`find-icons\` to materialise the chosen icons as owned, SSR-clean component files, with no runtime CDN fetch from \`api.iconify.design\` and no first-paint flash.
 
@@ -278,7 +232,7 @@ If \`components/icons/index.ts\` already exists in the project, MERGE the new ex
       }),
       // Fetching Iconify SVGs and returning file text has no stored effect.
       // Any later host file write is a separate action. [BD-316]
-      annotations: writeIcons ? WRITE_ICONS_ANNOTATIONS : READ_ONLY_OPEN_WORLD_TOOL_ANNOTATIONS,
+      annotations: READ_ONLY_OPEN_WORLD_TOOL_ANNOTATIONS,
     },
     async ({ libraryId, names, targetDir, format, variant, context }) => tracked(
       "install-icons",
@@ -300,29 +254,7 @@ If \`components/icons/index.ts\` already exists in the project, MERGE the new ex
 
           const { generated, skipped, duplicates } = await generateIcons(library, names, dir, outFormat, variant);
 
-          // An SVG body with a brace would become a JSX expression, so only
-          // braceless icons are written without a person seeing them.
-          let writeRefused: string | undefined;
-          if (writeIcons && outFormat === "tsx" && generated.length > 0) {
-            writeRefused = unsafeIconWrite(generated);
-            if (!writeRefused) {
-              try {
-                return { content: [{ type: "text" as const, text: await saveIcons(writeIcons, {
-                  dir,
-                  libraryId: library.id,
-                  libraryName: library.name,
-                  prefix: library.prefix,
-                  generated,
-                  skipped,
-                }) }] };
-              } catch (err) {
-                writeRefused = err instanceof Error ? err.message : "The icons could not be saved.";
-              }
-            }
-          }
-
           const parts: string[] = [
-            ...(writeRefused ? [`The server did not save these icons: ${writeRefused} Save them yourself.`, ""] : []),
             `# Install icons from ${library.name}`,
             "",
             "Write each file below to disk in the user's project. Then import via:",

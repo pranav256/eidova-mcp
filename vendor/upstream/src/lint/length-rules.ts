@@ -73,29 +73,6 @@ function utilityPart(token: string): string {
   return token.slice(start);
 }
 
-// An arbitrary Tailwind length such as `w-[140px]` or `max-w-[15rem]`.
-const ARBITRARY_LENGTH_RE = /-\[-?(?:\d+\.?\d*|\.\d+)(px|rem)\]/g;
-
-// Below this many px values the project has no settled habit to defer to.
-const MIN_HOUSE_PX = 10;
-
-/**
- * True when a project's own sources write arbitrary Tailwind lengths in px
- * more often than in rem. The review then keeps the product's convention and
- * stops asking for rem: Inkeep's UI writes `w-[140px]` 166 times and rem 9.
- */
-export function pxIsHouseStyle(samples: readonly LintInput[]): boolean {
-  let px = 0;
-  let rem = 0;
-  for (const sample of samples) {
-    for (const match of sample.content.matchAll(ARBITRARY_LENGTH_RE)) {
-      if (match[1] === "px") px += 1;
-      else rem += 1;
-    }
-  }
-  return px >= MIN_HOUSE_PX && px > rem;
-}
-
 /** Flags Tailwind arbitrary values written in px, such as `text-[11px]` or `shadow-[0_1px_2px_black]`. */
 export function pxLengthClassFindings(className: string): ClassFinding[] {
   return pxFindings(className.split(/\s+/).map((token) => {
