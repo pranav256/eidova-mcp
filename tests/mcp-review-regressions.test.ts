@@ -67,9 +67,9 @@ test('built MCP review retains reference mode, auto-margin evidence and authored
     const instructions=String((extracted.structuredContent as {buildInstructions:string}).buildInstructions);
     assert.ok(instructions.includes(workflowNote));
     assert.doesNotMatch(instructions,/Required, in this order|never skipped|Show the summary, the records/);
-    const ambiguous=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'precision-light',projectId:'00000000-0000-0000-0000-000000000000',component:'button'}});
+    const ambiguous=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',projectId:'00000000-0000-0000-0000-000000000000',component:'button'}});
     assert.equal(ambiguous.isError,true);assert.match(JSON.stringify(ambiguous),/Use designSystemId or projectId/);
-    const preview=await client.callTool({name:'preview-design-system',arguments:{designSystemId:'precision-light'}});
+    const preview=await client.callTool({name:'preview-design-system',arguments:{designSystemId:'linear-quality'}});
     assert.ok(!preview.isError,JSON.stringify(preview));assert.doesNotMatch(JSON.stringify(preview),/shotUrl/);
     assert.deepEqual(JSON.parse((preview.content as {text:string}[])[0].text),preview.structuredContent);
     const anonymousRules=await client.callTool({name:'get-team-rules',arguments:{}});

@@ -49,7 +49,7 @@ test('all public themes export typed DTCG with live aliases and source CSS',asyn
   const[a,b]=InMemoryTransport.createLinkedPair();
   try {
     await server.connect(b);await client.connect(a);
-    const systems=await catalog();assert.equal(systems.length,110);
+    const systems=await catalog();assert.equal(systems.length,62);
     for(const system of systems) {
       const result=await client.callTool({name:'get-design-system-kit',arguments:{target:'dtcg',designSystemId:system.id}});
       assert.ok(!result.isError,system.id+': export failed');

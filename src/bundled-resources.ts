@@ -12,18 +12,25 @@ export const resourceNote = 'Eidova bundled systems, components, templates, plug
 export const entryUri = (entry:Pick<BundledEntry,'kind'|'id'>) => `design://eidova/${entry.kind}/${entry.id}`;
 export const fileUri = (entry:Pick<BundledEntry,'kind'|'id'>, file:string) => `${entryUri(entry)}/files/${file.split('/').map(encodeURIComponent).join('/')}`;
 const sourcePath = (entry:BundledEntry) => entry.sourcePath ?? `${entry.kind}/${entry.id}`;
-const previewFiles = new Map<string,{entry:BundledEntry;path:string}>(bundle.entries.flatMap(entry => entry.files.map(file => [`${sourcePath(entry)}/${file.path}`, {entry,path:file.path}] as const)));
-export async function bundledPreviewFile(path:string) {
-  const match=previewFiles.get(path);
-  return match ? bundledFile(match.entry.kind,match.entry.id,match.path) : null;
+const entriesById = new Map(bundle.entries.map(entry => [`${entry.kind}/${entry.id}`, entry]));
+const filesByEntry = new Map(bundle.entries.map(entry => [entry, new Map(entry.files.map(file => [file.path, file]))]));
+const searchableEntries = bundle.entries.map(entry => {
+  const title = `${entry.id} ${entry.name}`.toLowerCase();
+  return {entry, title, body:`${title} ${entry.category} ${entry.description}`.toLowerCase()};
+});
+const previewEntries = new Map(bundle.entries.map(entry => [sourcePath(entry), entry]));
+export async function bundledPreviewFile(filePath:string) {
+  for(let end=filePath.lastIndexOf('/');end>0;end=filePath.lastIndexOf('/',end-1)) {
+    const entry=previewEntries.get(filePath.slice(0,end));
+    if(entry)return bundledFile(entry.kind,entry.id,filePath.slice(end+1));
+  }
+  return null;
 }
 export async function bundledEntries() {return bundle.entries;}
-export async function findBundledEntry(kind:string, id:string) {return (await bundledEntries()).find(entry => entry.kind === kind && entry.id === id);}
+export async function findBundledEntry(kind:string, id:string) {return entriesById.get(`${kind}/${id}`);}
 export async function searchResources(query='', kind?:string, limit=8, offset=0) {
   const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-  const entries = (await bundledEntries()).filter(entry => !kind || entry.kind === kind).map(entry => {
-    const title = `${entry.id} ${entry.name}`.toLowerCase();
-    const body = `${title} ${entry.category} ${entry.description}`.toLowerCase();
+  const entries = searchableEntries.filter(({entry}) => !kind || entry.kind === kind).map(({entry,title,body}) => {
     return {entry,score:terms.every(term => body.includes(term)) ? terms.reduce((sum,term) => sum + (title.includes(term)?3:1), 0) + 1 : 0};
   }).filter(item => item.score > 0).sort((a,b) => b.score-a.score || bundledKinds.indexOf(a.entry.kind)-bundledKinds.indexOf(b.entry.kind) || a.entry.id.localeCompare(b.entry.id));
   return {total:entries.length,offset,nextOffset:offset+limit<entries.length?offset+limit:null,note:resourceNote,
@@ -39,7 +46,7 @@ export async function bundledManifest(entry:BundledEntry) {
 }
 export async function bundledFile(kind:string, id:string, file:string) {
   const entry = await findBundledEntry(kind,id);
-  const metadata = entry?.files.find(item => item.path === file);
+  const metadata = entry && filesByEntry.get(entry)?.get(file);
   const safePath = (value:string) => !/[\\:\x00-\x1f]/.test(value) && !value.split('/').some(part => !part || part === '.' || part === '..');
   const storagePath = metadata?.storagePath ?? `${entry ? sourcePath(entry) : ''}/${file}`;
   if (!metadata || !safePath(file) || !safePath(storagePath)) return null;

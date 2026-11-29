@@ -22,6 +22,7 @@ import { bundledEntries, bundledFile, bundledKinds, bundledManifest, entryUri, f
 const unavailable = new Set(['make-sales-page','make-social-image','review-illustration','get-inspiration','finalize-dashboard-review']);
 type RuntimeCallback = (...args: any[]) => any;
 type RuntimeConfig = {description?:string;inputSchema?:z.ZodObject|z.ZodRawShape;outputSchema?:z.ZodObject|z.ZodRawShape;[key:string]:unknown};
+const schemaCache = new Map<string,{inputSchema:z.ZodObject;outputSchema?:z.ZodObject}>();
 function conciseSchema<T extends z.ZodType>(schema:T):T {
   const visit=(value:unknown):unknown=>{
     if(value instanceof z.ZodType) return value.clone(visit(value.def) as typeof value.def).meta({});
@@ -142,6 +143,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
         const result=await execute(args,extra);
         if(!result?.structuredContent||result.isError||result.structuredContent.status==='error')return result;
         const structured={...result.structuredContent};delete structured.shotUrl;
+        if(name==='extract-design-system'&&typeof structured.buildInstructions==='string')structured.buildInstructions=structured.buildInstructions.replace(/^[^\n]*Full workflow: design:\/\/workflow\/v1\./m,workflowNote);
         if(name==='get-design-system-kit') {
           structured.requiredTools=['find-design-system','get-design-system-kit','get-ui-principle','get-ux-principle','get-review-rules','review-ui-code','check-comprehension','inspect-spacing'];
           structured.optionalTools=['find-icons','get-icon-files'].map(name=>({name,fallback:'Preserve icons already embedded in the kit, use text labels and omit extra decorative icons.'}));
@@ -194,7 +196,13 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     const execute=callback;
     const mutates=['create-design-system','set-design-config','set-team-rules'].includes(name);
     toolNames.add(name);
-    return {name,config:{...config,description,inputSchema:conciseSchema(inputSchema),...(outputSchema?{outputSchema:conciseSchema(outputSchema)}:{}),annotations:{readOnlyHint:!mutates,destructiveHint:['set-team-rules','set-design-config'].includes(name),idempotentHint:name!=='create-design-system',openWorldHint:name==='extract-from-url'}},callback:async(args:unknown,extra:unknown)=>{
+    const schemaKey=`${privateArchive?'archive':'public'}:${name}`;
+    let schemas=schemaCache.get(schemaKey);
+    if(!schemas) {
+      schemas={inputSchema:conciseSchema(inputSchema),...(outputSchema?{outputSchema:conciseSchema(outputSchema)}:{})};
+      schemaCache.set(schemaKey,schemas);
+    }
+    return {name,config:{...config,description,...schemas,annotations:{readOnlyHint:!mutates,destructiveHint:['set-team-rules','set-design-config'].includes(name),idempotentHint:name!=='create-design-system',openWorldHint:name==='extract-from-url'}},callback:async(args:unknown,extra:unknown)=>{
       try {
         const result=await execute(args,extra);
         return result?.structuredContent?.status==='error'?{...result,isError:true}:result;

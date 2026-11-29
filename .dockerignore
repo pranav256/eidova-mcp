@@ -1,4 +1,9 @@
 .git
+/node_modules
+/dist
+/docs
+/tests
+/scripts
 .vercel
 .env*
 .work

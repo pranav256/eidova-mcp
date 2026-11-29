@@ -14,7 +14,7 @@ URIs, the component input for scoped kits and explicit first-visit steps. At tha
 time, /mcp and /mcp/full served the protocol. Superseded aliases and redundant
 resource wrappers had been removed.
 
-The library contains 784 active packages. Remaining source files retain their
+At that time the library contained 784 active packages. Remaining source files retain their
 recorded hashes and licenses. Resource reads validate paths, sizes and hashes.
 Generated guidance and file namespaces use Eidova branding. Source attribution
 and copyright notices remain in NOTICE and the licensed source records.

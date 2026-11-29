@@ -1,12 +1,10 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { catalog, registryItem, baseUrl, systemWithComponents } from './catalog.js';
 import { iconSvg } from './icons.js';
-import { workspaceId } from './provider.js';
+import { workspaceId } from './workspace.js';
 import { createStore } from './store.js';
-import { createServer } from './mcp.js';
 import { Projects } from './projects.js';
 import { apiDispatcher } from './local-api.js';
 import { ProjectRulesStore } from './project-rules-store.js';
@@ -124,6 +122,9 @@ app.all(mcpPath,async (req,res)=> {
   if (req.method !== 'POST') {res.status(405).json({jsonrpc:'2.0',error:{code:-32000,message:'Use MCP Streamable HTTP POST requests.'},id:null});return;}
   let owner:string|undefined;
   try {owner=identity(req);} catch {res.status(401).json({error:'Invalid workspace key format'});return;}
+  const [{createServer},{StreamableHTTPServerTransport}]=await Promise.all([
+    import('./mcp.js'),import('@modelcontextprotocol/sdk/server/streamableHttp.js'),
+  ]);
   const server=createServer(store,owner);
   const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
   const close=()=> {void transport.close();void server.close();};

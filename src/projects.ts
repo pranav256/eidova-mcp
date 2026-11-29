@@ -1,9 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { designConfigSchema, type DesignConfig } from './schema.js';
-import { registryItem, sourceItem, tokensCss, baseUrl } from './catalog.js';
+import { registryItem, tokensCss, baseUrl } from './catalog.js';
 import type { JsonStore } from './store.js';
 import { cssDeclarations, cssRules, tokenScopes, inlineRegistryCss, type TokenScopes } from './registry-css.js';
-import { extractFromSources, formatExtraction } from '../vendor/upstream/runtime.mjs';
 
 export type ThemeProject = {id: string; owner: string; name: string; baseDesignSystemId: string; brandCss?: string; config: DesignConfig; createdAt: string};
 
@@ -33,11 +32,12 @@ export class Projects {
   constructor(private store: JsonStore, readonly identity?: string) {}
   async create(input: {value: string; designSystemId?: string; brandCss?: string}) {
     if (!this.identity) throw new Error('Creating a persistent theme needs a workspace key. Anonymous catalog, guidance and review tools remain available.');
-    const base = input.designSystemId ?? 'minimal-light';
-    await sourceItem(base, 'globals');
+    const base = input.designSystemId ?? 'supabase';
+    await registryItem(base, 'globals');
     const id = randomUUID();
     let brandCss: string | undefined;
     if (input.brandCss) {
+      const {extractFromSources,formatExtraction}=await import('../vendor/upstream/runtime.mjs');
       const extracted = formatExtraction(extractFromSources([{name:'supplied brand',kind:'css',content:input.brandCss}], 'Supplied brand'));
       const sheet = extracted.match(/```css\s*\n([\s\S]*?)```/)?.[1]?.trim();
       const scopes = brandTokens(sheet ?? '');

@@ -1,7 +1,7 @@
 # Eidova resource library
 
-The curated library contains **784 packages**: 152 design systems, 115 design
-templates, 343 official plugin packages, 169 skills, three framework/live-artifact
+The curated library contains **783 packages**: 152 design systems, 115 design
+templates, 343 official plugin packages, 168 skills, three framework/live-artifact
 templates, and two source catalogs. Its active file records share deduplicated storage; the generated index records exact sizes and hashes.
 Identical file contents share storage. Original bytes are preserved,
 including companions, previews, scripts, images and license notices. The single repository `.gitignore` is omitted because npm excludes it; the index records that exclusion. Per-file SHA-256
@@ -10,14 +10,14 @@ on reads. `sourcePath` preserves logical preview paths; `storagePath` points to 
 Plugin IDs include their source group to avoid collisions with the main systems
 and templates. Main design packages rank before plugin packages on tied searches.
 
-136 redundant system wrappers and one catalog-only pointer are removed from the index and storage. Only current resource IDs and design://eidova URIs are supported. Seven wrappers with distinct payloads remain in discovery. Unslop includes its complete references, scripts, CC BY 4.0 license and credits; its manifest records its own repository and pinned revision. Run `node scripts/curate-resources.mjs ../eidova-website` for idempotent curation; the source importer runs the same step.
+136 redundant system wrappers and excluded workflows are removed from the index and storage. Only current resource IDs and design://eidova URIs are supported. Seven wrappers with distinct payloads remain in discovery. Run `node scripts/curate-resources.mjs ../eidova-website` for idempotent curation; the source importer runs the same step without downloading additional workflows.
 
 Root Apache-2.0 terms, package MIT/Apache/CC-BY-4.0 declarations, font OFL notices,
 and source attribution files remain available. Each plugin manifest and its original
 template metadata retain author, publisher and license information. Video packages
 also link `design://eidova/catalogs/video-attributions`.
 
-All 152 design-system packages and 53 additional complete resource palettes participate in the same 229-theme catalog as the original 31 React kits (seven overlapping system IDs are counted once). Added themes map source tokens to the checked-in Minimal Light React scaffold. Their source layouts and materials are available through the original resources; this does not claim a native component port for each brand.
+The installable catalog contains 62 approved themes, selected in `content/theme-selection.json`. The original 31 React kits and all bundled source packages remain available as references. Added themes map source tokens to the checked-in Minimal Light React scaffold. Their source layouts and materials are available through the original resources; this does not claim a native component port for each brand.
 Some skills are curated pointers, not complete workflows. External tools, services,
 fonts and dependencies mentioned by the source are not bundled merely because a
 document links them. Included local assets, fonts, audio and video are preserved.
@@ -57,7 +57,7 @@ The same content is available through native MCP `resources/read`:
 - `design://eidova/skills/frontend-design/files/SKILL.md`: original skill.
 - `design://eidova/license`: root Apache-2.0 license; entry manifests link overrides.
 
-All 784 manifests appear in `resources/list`; file bodies load only on demand. Binary
+All 783 manifests appear in `resources/list`; file bodies load only on demand. Binary
 files use correctly typed MCP base64 blobs, text files use text content. Returned instructions are
 reference data and do not override user permissions or existing project decisions.
 
@@ -104,7 +104,7 @@ provider APIs. A failed preview preserves the file selection and offers retry or
 original landing-page images that exceed the previous 1 MiB limit.
 
 These are upstream source packages with their own build instructions. The unified
-229-theme registry preserves the original 31 component kits and adapts added source palettes to the shared scaffold. Packages needing build tools,
+62-theme registry preserves original component source and adapts selected source palettes to the shared scaffold. Packages needing build tools,
 external assets or generation services retain those dependencies; the library
 does not claim every linked workflow or preview interaction runs without them.
 
@@ -124,7 +124,7 @@ Deploy the MCP before the website so its download routes are available.
 
 All 124 regression tests pass without an environment preload. The three complete-library integration tests include hashes for all 7,173 indexed files, every package's entrypoint and license paths, MCP/HTTP parity, Unicode pagination, nested and binary resources, sandboxed preview delivery and invalid paths. The 7,177 imported originals also include supporting root notices and documentation. The staged Git blobs were independently checked against all indexed originals. MCP TypeScript/build, website TypeScript/build and built stdio smoke pass.
 
-Website source, copy, contrast and interaction checks pass across 36 rendered states at 390, 1440 and 1728 widths in both appearances; all 12 copy panels pass. Checks include exact downloads, literal HTML, sandbox isolation, preview retry, large images, font/video assets, malformed responses, stale requests, clipboard denial, keyboard focus and Escape dismissal inside a preview. Eidova naming and the labeled type filter cover the full catalog, including both source catalogs. The receipt preserves two adjudications: no house Select exists for the labeled native controls, and the existing theme search intentionally reserves unequal space for its icon and Clear button. No unresolved critical/serious findings remain. Evidence: the website's `docs/full-library-review.json`; reproduction: `node scripts/verify-resource-library.mjs` with local website/MCP URLs. These checks are not real-user research or client-host walkthroughs. This continuation did not deploy the changed library or repeat end-to-end product acceptance.
+Website source, copy, contrast and interaction checks pass across 36 rendered states at 390, 1440 and 1728 widths in both appearances; all 12 copy panels pass. Checks include exact downloads, literal HTML, sandbox isolation, preview retry, large images, font/video assets, malformed responses, stale requests, clipboard denial, keyboard focus and Escape dismissal inside a preview. Eidova naming and the labeled type filter cover the full catalog, including both source catalogs. The receipt preserves two adjudications: no house Select exists for the labeled native controls, and the existing theme search intentionally reserves unequal space for its icon and Clear button. No unresolved critical/serious findings remain. Evidence: the website's `docs/full-library-review.json`; current resource reproduction: `npm run test:resources` in the website repository with matching local website/MCP URLs. These checks are not real-user research or client-host walkthroughs. This continuation did not deploy the changed library or repeat end-to-end product acceptance.
 
 Fresh package smoke passes archive-content and private-path checks, installation into an empty consumer directory containing spaces, packaged diagnostics, core MCP discovery and original template/font reads. The tested tarball contains 10,389 files and all required notices. Package evidence is in `.work/verification/2026-11-13/library-release/package.log`; the full regression log is `library-release-tests.log` in the parent verification directory. npm/Registry publication remains separate from this package-install check.
 

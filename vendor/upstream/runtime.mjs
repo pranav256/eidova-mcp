@@ -15019,7 +15019,7 @@ function parseShopifyPrimitiveSet(value) {
 }
 
 // src/tool-descriptions.ts
-var workflowNote = "Keep the product\u2019s existing design. Otherwise choose a family and install its actual kit. Load UI guidance before styling and UX guidance before behavior. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.";
+var workflowNote = "Theme choice is optional: keep the product\u2019s existing design or selected theme; otherwise choose a family and retrieve its kit. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.";
 
 // vendor/upstream/src/mcp/page-skeleton.ts
 var DESKTOP_SCREEN_SKELETON = `A starting layout for a screen where a person chooses items. It works from a 390px phone to a wide desktop: keep the breakpoints when you change it. It compiles against the installed components. Fill in the comments with real content, and change the parts the screen does not need:

@@ -10,7 +10,7 @@ import { LocalFileStore } from '../src/store.js';
 
 type Call = {name:string; arguments:Record<string,unknown>; error?:boolean};
 const fixtures: {task:string; calls:Call[]}[] = [
-  {task:'choose-install',calls:[{name:'find-design-system',arguments:{query:'minimal SaaS dashboard'}},{name:'get-design-system-kit',arguments:{target:'react',designSystemId:'precision-light',component:['button','input'],library:'radix'}}]},
+  {task:'choose-install',calls:[{name:'find-design-system',arguments:{query:'minimal SaaS dashboard'}},{name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',component:['button','input'],library:'radix'}}]},
   {task:'preserve-brand',calls:[{name:'extract-design-system',arguments:{sources:[{name:'brand.css',kind:'css',content:':root { --primary: #123456; --radius: 8px; --font-sans: Georgia, serif; }'}]}}]},
   {task:'review-form',calls:[{name:'get-ux-principle',arguments:{topic:'forms'}},{name:'review-ui-code',arguments:{files:[{path:'form.tsx',content:'export const Form = () => <form><input /><button>Save</button></form>;'}]}},{name:'check-comprehension',arguments:{screen:'Profile settings',headline:'Profile settings',body:['Change the name shown to your team.'],actions:['Save name']}}]},
   {task:'spacing',calls:[{name:'inspect-spacing',arguments:{detail:'summary',states:[{name:'mobile',viewport:{width:390,height:844},elements:[{id:'save',tag:'button',interactive:true,rect:{x:24,y:160,width:120,height:44}}]}]}}]},

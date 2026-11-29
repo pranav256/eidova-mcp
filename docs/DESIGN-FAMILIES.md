@@ -1,6 +1,6 @@
 # Theme catalog and design families
 
-Eidova exposes **110 approved themes** through the MCP and website. `content/theme-selection.json` is the authoritative selection. Original registry sources and bundled packages remain available for shared components, source downloads and saved projects. Bundled themes reuse the Minimal Light React scaffold with source-token mappings and retain their manifests, tokens and licenses.
+Eidova exposes **62 approved themes** through the MCP and website. `content/theme-selection.json` is the authoritative selection. Original registry sources and bundled packages remain available for shared components and source downloads. Bundled themes reuse the Minimal Light React scaffold with source-token mappings and retain their manifests, tokens and licenses.
 
 The website starts with its reference design and can apply any retained palette. All approved themes have working HTML samples. Native workspace-settings specimens remain for **Editorial**, **Industrial** and **Glass**. **Copy agent prompt** carries the selected ID; **Project instructions** supplies its DESIGN.md download.
 
@@ -20,9 +20,9 @@ Shared accessible behavior is retained. Required-field/email validation, keyboar
 
 The hand-maintained family source for the original kits is `content/design-families.json`. Added themes derive from integrity-checked public bundle sources through `src/theme-sources.ts`: admission requires explicit root background, foreground, accent, surface, border, font and radius tokens. Duplicate semantic palettes are omitted; partial examples, isolated components, scripts and external-workflow pointers remain resources. [THEME-AUDIT.json](THEME-AUDIT.json) records source hashes, geometry/spacing/shadows and token scopes. Matching hashes can identify shared implementation; different hashes do not establish visual quality.
 
-Only approved IDs appear in selection lists. Existing consolidation mappings resolve to retained choices; rejected and undecided page-theme selections fall back to the website default. Original source access remains separate from public selection.
+Only approved IDs appear in selection lists and public theme installs; the shared Minimal Light scaffold also serves custom projects. Unknown or unapproved page-theme IDs fall back to the website default. Original source access remains separate from public selection.
 
-Native source appearance and website adaptation are separate. All 110 site palettes support both modes, including adaptations where the source does not supply both. Readable site surface corrections are kept separate from source tokens. The historical checks below cover the former eight representatives; they do not certify every added theme or variant's component states in both modes.
+Native source appearance and website adaptation are separate. All 62 site palettes support both modes, including adaptations where the source does not supply both. Readable site surface corrections are kept separate from source tokens. The historical checks below cover the former eight representatives; they do not certify every added theme or variant's component states in both modes.
 
 ## Evidence and limits
 

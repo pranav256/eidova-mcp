@@ -11,7 +11,7 @@
 
 ## Eidova Implementation Decisions
 
-Eidova keeps its original 31 component kits, eight editorial families, and source/copy/spacing review workflow. One catalog now includes 229 themes by adapting complete bundled palettes to the existing Minimal Light React scaffold. Exact source manifests, token files and original preview materials remain available through `search-resources` and MCP resource reads. Partial examples and external workflows remain resources rather than being labelled complete themes.
+Eidova keeps its original component sources and source/copy/spacing review workflow. One catalog includes 62 approved themes, with selected bundled palettes adapted to the existing Minimal Light React scaffold. Exact source manifests, token files and original preview materials remain available through `search-resources` and MCP resource reads. Partial examples and external workflows remain resources rather than being labelled complete themes.
 
 The document is available at `GET /api/design-systems/:id/design.md` and the discoverable MCP resource `design://systems/{id}/design.md`. Kit results carry only these links and a short read-order instruction. Documents derive from the existing catalog and globals registry, include a source CSS SHA-256, distinguish representative previews from exact variant source, and require merging rather than overwriting existing project instructions.
 

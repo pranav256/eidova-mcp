@@ -34,6 +34,15 @@ const stopWords = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "for
 const terms = (value: string): string[] => [...new Set(value.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])].filter(term => !stopWords.has(term));
 const safeLimit = (limit: number): number => Number.isFinite(limit) ? Math.min(50, Math.max(0, Math.floor(limit))) : 5;
 const copy = <T>(value: T): T => structuredClone(value);
+const searchIndex = principles.map(entry => ({
+  entry,
+  topic: normalizeTopic(entry.topic),
+  id: normalizeTopic(entry.id),
+  normalizedAliases: new Set(entry.aliases.map(normalizeTopic)),
+  title: new Set(terms(`${entry.topic} ${entry.title}`)),
+  aliases: new Set(terms(entry.aliases.join(' '))),
+  body: new Set(terms(entry.content)),
+}));
 
 export async function listPrinciples(area?: PrincipleArea): Promise<PrincipleListItem[]> {
   return principles.filter(entry => !area || entry.area === area).map(({ id, title, topic, aliases }) => ({ id, title, topic, aliases: [...aliases] }));
@@ -42,23 +51,20 @@ export async function listPrinciples(area?: PrincipleArea): Promise<PrincipleLis
 export async function getPrincipleByTopic(topic: string, area?: PrincipleArea): Promise<Principle | null> {
   const wanted = normalizeTopic(topic);
   if (!wanted) return null;
-  const candidates = principles.filter(entry => !area || entry.area === area);
-  const exact = candidates.find(entry => normalizeTopic(entry.topic) === wanted || normalizeTopic(entry.id) === wanted);
-  if (exact) return copy(exact);
-  const matches = candidates.filter(entry => entry.aliases.some(alias => normalizeTopic(alias) === wanted));
+  const candidates = searchIndex.filter(({entry}) => !area || entry.area === area);
+  const exact = candidates.find(entry => entry.topic === wanted || entry.id === wanted);
+  if (exact) return copy(exact.entry);
+  const matches = candidates.filter(entry => entry.normalizedAliases.has(wanted));
   // Ambiguous aliases without an area must not silently select another domain.
-  return matches.length === 1 ? copy(matches[0]) : null;
+  return matches.length === 1 ? copy(matches[0].entry) : null;
 }
 
 export async function searchPrinciples(query: string, limit = 5, area?: PrincipleArea): Promise<PrincipleSearchResult[]> {
   const queryTerms = terms(query);
   if (!queryTerms.length || !safeLimit(limit)) return [];
   const normalizedQuery = normalizeTopic(query);
-  const scored = principles.filter(entry => !area || entry.area === area).map(entry => {
-    const title = new Set(terms(`${entry.topic} ${entry.title}`));
-    const aliases = new Set(terms(entry.aliases.join(" ")));
-    const body = new Set(terms(entry.content));
-    const exact = [entry.topic, ...entry.aliases].some(value => normalizeTopic(value) === normalizedQuery);
+  const scored = searchIndex.filter(({entry}) => !area || entry.area === area).map(({entry,topic,normalizedAliases,title,aliases,body}) => {
+    const exact = topic === normalizedQuery || normalizedAliases.has(normalizedQuery);
     let hitCount = 0;
     let weighted = 0;
     for (const term of queryTerms) {

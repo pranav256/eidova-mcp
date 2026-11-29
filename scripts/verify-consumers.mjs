@@ -35,11 +35,11 @@ const browser=await chromium.launch({channel:process.env.PLAYWRIGHT_CHANNEL||(pr
 try {
   await json(path.join(directory,'rules.json'),await client.callTool({name:'get-review-rules',arguments:{category:'all',detail:'full'}}));
   const capture=await client.callTool({name:'inspect-spacing',arguments:{detail:'full'}});assert.ok(capture.structuredContent?.captureScript);
-  for(const framework of ['vite','next'])for(const id of ['editorial-dark','glassmorphic-dark','monochrome-industrial']) {
+  for(const framework of ['vite','next'])for(const id of ['vercel','glassmorphic-dark','tv-style']) {
     const cwd=path.join(directory,framework+'-'+id);await mkdir(cwd,{recursive:true});
     const next=framework==='next',cssPath=next?'src/app/globals.css':'src/index.css';
-    const fonts=id==='monochrome-industrial'?['geist','space-grotesk','space-mono','doto']:['geist'];
-    const fontImports=fonts.flatMap(font=>[400,500].filter(weight=>font!=='space-mono'||weight===400).map(weight=>`import '@fontsource/${font}/latin-${weight}.css';`)).join('\n');
+    const fonts=['geist'];
+    const fontImports=fonts.flatMap(font=>[400,500].map(weight=>`import '@fontsource/${font}/latin-${weight}.css';`)).join('\n');
     const dependencies={react:'19.2.0','react-dom':'19.2.0',tailwindcss:'4.3.5','tw-animate-css':'1.4.0',...Object.fromEntries(fonts.map(font=>['@fontsource/'+font,'5.3.0']))};
     if(next)dependencies.next='16.4.6';
     const devDependencies={typescript:'5.9.3','@types/node':'22.19.0','@types/react':'19.2.2','@types/react-dom':'19.2.2',...(next?{'@tailwindcss/postcss':'4.3.5',postcss:'8.5.32'}:{vite:'7.3.7','@tailwindcss/vite':'4.3.5'})};
@@ -60,7 +60,7 @@ try {
     const installedCss=await readFile(path.join(cwd,cssPath),'utf8');assert.match(installedCss,/--primary\s*:/);assert.doesNotMatch(installedCss,/var\(----/);
     const sidebar=await readFile(path.join(cwd,'src/components/ui/sidebar.tsx'),'utf8');
     const usesLabel=/label:\s*string/.test(sidebar);
-    const app=template.replace('__WORKSPACE_LABEL__',usesLabel?'label="Workspace"':'').replace('__MEMBERS_LABEL__',usesLabel?'label="Members"':'').replace('__HEADING_FONT__',JSON.stringify(id==='monochrome-industrial'?'var(--font-display)':'inherit'));
+    const app=template.replace('__WORKSPACE_LABEL__',usesLabel?'label="Workspace"':'').replace('__MEMBERS_LABEL__',usesLabel?'label="Members"':'').replace('__HEADING_FONT__',JSON.stringify('inherit'));
     assert.doesNotMatch(app,/__WORKSPACE_LABEL__|__MEMBERS_LABEL__|__HEADING_FONT__/);
     await write(path.join(cwd,'src/components/Consumer.tsx'),app);
     await write(path.join(cwd,'src/components/kit.ts'),components.map(name=>`export * from './ui/${name}';`).join('\n'));
@@ -106,7 +106,6 @@ try {
       for(const panel of panels){const result=await client.callTool({name:'check-comprehension',arguments:{...panel,knownTerms:['workspace','Acme']}});comprehension.push({panel,result});assert.equal(result.structuredContent?.verdict,'pass',JSON.stringify(result));}
       await json(path.join(cwd,'comprehension.json'),comprehension);
       const metrics=await page.locator('button[type="submit"]').first().evaluate(node=>({background:getComputedStyle(node).backgroundColor,font:getComputedStyle(node).fontFamily,titleFont:getComputedStyle(document.querySelector('h1')).fontFamily,inputFont:getComputedStyle(document.querySelector('#workspace-name')).fontFamily}));assert.ok(!['transparent','rgba(0, 0, 0, 0)'].includes(metrics.background));
-      if(id==='monochrome-industrial'){assert.match(metrics.titleFont,/Doto/);assert.match(metrics.inputFont,/Space Mono/);assert.equal(await page.evaluate(()=>document.fonts.check('500 28px Doto')&&document.fonts.check('400 14px "Space Mono"')),true);}
       const packageJson=JSON.parse(await readFile(path.join(cwd,'package.json'),'utf8'));results.push({framework,id,dependencies:packageJson.dependencies,build:'passed',widths:[390,1440,1728],interactions:'input validation, save, dialog focus, add member',metrics,pageErrors:errors});
       await json(path.join(directory,'results.json'),results);console.log(`${framework} ${id}: clean CLI install, build and interactions passed.`);
     } finally {await page.close();if(child.exitCode===null){child.kill();await new Promise(resolve=>child.once('close',resolve));}}

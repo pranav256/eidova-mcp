@@ -7,7 +7,7 @@ These routes describe the 0.2.0 API. This source exposes one complete MCP interf
 | `/` | GET | Service metadata and website/repository links |
 | `/health` | GET | Health and API version |
 | `/mcp` | POST | Complete MCP, 41 public tools or 42 with an owner key |
-| `/api/catalog` | GET | All 229 theme IDs with family/category, component-source and source-file metadata |
+| `/api/catalog` | GET | All 62 theme IDs with family/category, component-source and source-file metadata |
 | `/api/design-systems/{id}/design.md` | GET | Portable DESIGN.md attachment with exact tokens, CSS hash and usage rules |
 | `/registry/{system}/{component}.json` | GET | shadcn item with local dependency closure |
 | `/registry/{system}/all.json` | GET | Aggregate registry install |
@@ -27,7 +27,7 @@ MCP uses POST, not a browser GET or legacy SSE connection. GET on `/mcp` returns
 
 `find-design-system` accepts `query`, optional `limit` (1–8) and optional `requiredComponents` (1–12 exact registry names). Results include actual matched terms, family use cases and tradeoffs. Required components are hard constraints; an unknown component produces no matches. Ranking is lexical, ignores common brief filler, and preserves exact ID selection. Suitability is editorial guidance, not user research.
 
-Catalog kits include `designContext: { uri, url }` and `themeSource` metadata. Read `design://systems/{id}/design.md` through MCP or download the identical document from the HTTP route. All 229 documents appear in `resources/list`. Save DESIGN.md only if absent; otherwise merge with existing project decisions. Documents preserve registry scope names, which do not necessarily describe the palette's appearance. Their hash covers delivered CSS only. Bundled-source themes use the shared Minimal Light React scaffold; source manifests, exact token files and original previews remain linked. Unknown IDs return 404 without a download header or public cache. Custom projects and archived native kits do not receive catalog web instructions.
+Catalog kits include `designContext: { uri, url }` and `themeSource` metadata. Read `design://systems/{id}/design.md` through MCP or download the identical document from the HTTP route. All 62 documents appear in `resources/list`. Save DESIGN.md only if absent; otherwise merge with existing project decisions. Documents preserve registry scope names, which do not necessarily describe the palette's appearance. Their hash covers delivered CSS only. Bundled-source themes use the shared Minimal Light React scaffold; source manifests, exact token files and original previews remain linked. Unknown IDs return 404 without a download header or public cache. Custom projects and archived native kits do not receive catalog web instructions.
 
 Public catalog, extraction and reviews need no key. Private edits/rules require `Authorization: Bearer <workspace-key>`. Other owners receive 404 for private project-rule access. Keys never belong in URLs. Public custom-theme names/configuration and registry source are intentionally visible; private rules are owner-scoped.
 
@@ -41,4 +41,4 @@ See [client setup](CLIENTS.md), [security](../SECURITY.md) and [release evidence
 
 ## Bundled Eidova resources
 
-The complete interface includes `search-resources` and `read-resource`. Search returns a next tool call; reading a manifest lists the file URIs, hashes, previews and license paths. Text reads paginate by Unicode code points; binary reads return typed download URLs. See [BUNDLED-RESOURCES.md](BUNDLED-RESOURCES.md) for all 784 package manifests, native MCP resources, paginated HTTP search, original media, safe attachment routes and sandboxed HTML previews used by the website reader. `get-capabilities` reports the full library count and its resource kinds.
+The complete interface includes `search-resources` and `read-resource`. Search returns a next tool call; reading a manifest lists the file URIs, hashes, previews and license paths. Text reads paginate by Unicode code points; binary reads return typed download URLs. See [BUNDLED-RESOURCES.md](BUNDLED-RESOURCES.md) for all 783 package manifests, native MCP resources, paginated HTTP search, original media, safe attachment routes and sandboxed HTML previews used by the website reader. `get-capabilities` reports the full library count and its resource kinds.
