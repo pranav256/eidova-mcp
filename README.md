@@ -87,3 +87,7 @@ npm run audit:themes
 Read the [API](docs/API.md), [release verification](docs/RELEASE-VERIFICATION.md) and [security policy](SECURITY.md). Configuration uses `EIDOVA_*` environment variables. Local state defaults to `.eidova/state` or `EIDOVA_STATE_DIR`. Production URLs require a coordinated deployment of this revision.
 
 This independent open-source project is licensed under the MIT License. Copyright, Tabler's embedded SVG license and Lucide's ISC notice are retained in [NOTICE](NOTICE) and bundled licenses. Supplemental icons use local Lucide; some specialist registry components retain their original Iconify dependencies.
+
+## Author
+
+Built by **Pranav PK** (`@pranav256`) — [Portfolio](https://pranav256.vercel.app) · [GitHub](https://github.com/pranav256)

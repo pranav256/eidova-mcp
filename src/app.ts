@@ -137,7 +137,9 @@ app.all(/^\/api\/(?:projects|fragments|v1)\//,async (req,res)=> {
   res.status(response.status).type('application/json').send(await response.text());
 });
 app.get('/server.json',async (_req,res)=>res.type('application/json').send(await readFile(resourcePath('server.json'),'utf8')));
-app.get('/',(_req,res)=>res.json({name:'Eidova MCP',transport:'Streamable HTTP',endpoint:`${baseUrl()}/mcp`,website:'https://eidova.vercel.app',agents:'https://eidova.vercel.app/AGENTS.md',llms:'https://eidova.vercel.app/llms.txt',metadata:`${baseUrl()}/server.json`,repository:'https://github.com/pranav256/eidova-mcp'}));
+app.get('/robots.txt',(_req,res)=>res.type('text/plain').send('User-agent: *\nAllow: /\n'));
+app.get('/llms.txt',(_req,res)=>res.type('text/plain').send('# Eidova MCP\n\n> Open-source MCP design tools, 62 curated themes, and React component registry.\n\n- Author: Pranav PK (@pranav256) — https://pranav256.vercel.app\n- Website: https://eidova.vercel.app\n- MCP Endpoint: https://eidova-mcp.vercel.app/mcp\n- Repository: https://github.com/pranav256/eidova-mcp\n'));
+app.get('/',(_req,res)=>res.json({name:'Eidova MCP',author:{name:'Pranav PK',handle:'pranav256',url:'https://pranav256.vercel.app',github:'https://github.com/pranav256'},transport:'Streamable HTTP',endpoint:`${baseUrl()}/mcp`,website:'https://eidova.vercel.app',agents:'https://eidova.vercel.app/AGENTS.md',llms:'https://eidova.vercel.app/llms.txt',metadata:`${baseUrl()}/server.json`,repository:'https://github.com/pranav256/eidova-mcp'}));
 app.get('/design-systems/:id',async (req,res)=> {
   const system=await systemWithComponents(req.params.id);
   if (!system) {res.status(404).json({error:'Design system not found'});return;}
