@@ -308,7 +308,3 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
   return server;
 }
 const workflow=readFile(resourcePath('content/workflow.md'),'utf8');
-
-
-
-\n
