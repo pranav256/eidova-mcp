@@ -1,0 +1,43 @@
+{
+  "id": "kkq4tkf",
+  "title": "WebGPU HTML Text Renderer",
+  "status": "reconstructed",
+  "original": "Source-inspired standalone page with saved source reference media in the reviewer folder.",
+  "interactions": [
+    "Move the semantic DOM/canvas comparison divider",
+    "Resize the headline within desktop and mobile bounds",
+    "Switch curve, solid and scan ink styles",
+    "Replay the entrance animation"
+  ],
+  "deviations": "The source experiment uses a WebGPU font-curve renderer. This local preview keeps semantic HTML and draws an intentionally labeled Canvas 2D visual study; the original font binaries and GPU pipeline were unavailable. The canvas is decorative while readable DOM text remains available.",
+  "assetNote": "Original preview recordings are stored separately for review. No source fonts, shaders or other original source assets are redistributed.",
+  "verification": "Visually checked at 1440px and 390px. Divider, size and ink controls exercised; no horizontal overflow or browser console errors observed.",
+  "designAnalysis": {
+    "visualIdentity": "A scrollable demo site for DOMGL, a WebGPU skill that renders HTML text directly from font curves per pixel, with DOM and GPU split-screen comparison overlays.",
+    "palette": [
+      "#111",
+      "#090a09",
+      "#f4f2ed",
+      "#e35a65",
+      "#aaa",
+      "#f3f1ec",
+      "#ed4854",
+      "#171616"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "8 explicit font-size rules; samples: clamp(56px,10.5vw,150px), 13px, clamp(50px,9vw,118px), clamp(30px,5.5vw,70px)."
+    },
+    "composition": "The page contains 2 semantic sections and 5 headings; its stylesheet uses grid and flex layout patterns with width constraints 10px, 310px, 1020px, 750px, 460px.",
+    "responsive": "Responsive media-query breakpoints: 650px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, background imagery. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Move the semantic DOM/canvas comparison divider",
+      "Resize the headline within desktop and mobile bounds",
+      "Switch curve, solid and scan ink styles",
+      "Replay the entrance animation"
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

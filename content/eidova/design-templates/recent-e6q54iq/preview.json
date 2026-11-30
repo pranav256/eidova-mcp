@@ -1,0 +1,43 @@
+{
+  "status": "source-adapted",
+  "sourceId": "e6q54iq",
+  "originalUrl": "https://libraries.dev",
+  "revision": "4eb9191ded60c1384ee100ae4c5ecf3c92fcba58",
+  "license": "MIT",
+  "changes": [
+    "Original homepage HTML, CSS, responsive composition, draggable hero tiles, arrival animation, menus, search, card filters and FAQ are retained.",
+    "Public ThinkingOrb and BorderBeam React source renders live in the hero and matching cards. Other library cards retain the original homepage demo videos and still assets; they are not working ports of those effects.",
+    "Saans and web fonts are replaced by Arial and Courier New system fonts.",
+    "Analytics, live npm/GitHub counts, account services and model runtime are omitted. Feedback validates locally and says nothing was sent.",
+    "Links to unavailable local routes show an explicit preview-only message; external source links stay available.",
+    "Assets and scripts are embedded for the reviewer sandbox. Exact historical match to the gallery video is not established."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "A dark-themed website showcasing a collection of free UI effect libraries including Border Beam, Thinking Orbs, Gooey, and Liquid Metal animated components.",
+    "palette": [
+      "#ffffff",
+      "#181818",
+      "rgba(255, 255, 255, 0.08)",
+      "#ededed",
+      "#17181c",
+      "#8b8b8b",
+      "#2a2a2a",
+      "#fff"
+    ],
+    "typography": {
+      "families": [
+        "Arial, Helvetica, sans-serif",
+        "var(--font-mono)",
+        "var(--font-sans)",
+        "Saans\", var(--font-sans)"
+      ],
+      "scale": "75 explicit font-size rules; samples: 15px, 12px, 13px, 42px."
+    },
+    "composition": "The page contains 5 semantic sections and 7 headings; its stylesheet uses grid and flex layout patterns with width constraints 180px, 600px, 22px, 409px, 560px.",
+    "responsive": "Responsive media-query breakpoints: 600px, 639px, 761px, 1161px, 760px, 1100px, 740px, 780px, 640px, 380px, 900px, 720px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, background imagery, 8 keyframe animations. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 8 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

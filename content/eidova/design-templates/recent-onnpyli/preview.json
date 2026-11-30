@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "onnpyli",
+  "reference": "https://recent.design/i/onnpyli-portfolio-website-wip",
+  "scope": "Sparse experimental portfolio with image collage, CSS wireframe panels, rotating intro statements, navigation index, and project detail dialog.",
+  "interactions": [
+    "Index menu opens and navigates to page sections.",
+    "Next Study cycles the intro and shifts collage state.",
+    "Image cards and index entries open accessible project notes."
+  ],
+  "deviations": [
+    "All imagery and wireframes are original CSS shapes; no reference photos or 3D assets are bundled.",
+    "Portfolio copy is sample text."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Sparse experimental portfolio combining warm-paper image collage, wireframe panels, microcopy and replaceable intro studies.",
+    "paletteTokens": "paper #f6f5f0; ink #191a18; muted #787970; line #dadad2; warm image gradients.",
+    "typeAndScale": "Inter/system sans and Georgia italic display; 38–65px heading, monospace metadata.",
+    "spacingAndLayout": "65px metadata masthead, freely layered images/wireframes and bottom-left title; index/table sections below.",
+    "signatureArt": "CSS collage cards and grid/wireframe objects; no source photographs or 3D package.",
+    "responsiveBehavior": "Loose placements become compact mobile stack while preserving text and project navigation.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

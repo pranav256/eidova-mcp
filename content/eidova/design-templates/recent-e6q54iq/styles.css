@@ -1,0 +1,2783 @@
+.skip-link { position: absolute; left: -9999px; }
+    .brand-mark svg, .footer-brand-logo svg { width: 22px; height: 14px; }
+    .mobile-menu, .mobile-menu-backdrop, .tl-menu, .t-dropdown { display: none; }
+
+html { background: #121212; }
+    html:not(.css-ready) body { visibility: hidden; }
+
+.tile-gen-pending .hero-tile { opacity: 0; }
+    /* The drawing sits at half strength over the hero, so it reads as a
+       sketch of the tiles rather than competing with the headline. */
+    .t-gen { opacity: 0.5; }
+    /* Each tile's clip art as geometry for the skeleton to trace; it never
+       paints (hero-tiles.tsx). */
+    .hero-tile-trace { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: none; pointer-events: none; }
+
+/* Homepage-only: library preview stages */
+    .lib-stage { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .card-open {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 20px;
+      z-index: 5;
+      text-decoration: none;
+    }
+    /* npm install one-liner under card title, mono face */
+    .card-subtitle--mono { font-family: var(--font-mono); font-size: 12px; }
+
+    /* ── Hero (Figma 1292-3184): installs badge + floating tiles ── */
+    .header { padding-top: 40px; padding-bottom: 128px; }
+    .hero-badge {
+      position: relative; z-index: 6;
+      display: inline-flex; align-items: center; height: 28px; padding: 0 12px;
+      border-radius: 24px; background: #181818;
+      font-size: 13px; font-weight: 400; line-height: 24.2px; color: #b5b5b5;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.02),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.05);
+      margin-bottom: 12px;
+    }
+    .hero-badge-dim { color: #939393; margin-left: 4px; }
+    /* Figma type: Saans 42/45, -0.21px, #fefefe, wrapping at 409px;
+       subtitle 16/24.2 #9e9e9e single line; stack gaps 12/12/20. */
+    .header .title {
+      margin-top: 0;
+      font-size: 42px;
+      line-height: 45px;
+      letter-spacing: -0.21px;
+      color: #fefefe;
+      max-width: 409px;
+    }
+    .header .subtitle { margin-top: 12px; max-width: 560px; color: #9e9e9e; }
+    .header .skill-cta-row { margin-top: 20px; }
+    /* Below ~900px the scatter's inner tiles reach into the copy's column.
+       The badge already sat above them; the rest of the hero copy joins it,
+       so a tile slides behind the headline as depth instead of colliding
+       with it. Keeps the CTAs clickable at every width, too. */
+    .header .title,
+    .header .subtitle,
+    .header .skill-cta-row { position: relative; z-index: 6; }
+    @media (max-width: 639px) {
+      .header .title { font-size: 30px; line-height: 34px; }
+      /* Tracks `.app`'s narrower gutter at this width. */
+      .header { --app-gutter: 12px; }
+    }
+    @media (min-width: 761px) {
+      /* Clear the orb tile floating above the headline (Figma order:
+         tile, badge, title). */
+      .header { padding-top: 0; }
+      .hero-badge { margin-top: 210px; }
+    }
+    /* Floating preview tiles (Figma 1413-37491): 130px card chrome,
+       108px inner stage, hover lightens + reveals a label pill. */
+    .hero-tile {
+      position: absolute; width: 130px; height: 130px; display: block;
+      border-radius: 24px; background: #181818; text-decoration: none;
+      /* The gallery card's surface, to the value — the tiles sat a shade
+         brighter on the last ring (0.1 against 0.07), which read as a
+         different material at a glance. */
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.07);
+      /* Drag offset lives in vars, not an inline transform, so the hover
+         lift below can compose with a dropped tile's position instead of
+         being shadowed by it. */
+      transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+      /* Magnetic hover (hero-tiles.tsx writes --mx/--my): design.how's
+         primitives lean toward the pointer on `translate`, a property of
+         its own, so it composes with the drag offset and lift above. */
+      translate: var(--mx, 0px) var(--my, 0px);
+      transition:
+        background-color 0.15s ease,
+        transform var(--tile-lift-dur, var(--duration-medium))
+                  var(--tile-lift-ease, cubic-bezier(0.34, 1.85, 0.64, 1)),
+        translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 5;
+    }
+    /* Mid-drag the transform must track the pointer raw — the 350ms bounce
+       above would trail it by a third of a second. */
+    .hero-tile[data-dragging="true"] { transition: background-color 0.15s ease, translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    /* Hover lifts the tile 6px over 350ms on a softened bounce curve, so it
+       overshoots a little and settles. The curve sits between --ease-bounce
+       and --ease-bounce-strong, so it's spelled out rather than tokenised.
+       The three vars are what the dev-only motion tuner writes to (see the
+       bottom of this file); the fallbacks are the shipped values. */
+    .hero-tile:hover,
+    .hero-tile:focus-visible {
+      background: #1c1c1c;
+      transform: translate(
+        var(--drag-x, 0px),
+        calc(var(--drag-y, 0px) - var(--tile-lift-y, 6px))
+      );
+    }
+    /* Invisible margin around each tile: a 130px target scattered in open
+       space is easy to miss, and the label reads better if it opens just
+       before the pointer lands on the art. A transparent pseudo-element
+       still hit-tests, and events on it target the <a>, so this widens both
+       the click target and :hover with no extra markup.
+       The size is set per-breakpoint below — halos must never overlap, or
+       one tile starts swallowing its neighbour's clicks. */
+    .hero-tile::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--tile-safe, 0px));
+      border-radius: calc(24px + var(--tile-safe, 0px));
+    }
+    /* The island wraps the tiles in a real box, so the row goes
+       display:contents at every breakpoint and this takes over both the
+       desktop scatter and the wrapped mobile row. It spans the whole hero on
+       desktop, so it stays transparent to the pointer — only the tiles take
+       input, or it would swallow the CTA clicks behind it. */
+    /* The group's own SVG layers span the whole hero box, so they must stay
+       transparent to the pointer or they swallow the CTA clicks behind them.
+       Only the tiles take input — and they sit under GooeyItem's
+       display:contents span, so this can't be a child combinator. */
+    .hero-tiles-box { pointer-events: none; }
+    .hero-tiles-box .hero-tile { pointer-events: auto; }
+    .hero-tile-stage {
+      position: absolute; inset: 11px; border-radius: 14px; background: #101010;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-tile-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-tile-stage > .vid { position: absolute; inset: 0; }
+    .hero-tile-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-tile-stage::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), inset 0 0 0 1px rgba(191, 192, 203, 0.1);
+      pointer-events: none; z-index: 10;
+    }
+    /* The pill opens like a dropdown from the bottom edge of its tile —
+       the menu-dropdown recipe's scale-from-origin, on hover instead of a
+       click. Centred on the card, so it reads as belonging to the tile
+       rather than hanging off one corner. */
+    .hero-tile-pill {
+      position: absolute; top: calc(100% + 12px); left: 50%;
+      display: inline-flex; align-items: center; gap: 2px; height: 28px;
+      padding: 0 6px 0 12px; border-radius: 24px; background: #2a2a2a;
+      font-size: 12px; font-weight: 500; line-height: 13px; color: #e8e8e8;
+      white-space: nowrap;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.1);
+      /* translateX carries the centring, so it has to ride along in every
+         transform the scale is written into. */
+      transform: translateX(-50%) scale(var(--dropdown-pre-scale));
+      transform-origin: top center;
+      /* Against the tile's magnetic lean, at half strength and on a slower
+         ease, so the label stays put while the tile reaches for the pointer. */
+      translate: calc(var(--mx, 0px) * -0.5) calc(var(--my, 0px) * -0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        transform var(--dropdown-close-dur) var(--dropdown-ease),
+        opacity var(--dropdown-close-dur) var(--dropdown-ease),
+        translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+      will-change: transform, opacity;
+    }
+    .hero-tile-pill svg { width: 16px; height: 16px; display: block; color: #9a9a9a; transform: rotate(-90deg); }
+    .hero-tile:hover .hero-tile-pill,
+    .hero-tile:focus-visible .hero-tile-pill {
+      transform: translateX(-50%) scale(1);
+      opacity: 1;
+      transition:
+        transform var(--dropdown-open-dur) var(--dropdown-ease),
+        opacity var(--dropdown-open-dur) var(--dropdown-ease),
+        translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-tile-pill, .hero-tile { transition: none; translate: none; }
+      .hero-tile:hover, .hero-tile:focus-visible {
+        transform: translate(var(--drag-x, 0px), var(--drag-y, 0px));
+      }
+    }
+    /* Scatter positions around the centered hero copy, held down to 761px;
+       below that the static-row fallback takes over. */
+    /* Offsets are the Figma spacings expressed as a share of the viewport,
+       capped at their design values, so the composition contracts smoothly
+       instead of stepping through breakpoint tiers. Each min() reaches its
+       px cap at 1280px, the width the layout was drawn at. */
+    @media (min-width: 761px) {
+      .hero-tile { --tile-safe: 18px; }
+      .hero-tile--orb   { top: 0;     left: calc(50% - 7px); }
+      .hero-tile--beam  { top: 147px; left: calc(50% - min(481px, 37.6vw)); }
+      .hero-tile--metal { top: 171px; left: calc(50% + min(317px, 24.8vw)); }
+      .hero-tile--gooey { top: 432px; left: calc(50% - min(351px, 27.4vw)); }
+      .hero-tile--image { top: 475px; left: calc(50% + min(90px, 7vw)); }
+    }
+    /* The halo can only widen once the tiles are far enough apart for two
+       of them never to overlap. */
+    @media (min-width: 1161px) {
+      .hero-tile { --tile-safe: 30px; }
+    }
+    /* Mobile hero: the tiles cluster at the top and the copy is pushed to
+       the foot of the viewport, so the headline reads last and the CTAs land
+       in thumb reach. The header becomes a column and the tile box takes
+       order -1 to lead, since it comes last in the DOM (the copy should stay
+       first for reading order and for the no-JS render). */
+    @media (max-width: 760px) {
+      .header {
+        display: flex;
+        flex-direction: column;
+        /* Left-ragged on mobile: centred copy over a full-bleed tile cluster
+           reads as a poster, and the CTAs are easier to hit from one edge. */
+        align-items: flex-start;
+        text-align: left;
+        /* svh, not dvh: dvh tracks Safari's collapsing chrome, so the hero
+           and its tiles would resize mid-scroll. svh is the viewport with
+           the chrome up — the size the page first paints at. */
+        min-height: calc(100svh - var(--nav-h, 68px));
+        padding-top: 24px;
+        padding-bottom: 32px;
+      }
+      /* .title and .subtitle set their own centring in site.css, so the
+         header's text-align alone does not reach them. */
+      .header .title,
+      .header .subtitle { text-align: left; }
+      .header .skill-cta-row { justify-content: flex-start; }
+
+      /* The copy sits 32px from the viewport edge while the tile cluster
+         stays full-bleed. `.app` already contributes a gutter — 24px, or
+         12px below 639px — so the inset is measured from the viewport edge
+         and that gutter subtracted, rather than stacking on top of it.
+         Stretching the text items first means the padding eats into their
+         width instead of widening them past the column. The badge is a pill,
+         so it takes a margin — padding would stretch the chip itself. */
+      .header { --hero-copy-inset: calc(32px - var(--app-gutter, 24px)); }
+      .hero-badge { margin-left: var(--hero-copy-inset); }
+      .header .title,
+      .header .subtitle {
+        align-self: stretch;
+        box-sizing: border-box;
+        padding-left: var(--hero-copy-inset);
+      }
+      .header .skill-cta-row { padding-left: var(--hero-copy-inset); }
+      /* Absorbs the slack, which drops everything below it to the bottom. */
+      .hero-badge { order: 1; margin-top: auto; }
+      .header .title { order: 2; }
+      .header .subtitle { order: 3; }
+      .header .skill-cta-row { order: 4; }
+
+      .hero-tile-pill { display: none; }
+      .hero-tiles-row { display: contents; }
+      /* The tile size follows the viewport height so the whole hero — cluster,
+         copy and CTAs — fits above the fold even with the browser chrome
+         open. 130px is the desktop size; three rows of 130px tiles plus the
+         copy need ~810px, which Safari and Firefox on a phone do not have.
+         The 420px is the space the copy, paddings and nav take; whatever
+         height is left is split across the three tile rows, floored at 84px
+         so the previews stay legible. */
+      .header {
+        --hero-tile: clamp(84px, calc((100svh - 420px) / 3), 130px);
+        --hero-tile-gap: 16px;
+      }
+      .hero-tile {
+        width: var(--hero-tile); height: var(--hero-tile);
+        border-radius: calc(var(--hero-tile) * 24 / 130);
+      }
+      .hero-tile-stage {
+        inset: calc(var(--hero-tile) * 11 / 130);
+        border-radius: calc(var(--hero-tile) * 14 / 130);
+      }
+      .hero-tiles-box {
+        order: -1;
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: calc(var(--hero-tile) * 3 + var(--hero-tile-gap) * 2);
+      }
+      /* A 2-1-2 stagger rather than a row: it reads as a loose cluster while
+         keeping every tile's tap target clear of its neighbours, so the halo
+         goes to zero. */
+      .hero-tile { position: absolute; --tile-safe: 0px; }
+      .hero-tile--beam  { top: 0; left: 12px; }
+      .hero-tile--metal { top: 0; left: calc(100% - 12px - var(--hero-tile)); }
+      .hero-tile--orb   {
+        top: calc(var(--hero-tile) + var(--hero-tile-gap));
+        left: calc(50% - var(--hero-tile) / 2);
+      }
+      .hero-tile--gooey {
+        top: calc((var(--hero-tile) + var(--hero-tile-gap)) * 2);
+        left: 12px;
+      }
+      .hero-tile--image {
+        top: calc((var(--hero-tile) + var(--hero-tile-gap)) * 2);
+        left: calc(100% - 12px - var(--hero-tile));
+      }
+    }
+    @media (min-width: 761px) {
+      .hero-tiles-row { display: contents; }
+      .hero-tiles-box { position: absolute; inset: 0; }
+      .header { min-height: 689px; }
+    }
+
+    /* ── Category filter above the grid, styled as transitions.dev's ──
+       Sits on the card grid's own width so the first pill lines up with
+       the first card. Pills are individual 36px capsules; the active one
+       fills with the pressed grey. */
+    .cards-toolbar {
+      width: 100%;
+      max-width: 1008px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .cards-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .cards-filter {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 48px;
+      background: #fff;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.1),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: rgba(38, 38, 38, 0.8);
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 150ms var(--ease-smooth-out), color 150ms var(--ease-smooth-out);
+    }
+    .cards-filter:hover { background: #f7f7f7; }
+    .cards-filter[data-active="true"] { background: #f1f1f1; color: #080808; }
+    .cards-filter:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    /* Dark: translucent white fills over the page, 4% resting / 14%
+       selected, with a 1px top-lit inset ring. */
+    html[data-theme="dark"] .cards-filter {
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(251, 251, 251, 0.8);
+      box-shadow:
+        0 1px 1px 0 rgba(0, 0, 0, 0.24),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="dark"] .cards-filter:hover { background: rgba(255, 255, 255, 0.08); }
+    html[data-theme="dark"] .cards-filter[data-active="true"] { background: rgba(255, 255, 255, 0.14); color: #fbfbfb; }
+    /* Follows .cards through its breakpoints in site.css. */
+    @media (max-width: 1100px) { .cards-toolbar { max-width: 664px; } }
+    @media (max-width: 740px) { .cards-toolbar { max-width: none; } }
+
+    /* ── Library grid cards (Figma 1413-37519): icon + meta row ── */
+    .lib-card-hit { position: absolute; inset: 0; z-index: 6; border-radius: 24px; }
+    .lib-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Distortion waves' card is a still of the whole sheet, so it fits
+       rather than crops: where the stage is wider than the still (one
+       column on phones) the sides carry on in the still's own #131313. */
+    .lib-card[data-lib="distortion-waves"] .vid { background: #131313; }
+    .lib-card[data-lib="distortion-waves"] .lib-video { object-fit: contain; }
+    /* The two models draw their cards instead of playing a clip (the same
+       illustrations as Voice orbs' demo/thumbs/models.html): Magnetic UI, a
+       still magnet whose field swells out in dotted waves; Voice position,
+       a dotted dial whose beam swings left, front, right, front, the
+       voice's wavefronts running in along it. Each is a 472 × 254 artboard,
+       scaled down with the stage. */
+    .mdl {
+      --mdl-ink: rgba(20, 20, 20, 0.85); --mdl-ink-2: rgba(20, 20, 20, 0.42); --mdl-ink-3: rgba(20, 20, 20, 0.13);
+      --mdl-n: #1c1c1c; --mdl-s: #bdbdbd; --mdl-n-ink: rgba(255, 255, 255, 0.75); --mdl-s-ink: rgba(0, 0, 0, 0.5);
+      --mdl-glow: rgba(0, 0, 0, 0.12); --mdl-device: #e4e4e4;
+      --mdl-scale: 1; --mdl-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+      background: radial-gradient(circle, var(--mdl-ink-3) 0.7px, transparent 1px) 0 0 / 12px 12px;
+    }
+    html[data-theme="dark"] .mdl {
+      --mdl-ink: rgba(237, 237, 237, 0.9); --mdl-ink-2: rgba(237, 237, 237, 0.45); --mdl-ink-3: rgba(237, 237, 237, 0.1);
+      --mdl-n: #ededed; --mdl-s: #3d3d3d; --mdl-n-ink: rgba(17, 17, 17, 0.7); --mdl-s-ink: rgba(255, 255, 255, 0.45);
+      --mdl-glow: rgba(255, 255, 255, 0.14); --mdl-device: #1f1f1f;
+    }
+    .mdl-art { position: absolute; left: 50%; top: 50%; width: 472px; height: 254px; translate: -50% -50%; scale: var(--mdl-scale); }
+    /* At a regular card's 296px stage the artboard shows at 72%; a single
+       column on phones has room for 80%. */
+    .mdl { --mdl-scale: 0.72; }
+    @media (max-width: 740px) { .mdl { --mdl-scale: 0.8; } }
+
+    /* Magnetic UI: the magnet, flat north and south, and its field */
+    .mdl-field { position: absolute; left: 0; top: 0; overflow: visible; }
+    .mdl-field ellipse { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .mdl-stand ellipse { stroke: var(--mdl-ink-3); stroke-width: 1.4; stroke-dasharray: 0 6; animation: mdl-flow 2.4s linear infinite; }
+    .mdl-stand ellipse:nth-child(even) { animation-direction: reverse; }
+    @keyframes mdl-flow { to { stroke-dashoffset: -12; } }
+    .mdl-wave { transform-box: view-box; transform-origin: 0 0; opacity: 0; animation: mdl-swell 5.4s ease-in-out infinite; }
+    .mdl-wave:nth-of-type(2) { animation-delay: -1.8s; }
+    .mdl-wave:nth-of-type(3) { animation-delay: -3.6s; }
+    .mdl-wave ellipse { stroke: var(--mdl-ink); stroke-width: 1.5; stroke-dasharray: 0 6; }
+    @keyframes mdl-swell { 0% { scale: 0.8; opacity: 0; } 45% { opacity: 0.5; } 100% { scale: 1.18; opacity: 0; } }
+    .mdl-bar {
+      position: absolute; left: calc(50% - 25px); top: calc(50% - 9px); width: 50px; height: 18px; border-radius: 9px;
+      background: linear-gradient(90deg, var(--mdl-n) 50%, var(--mdl-s) 50%);
+      box-shadow: 0 0 26px 6px var(--mdl-glow);
+    }
+    .mdl-bar::before, .mdl-bar::after { position: absolute; top: 0; width: 50%; font: 600 9px/18px ui-monospace, "SF Mono", Menlo, monospace; text-align: center; }
+    .mdl-bar::before { content: "N"; left: 0; color: var(--mdl-n-ink); }
+    .mdl-bar::after { content: "S"; right: 0; color: var(--mdl-s-ink); }
+
+    /* Voice position: the dial, its beam and the voice's wavefronts */
+    .mdl-dial { position: absolute; left: 50%; top: 200px; width: 0; height: 0; }
+    .mdl-arc { position: absolute; left: -150px; top: -150px; overflow: visible; }
+    .mdl-track { fill: none; stroke: var(--mdl-ink-3); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 0 7; }
+    .mdl-ticks line { stroke: var(--mdl-ink-2); stroke-width: 1.4; stroke-linecap: round; }
+    .mdl-beam { position: absolute; left: 0; top: 0; width: 0; height: 0; rotate: -62deg; animation: mdl-turn 13.6s infinite; }
+    /* left, front, right, front: each a spring to the side, then a hold */
+    @keyframes mdl-turn {
+      0% { rotate: -62deg; }
+      20% { rotate: -62deg; animation-timing-function: var(--mdl-spring); }
+      29% { rotate: 0deg; }
+      45% { rotate: 0deg; animation-timing-function: var(--mdl-spring); }
+      54% { rotate: 58deg; }
+      70% { rotate: 58deg; animation-timing-function: var(--mdl-spring); }
+      79% { rotate: 0deg; }
+      91% { rotate: 0deg; animation-timing-function: var(--mdl-spring); }
+      100% { rotate: -62deg; }
+    }
+    .mdl-beam::before { /* dots running in along the beam, from the voice to the phone */
+      content: ""; position: absolute; left: -1px; top: -132px; width: 2px; height: 126px;
+      background: radial-gradient(circle, var(--mdl-ink) 0.9px, transparent 1.1px) 0 0 / 2px 7px;
+      -webkit-mask: linear-gradient(to top, rgba(0, 0, 0, 0.15), #000); mask: linear-gradient(to top, rgba(0, 0, 0, 0.15), #000);
+      animation: mdl-run 600ms linear infinite;
+    }
+    @keyframes mdl-run { to { background-position: 0 7px; } }
+    .mdl-beam::after { /* the fix on the arc */
+      content: ""; position: absolute; left: -5px; top: -145px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--mdl-ink); box-shadow: 0 0 12px 3px var(--mdl-glow);
+    }
+    .mdl-waves { position: absolute; left: -40px; top: -185px; rotate: 90deg; scale: 1.35; overflow: visible; }
+    .mdl-waves path { fill: none; stroke: var(--mdl-ink); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 0 4.2; opacity: 0; animation: mdl-wave 1.4s ease-out infinite; }
+    .mdl-waves path:nth-child(2) { animation-delay: 180ms; }
+    .mdl-waves path:nth-child(3) { animation-delay: 360ms; }
+    @keyframes mdl-wave { 0% { opacity: 0; translate: -6px 0; } 35% { opacity: 1; } 100% { opacity: 0; translate: 10px 0; } }
+    .mdl-device { position: absolute; left: -18px; top: -9px; width: 36px; height: 18px; border-radius: 6px; background: var(--mdl-device); box-shadow: inset 0 0 0 1px var(--mdl-ink-3); }
+    .mdl-side { position: absolute; translate: -50% 0; font: 500 8px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.14em; color: var(--mdl-ink-2); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mdl *, .mdl *::before, .mdl *::after { animation: none !important; }
+    }
+    /* 254 leaves 16px between the stage and the icon — the same gap the
+       meta keeps below itself, so the card breathes evenly. */
+    .lib-card .card-stage { height: 254px; }
+    /* A full-width card at 344px tall is mostly stage on a phone; a shorter
+       stage keeps the whole card in view and the video still reads. */
+    @media (max-width: 740px) {
+      .lib-card { height: 290px; min-height: 290px; max-height: 290px; }
+      .lib-card .card-stage { height: 200px; }
+    }
+    .lib-meta {
+      position: absolute; left: 16px; right: 16px; bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .lib-ico { flex: none; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 12px; overflow: hidden; }
+    .lib-ico img { width: 46px; height: 46px; display: block; }
+    /* Magnetic UI's icon is a CSS box with an inline SVG magnet, coloured to
+       match the other cards' baked tiles (#222 with a faint edge). */
+    .lib-ico--tile { background: #222222; box-shadow: inset 0 0 0 0.5px #303030; }
+    .lib-ico--tile svg { display: block; }
+    .lib-meta-text { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+    .lib-name { font-size: 14px; font-weight: 500; line-height: 13px; color: #ededed; }
+    .lib-desc {
+      font-size: 13px; font-weight: 400; line-height: 13px; color: #767676;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      padding-bottom: 2px; margin-bottom: -2px;
+    }
+
+    /* ── Kind words (styling from transitions.dev/pro testimonials) ── */
+    .home-section { width: 100%; max-width: 1008px; margin: 96px auto 0; }
+
+    /* ── Customers (as transitions.dev/pro) ────────────────────────
+       Label + one centred row under the hero. Every logo is a near-black
+       glyph on transparency, sized by height (--logo-h per image) at 60%
+       opacity; dark mode inverts the glyphs to light. Wraps on narrow
+       screens. */
+    /* The hero keeps its 128px of air below; the row then sits 64px above
+       the library cards, so it reads as a coda to the hero rather than a
+       heading for the cards. */
+    .home-customers { width: 100%; max-width: 1008px; margin: -48px auto 64px; }
+    .home-customers-label {
+      margin: 32px 0 24px;
+      font-size: 13px;
+      line-height: 20px;
+      text-align: center;
+      color: #737373;
+      opacity: 0.7;
+    }
+    html[data-theme="light"] .home-customers-label { color: #979797; }
+    .home-customers-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 24px 40px;
+    }
+    .home-customer-logo {
+      height: var(--logo-h, 32px);
+      width: auto;
+      display: block;
+      opacity: 0.55;
+      filter: invert(1);
+    }
+    html[data-theme="light"] .home-customer-logo { filter: none; opacity: 0.6; }
+    /* Six logos on one line, or three and three — never five and a lone
+       one. The break is a zero-height flex line that only exists once the
+       row is too narrow to hold all six. */
+    .home-customers-break { display: none; flex-basis: 100%; height: 0; margin: 0; }
+    @media (max-width: 780px) { .home-customers-break { display: block; } }
+    @media (max-width: 640px) {
+      /* The hero fills the first screen on phones; no pull-up here, so
+         the row starts below the fold. */
+      .home-customers { margin: 24px auto 48px; }
+      .home-customers-row { gap: 18px 28px; }
+      .home-customer-logo { height: calc(var(--logo-h, 32px) * 0.85); }
+    }
+    /* Narrower than this, three logos only fit at a smaller size. */
+    @media (max-width: 380px) {
+      .home-customer-logo { height: calc(var(--logo-h, 32px) * 0.7); }
+    }
+    .home-section-title {
+      text-align: center; font-family: "Saans", var(--font-sans);
+      font-size: 30px; font-weight: 500; letter-spacing: -0.01em;
+      color: var(--text); margin: 0 0 40px;
+    }
+    .pro-quotes {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px; align-items: stretch;
+    }
+    /* Fill and shadow come from the gallery card surface in site.css. */
+    .pro-quote {
+      display: flex; flex-direction: column; gap: 24px; min-width: 0;
+      min-height: 240px; padding: 32px; border-radius: 24px;
+    }
+    /* A quiet X mark in the card's top-right corner, so the quotes read as
+       posts. Linked where the card already links to the author's profile;
+       decorative otherwise. */
+    .pro-quote { position: relative; }
+    .pro-quote-x {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 14px;
+      height: 14px;
+      display: block;
+      color: rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .pro-quote-x svg { width: 100%; height: 100%; display: block; }
+    /* The quote never runs under the mark. */
+    .pro-quote-text { padding-right: 28px; }
+    a.pro-quote-x:hover { color: rgba(255, 255, 255, 0.6); }
+    html[data-theme="light"] .pro-quote-x { color: rgba(0, 0, 0, 0.18); }
+    html[data-theme="light"] a.pro-quote-x:hover { color: rgba(0, 0, 0, 0.55); }
+    .pro-quote-text { margin: 0; flex: 1 1 auto; font-size: 16px; line-height: 24.2px; color: #c9c9c9; overflow-wrap: anywhere; }
+    .pro-quote-author { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .pro-quote-avatar-link { flex: none; display: inline-flex; border-radius: 50px; text-decoration: none; transition: opacity 150ms var(--ease-smooth-out); }
+    .pro-quote-avatar-link:hover { opacity: 0.85; }
+    .pro-quote-avatar {
+      flex: none; width: 36px; height: 36px; border-radius: 50px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.06); color: var(--text-muted);
+      font-size: 13px; font-weight: 500; overflow: hidden;
+    }
+    /* Real photo when one is installed; the initial stays underneath as the
+       fallback, and a missing file drops the img so the initial shows. */
+    .pro-quote-avatar { position: relative; }
+    .pro-quote-avatar-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; border-radius: inherit; display: block;
+    }
+    .pro-quote-id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pro-quote-name { align-self: flex-start; font-size: 13px; line-height: 16px; font-weight: 500; color: #ededed; text-decoration: none; }
+    /* Only the ones that link out are underlined; a plain name is not a link. */
+    /* A name in a byline is not a link inside a sentence: no underline at
+       rest, so it does not compete with the quote. It still appears on
+       hover, so the ones that link out stay discoverable. */
+    a.pro-quote-name { text-decoration: none; text-underline-offset: 2px; transition: text-decoration-color 180ms ease; }
+    a.pro-quote-name:hover { text-decoration: underline; text-decoration-color: currentColor; }
+    .pro-quote-role { font-size: 13px; line-height: 16px; color: #737373; overflow-wrap: anywhere; }
+    @media (max-width: 900px) {
+      .pro-quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pro-quote:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .home-section { margin-top: 64px; }
+      .home-section-title { font-size: 23px; margin-bottom: 28px; }
+      .pro-quotes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .pro-quote { min-height: 0; padding: 24px; gap: 20px; }
+      .pro-quote-text { font-size: 15px; line-height: 23px; }
+      /* One per row, so six quotes turn into six screens of scrolling —
+         the first three carry the section on a phone. */
+      .pro-quote:nth-child(n + 4) { display: none; }
+    }
+
+    /* ── How to use: tall showcase cards under a left-aligned lede.
+       Each step carries a mock of the moment itself (terminal, diff,
+       Studio panel) with the copy at the foot of the card. ── */
+    .howto-head { max-width: 640px; margin-bottom: 40px; }
+    .howto-title {
+      margin: 0;
+      font-family: "Saans", var(--font-sans);
+      font-size: 38px; font-weight: 500; line-height: 1.16;
+      letter-spacing: -0.01em; color: var(--text);
+    }
+    .howto-title-dim { opacity: 0.6; }
+    .howto-lede { margin: 14px 0 0; font-size: 16px; line-height: 24px; color: var(--text-muted); max-width: 46ch; }
+    .howto-steps {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px; align-items: stretch;
+    }
+    /* Fill and shadow come from the gallery card surface in site.css. */
+    .howto-step {
+      display: flex; flex-direction: column; gap: 6px; min-width: 0;
+      padding: 32px; border-radius: 24px;
+    }
+    .howto-step > * { position: relative; z-index: 2; }
+    /* Badge above the title, matching the How to use cards: the halo needs
+       room, so align-items keeps the badge at its own width rather than
+       stretching it across the column. */
+    .howto-step-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .howto-step-num {
+      position: relative;
+      /* Own stacking context, or the halo's z-index -1 sinks behind the card. */
+      isolation: isolate;
+      flex: none; width: 21px; height: 21px; border-radius: 50px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #0071fc;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 11px; line-height: 12px; font-weight: 500;
+    }
+    /* The halo behind the disc (Figma 1418:38284): the same blue at
+       20 percent, reaching past each edge in the design's 3:2 ratio. */
+    .howto-step-num::before {
+      content: "";
+      position: absolute;
+      inset: -5.25px;
+      border-radius: 50px;
+      background: #0071fc;
+      opacity: 0.2;
+      z-index: -1;
+    }
+    .howto-step-title { margin: 0; font-size: 15px; font-weight: 500; line-height: 20px; color: #ededed; }
+    .howto-step-text { margin: 0; font-size: 14px; line-height: 22px; color: var(--text-muted); overflow-wrap: anywhere; }
+    .howto-step-text code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--code-chip-bg);
+      box-shadow: inset 0 0 0 1px var(--code-chip-ring);
+      color: var(--text);
+    }
+    /* Inline links: a 50% underline at rest that reaches full ink on hover, like transitions.dev. */
+    .howto-step-text a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); transition: text-decoration-color 180ms ease; }
+    .howto-step-text a:hover { text-decoration-color: currentColor; }
+    @media (max-width: 900px) {
+      .howto-title { font-size: 30px; }
+      .howto-steps { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .howto-step { padding: 24px; }
+    }
+
+    /* ── FAQ accordion (styling from transitions.dev/pro) ───────── */
+    .faq-list {
+      --acc-expand: 250ms; --acc-collapse: 250ms; --acc-chevron: 250ms;
+      --acc-ease: var(--ease-smooth-out); --faq-border: rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; max-width: 640px; margin: 0 auto;
+    }
+    .t-acc { border-top: 1px solid var(--faq-border); }
+    .faq-list .t-acc:last-child { border-bottom: 1px solid var(--faq-border); }
+    .t-acc-head {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 16px 0; border: 0; background: none; cursor: pointer;
+      font-family: var(--font-sans); font-size: 15px; font-weight: 400; line-height: 22px;
+      color: var(--text); text-align: left; -webkit-tap-highlight-color: transparent;
+    }
+    .t-acc-head:focus-visible { outline: 2px solid var(--icon-color); outline-offset: 2px; border-radius: 6px; }
+    .t-acc-chevron {
+      display: inline-flex; flex-shrink: 0; color: var(--text-muted);
+      transform: scaleY(1); transform-origin: center;
+      transition: transform var(--acc-chevron) var(--acc-ease);
+    }
+    .t-acc-chevron svg { width: 16px; height: 16px; display: block; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .t-acc-chevron path { vector-effect: non-scaling-stroke; }
+    .t-acc[data-open="true"] .t-acc-chevron { transform: scaleY(-1); }
+    .t-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--acc-collapse) var(--acc-ease); }
+    .t-acc[data-open="true"] .t-acc-panel { grid-template-rows: 1fr; transition: grid-template-rows var(--acc-expand) var(--acc-ease); }
+    .t-acc-panel-inner {
+      overflow: hidden; opacity: 0; filter: blur(var(--blur-small));
+      transition: opacity var(--acc-collapse) var(--acc-ease), filter var(--acc-collapse) var(--acc-ease);
+    }
+    .t-acc[data-open="true"] .t-acc-panel-inner {
+      opacity: 1; filter: blur(0);
+      transition: opacity var(--acc-expand) var(--acc-ease), filter var(--acc-expand) var(--acc-ease);
+    }
+    .t-acc-panel-inner p { margin: 0 0 16px; padding-right: 28px; font-size: 14px; line-height: 22px; color: var(--text-muted); }
+    .t-acc-panel-inner code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 18px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--code-chip-bg);
+      box-shadow: inset 0 0 0 1px var(--code-chip-ring);
+      color: var(--text);
+    }
+    /* Inline links: a 50% underline at rest that reaches full ink on hover, like transitions.dev. */
+    .t-acc-panel-inner a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); transition: text-decoration-color 180ms ease; }
+    .t-acc-panel-inner a:hover { text-decoration-color: currentColor; }
+    @media (prefers-reduced-motion: reduce) {
+      .t-acc-panel, .t-acc-panel-inner, .t-acc-chevron, .hero-tile { transition: none !important; }
+    }
+
+    /* Hero CTAs — Figma Button/Small (node 1292:4277): 32px pills,
+       light #e9e9e9 primary, #2a2a2a secondary with the material ring. */
+    .skill-cta-row { gap: 11px; }
+    .skill-cta-row .skill-btn {
+      height: 32px;
+      font-size: 13px;
+      line-height: 13px;
+      font-weight: 500;
+    }
+    /* Figma 1292:4277 Button/Small/Select/Primary/Token: both pills share
+       the body; Browse wears the grey token surface, Get full access the blue.
+       The class is doubled so these outrank site.css's theme-scoped
+       .skill-btn--* rules, which carry an attribute selector. */
+    .skill-cta-row .skill-btn.skill-btn--primary,
+    .skill-cta-row .skill-btn.skill-btn--secondary {
+      padding: 0 12px;
+      border-radius: 24px;
+      color: #ffffff;
+    }
+    .skill-cta-row .skill-btn.skill-btn--primary {
+      background: #2a2a2a;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+        inset 0 0 0 1px rgba(196, 196, 196, 0.1);
+    }
+    .skill-cta-row .skill-btn.skill-btn--primary:hover { background: #323232; }
+    .skill-cta-row .skill-btn.skill-btn--primary:active { background: #262626; }
+    .skill-cta-row .skill-btn.skill-btn--secondary {
+      background: #0071fc;
+      box-shadow:
+        0 1px 3px 0 rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    .skill-cta-row .skill-btn.skill-btn--secondary:hover { background: #1a7dff; }
+    .skill-cta-row .skill-btn.skill-btn--secondary:active { background: #0063e0; }
+
+/* ============================================================ */
+/* Libraries.dev — shared design system (dark-only)             */
+/* Ported from transitions.dev. The site ships with             */
+/* <html data-theme="dark"> hardcoded, so the dark override     */
+/* blocks below always apply.                                   */
+/* ============================================================ */
+:root {
+  color-scheme: light;
+
+  --bg: #fdfdfd;
+  --text: #0d0d0d;
+  --text-muted: #6c6c6c;
+  --text-subtle: #767676;
+  --text-faint: #8f8f8f;
+  --text-footer-name: #4a4a4a;
+
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+  --card-pad-x: 20px;
+
+  --stage-bg: #f9f9f9;
+  --stage-border: rgba(0, 0, 0, 0.04);
+
+  --chip-bg: #f4f4f4;
+  --chip-bg-hover: #f1f1f1;
+  --chip-bg-pressed: #eae9e9;
+
+  --animate-bg: rgba(243, 243, 243, 0.9);
+  --animate-bg-tint: #bfc0cb;
+  --animate-bg-hover: #eae9e9;
+  --animate-text: #17181c;
+
+  --copy-bg: rgba(255, 255, 255, 0.9);
+  --copy-bg-tint: #bfc0cb;
+  --copy-bg-hover: #f1f1f1;
+  --copy-bg-pressed: #eae9e9;
+
+  --surface-bg: #ffffff;
+  --skeleton: #eeeeef;
+  --muted: #5e6073;
+
+  --material-bg: #ffffff;
+  /* Inline code in prose: a chip with its own hairline, so a term like
+     prefers-reduced-motion reads as a key rather than a highlight. */
+  /* Pro accents share the CTA blue (#0071fc): the nav Get Pro pill and the
+     Pro chips are tints and inks of that one hue. */
+  --pro-tint-bg: rgba(0, 113, 252, 0.10);
+  --pro-tint-bg-hover: rgba(0, 113, 252, 0.16);
+  --pro-tint-ink: #0062d6;
+  --code-chip-bg: rgba(0, 0, 0, 0.04);
+  --code-chip-ring: rgba(0, 0, 0, 0.08);
+  --material-shadow:
+    0 4px 42px 0 rgba(0, 0, 0, 0.06),
+    0 2px 6px 0 rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+
+  --icon-color: #0d0d0d;
+  --icon-color-muted: rgba(13, 13, 13, 0.6);
+
+  --label-mono: #5e6073;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* ---- Motion tokens ---------------------------------------- */
+  --duration-stagger:   40ms;
+  --duration-micro:     80ms;
+  --duration-quick:     150ms;
+  --duration-fast:      250ms;
+  --duration-medium:    350ms;
+  --duration-slow:      400ms;
+  --duration-very-slow: 500ms;
+  --ease-smooth-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:        ease-in-out;
+  --ease-out:           ease-out;
+  --ease-linear:        linear;
+  --ease-bounce:        cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  --distance-micro:  4px;
+  --distance-small:  6px;
+  --distance-base:   8px;
+  --distance-medium: 12px;
+  --distance-large:  30px;
+  --scale-large:  0.96;
+  --scale-medium: 0.97;
+  --scale-small:  0.98;
+  --scale-tiny:   0.99;
+  --blur-small:  2px;
+  --blur-medium: 3px;
+  --blur-large:  8px;
+
+  /* Card resize (transitions.dev 01-card-resize). */
+  --resize-dur: 300ms;
+  --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Modal timing (used by the command palette). */
+  --p7-open-dur: var(--duration-fast);
+  --p7-close-dur: var(--duration-quick);
+  --p7-scale: var(--scale-large);
+  --p7-scale-close: var(--scale-large);
+  --p7-ease: var(--ease-smooth-out);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #121212;
+  --text: #ffffff;
+  --text-muted: rgba(202, 202, 202, 0.7);
+  --text-subtle: #767676;
+  --text-faint: #8f8f8f;
+  --text-footer-name: #e9e9e9;
+
+  --card-bg: #181818;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+
+  --stage-bg: #131313;
+  --stage-border: rgba(255, 255, 255, 0.02);
+
+  --chip-bg: rgba(255, 255, 255, 0.07);
+  --chip-bg-hover: rgba(255, 255, 255, 0.1);
+  --chip-bg-pressed: rgba(255, 255, 255, 0.08);
+
+  --animate-bg: rgba(255, 255, 255, 0.04);
+  --animate-bg-tint: transparent;
+  --animate-bg-hover: rgba(255, 255, 255, 0.06);
+  --animate-bg-pressed: rgba(255, 255, 255, 0.08);
+  --animate-text: #e3e3e3;
+  --animate-text-disabled: rgba(227, 227, 227, 0.5);
+
+  --copy-bg: rgba(255, 255, 255, 0.08);
+  --copy-bg-tint: transparent;
+  --copy-bg-hover: rgba(255, 255, 255, 0.10);
+  --copy-bg-pressed: rgba(255, 255, 255, 0.10);
+
+  --surface-bg: #181818;
+  --skeleton: rgba(238, 238, 239, 0.1);
+  --muted: #767676;
+
+  --material-bg: #181818;
+  --pro-tint-bg: rgba(0, 113, 252, 0.18);
+  --pro-tint-bg-hover: rgba(0, 113, 252, 0.26);
+  --pro-tint-ink: #7db4ff;
+  --code-chip-bg: rgba(255, 255, 255, 0.05);
+  --code-chip-ring: rgba(255, 255, 255, 0.09);
+  --material-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.08);
+
+  --icon-color: #ededed;
+  --icon-color-muted: rgba(237, 237, 237, 0.6);
+
+  --label-mono: #5e6073;
+}
+
+/* Shared top-bar tokens */
+:root {
+  --accent: #0073e5; --accent-hover: #0064c8;
+  --accent-soft: rgba(0, 115, 229, 0.09); --accent-soft-hover: rgba(0, 115, 229, 0.15);
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --menu-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.05), 0 4px 42px rgba(0,0,0,0.06);
+  --dropdown-open-dur: 250ms; --dropdown-close-dur: 150ms;
+  --dropdown-pre-scale: 0.97; --dropdown-closing-scale: 0.99;
+  --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Sliding-tab pills, values taken from transitions.dev's detail tabs. */
+  --p16-bar-bg: #f1f1f1; --p16-pill-bg: #ffffff;
+  --p16-text-muted: rgba(15, 15, 15, 0.8); --p16-text-active: #0f0f0f;
+  --p16-dur: 250ms; --p16-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Sliding tabs read the same pair (transitions.dev tabs-sliding). */
+  --tabs-dur: var(--p16-dur); --tabs-ease: var(--p16-ease);
+  --tl-menu-line: #f0f0f0; --nav-line: #eeeeee;
+}
+html[data-theme="dark"] {
+  --accent: #55cfff; --accent-hover: #74d8ff;
+  --accent-soft: rgba(85, 207, 255, 0.12); --accent-soft-hover: rgba(85, 207, 255, 0.2);
+  --menu-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.05), 0 4px 42px rgba(0,0,0,0.24);
+  /* Dark counterparts: the bar recedes, the pill lifts. Same relationship
+     transitions.dev has in light, inverted for this site's one theme. */
+  --p16-bar-bg: rgba(255, 255, 255, 0.05); --p16-pill-bg: #2a2a2a;
+  --p16-text-muted: rgba(237, 237, 237, 0.55); --p16-text-active: #ffffff;
+  --tl-menu-line: #262626; --nav-line: rgba(255, 255, 255, 0.08);
+}
+
+/* Saans — hero title display face. */
+
+
+/* ─── Base resets ─────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100dvh;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Headings balance their lines so a short last line never dangles; body text
+   uses `pretty`, which only guards the orphan without equalising lengths.
+   `balance` is capped at six lines in Chromium, so it is deliberately kept
+   off paragraphs, where it would be silently ignored. */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, figcaption, blockquote { text-wrap: pretty; }
+
+html {
+  /* In-page anchors glide rather than jump. Honoured site-wide; the
+     reduced-motion block below puts the instant jump back. */
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: always;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-gutter: stable;
+}
+
+/* ─── Skip link ───────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.skip-link:focus { top: 16px; }
+
+/* ─── Main container ──────────────────────────────────────── */
+.app {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  width: 100%;
+  /* The gutter as a token, so full-bleed rows (the docs library strip on
+     phones) can cancel it without hardcoding the two widths. */
+  --app-gutter: 24px;
+  padding: 0 var(--app-gutter) 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ─── Icon buttons ────────────────────────────────────────── */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50px;
+  background: var(--chip-bg);
+  color: var(--icon-color);
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.icon-btn:hover { background: var(--chip-bg-hover); }
+.icon-btn:active { background: var(--chip-bg-pressed); }
+.icon-btn:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 2px;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: currentColor;
+  color: var(--icon-color-muted);
+  transition: color 0.15s ease;
+}
+/* Signed-in avatar — the 3-dot "More" button swaps to the user's initial
+   (Figma 1425:38996: #2a2a2a chip, 12px Inter Medium initial, material ring).
+   The dots stay in the DOM; the class just hides them and shows the letter. */
+/* Light: the same raised white control every other light surface here
+   wears (tabs, the active nav row, Copy prompt) - white on the black-6%
+   ring with dark ink - rather than a black disc, which read as a hole
+   in the white top bar. Dark keeps its own block below. */
+.icon-btn--avatar {
+  background: #ffffff;
+  color: #17181c;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.1);
+}
+.icon-btn--avatar:hover { background: #fafafa; }
+.icon-btn--avatar:active { background: #f1f1f1; }
+html[data-theme="dark"] .icon-btn--avatar {
+  background: #2a2a2a;
+  color: #e8e8e8;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.1);
+}
+html[data-theme="dark"] .icon-btn--avatar:hover { background: #323232; }
+html[data-theme="dark"] .icon-btn--avatar:active { background: #262626; }
+.icon-btn--avatar svg { display: none !important; }
+.nav-avatar-initial {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 13px;
+  text-transform: uppercase;
+}
+.icon-btn--avatar .nav-avatar-initial { display: block; }
+
+.icon-btn svg.icon-x {
+  width: 16px;
+  height: 17px;
+}
+.icon-btn:hover svg { color: var(--icon-color); }
+
+
+.icon-btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  width: auto;
+  min-width: 36px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 50px;
+  background: var(--chip-bg);
+  color: var(--icon-color-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon-btn-pill:hover { background: var(--chip-bg-hover); color: var(--icon-color); }
+.icon-btn-pill:active { background: var(--chip-bg-pressed); }
+.icon-btn-pill:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 2px;
+}
+.icon-btn-pill svg {
+  width: auto;
+  height: 16px;
+  max-width: 16px;
+  display: block;
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.icon-btn-pill .pill-label {
+  display: inline-block;
+  color: inherit;
+}
+.icon-btn-pill[data-loading="true"] .pill-label {
+  opacity: 0.5;
+}
+
+/* ─── Site nav ────────────────────────────────────────────── */
+.site-nav {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+}
+.site-nav-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+}
+.site-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  min-width: 0;
+}
+.site-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 35px;
+  padding: 5px 0;
+  text-decoration: none;
+  color: var(--text);
+  flex-shrink: 0;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+.brand:hover { transform: scale(1.02); }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--icon-color);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+/* Libraries scribble mark — natural 22.67×14.67 ratio in the 24px box. */
+.brand-mark svg { width: 22px; height: 15px; display: block; }
+/* Hand-drawn redraw on hover: the scribble erases itself stroke-first
+   and immediately redraws from the start, like a quick pencil pass.
+   One continuous dash slide (period 200 on a 100-length path) does
+   both halves in a single animation. */
+.brand-draw {
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 0;
+}
+.brand:hover .brand-draw { animation: brand-redraw 1.15s ease-in-out; }
+@keyframes brand-redraw {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -200; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand, .brand-mark { transition: none; }
+  .brand:hover { transform: none; }
+  .brand:hover .brand-draw, .footer-brand-logo:hover .brand-draw { animation: none; }
+}
+.brand-word {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-word-dim { color: var(--text-muted); }
+
+.site-nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 50px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Small Pro tag riding the Studio pill — the Studio app's own .st-top-chip
+   at nav scale: same blue wash, ink and raised-surface ring. */
+.nav-pill-pro {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 50px;
+  background: var(--pro-tint-bg);
+  color: var(--pro-tint-ink);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  box-shadow: var(--material-shadow);
+}
+
+/* The Studio pill carries the Pro chip, whose own rounded fill reads as
+   padding — so its right side comes in to 9px against the 14px the text-only pills
+   carry on both sides. */
+.nav-pill:has(.nav-pill-pro) { padding-right: 9px; }
+.nav-pill:hover { color: var(--text); background: rgba(0, 0, 0, 0.03); }
+html[data-theme="dark"] .nav-pill:hover { background: rgba(255, 255, 255, 0.06); }
+.nav-pill--active {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-theme="dark"] .nav-pill--active { background: rgba(255, 255, 255, 0.06); }
+.nav-pill:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 2px;
+}
+
+/* ─── Mobile hamburger ────────────────────────────────────── */
+.nav-burger { display: none; }
+.nav-burger-box {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display: block;
+  color: var(--icon-color-muted);
+  transition: color 0.15s ease;
+}
+.nav-burger:hover .nav-burger-box { color: var(--icon-color); }
+.nav-burger-line {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition:
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+.nav-burger-line--top { top: 5px; }
+.nav-burger-line--bottom { top: 9.5px; }
+.nav-burger[aria-expanded="true"] .nav-burger-line {
+  top: 7.25px;
+  transition:
+    top 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-burger[aria-expanded="true"] .nav-burger-line--top { transform: rotate(45deg); }
+.nav-burger[aria-expanded="true"] .nav-burger-line--bottom { transform: rotate(-45deg); }
+
+/* ─── Mobile menu overlay ─────────────────────────────────── */
+.mobile-menu-backdrop {
+  display: block; /* explicit, so the first-paint guard's display:none is overridden */
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.35s;
+}
+html[data-theme="dark"] .mobile-menu-backdrop {
+  background: rgba(18, 18, 18, 0.9);
+}
+body.menu-open .mobile-menu-backdrop {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+body.menu-closing .mobile-menu-backdrop {
+  opacity: 0;
+  visibility: visible;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 88px 30px calc(40px + env(safe-area-inset-bottom, 0px));
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.4s;
+}
+body.menu-open .mobile-menu,
+body.menu-closing .mobile-menu {
+  visibility: visible;
+  transition: visibility 0s;
+}
+body.menu-open .mobile-menu { pointer-events: auto; }
+.mobile-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.mobile-menu-link {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(3px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-menu-link--2 { transition-delay: 40ms; }
+.mobile-menu-link--3 { transition-delay: 80ms; }
+.mobile-menu-link--4 { transition-delay: 120ms; }
+.mobile-menu-link--5 { transition-delay: 160ms; }
+.mobile-menu-link--6 { transition-delay: 200ms; }
+.mobile-menu-link--7 { transition-delay: 240ms; }
+.mobile-menu-link--pro { color: #0053e3; }
+html[data-theme="dark"] .mobile-menu-link--pro { color: var(--pro-tint-ink); }
+.mobile-menu-link--pro[data-state="account"] { color: var(--text); }
+html[data-theme="dark"] .mobile-menu-link--pro[data-state="account"] { color: var(--text); }
+body.menu-open .mobile-menu-link {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+body.menu-closing .mobile-menu-link {
+  opacity: 0;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.2s ease,
+    transform 0s linear,
+    filter 0s linear;
+  transition-delay: 0s;
+}
+.mobile-menu-cta {
+  margin-top: auto;
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 26px;
+  background: #f5f5f5;
+  color: #17181c;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(3px);
+  transition: background 0.15s ease;
+}
+.mobile-menu-cta:hover { background: #ededed; }
+html[data-theme="dark"] .mobile-menu-cta { background: rgba(255, 255, 255, 0.06); color: #fbfbfb; }
+html[data-theme="dark"] .mobile-menu-cta:hover { background: rgba(255, 255, 255, 0.1); }
+body.menu-open .mobile-menu-cta {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 160ms,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 160ms,
+    filter 0.5s cubic-bezier(0.22, 1, 0.36, 1) 160ms,
+    background 0.15s ease;
+}
+body.menu-closing .mobile-menu-cta {
+  opacity: 0;
+  transform: translateY(0);
+  filter: blur(0);
+  transition: opacity 0.2s ease;
+}
+body.menu-open { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-burger-line,
+  .mobile-menu-backdrop,
+  .mobile-menu,
+  .mobile-menu-link,
+  .mobile-menu-cta {
+    transition: none !important;
+  }
+}
+
+/* ─── Search / Get Pro / 3-dot dropdown ───────────────────── */
+.nav-search {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px; border: 0; border-radius: 50px;
+  background: rgba(0, 0, 0, 0.03); color: #838383;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: background 150ms var(--nav-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-search:hover { background: rgba(0, 0, 0, 0.06); }
+html[data-theme="dark"] .nav-search { background: rgba(255, 255, 255, 0.05); color: #9a9a9a; }
+html[data-theme="dark"] .nav-search:hover { background: rgba(255, 255, 255, 0.09); }
+.nav-search svg { width: 16px; height: 16px; flex: none; }
+.nav-search-label { line-height: 16px; }
+.nav-search-kbd { font-size: 11px; line-height: 16px; color: rgba(131, 131, 131, 0.7); margin-left: 2px; }
+html[data-theme="dark"] .nav-search-kbd { color: rgba(154, 154, 154, 0.7); }
+
+.nav-get-pro {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 16px; border: 0; border-radius: 50px;
+  background: var(--pro-tint-bg); color: var(--pro-tint-ink);
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background 150ms var(--nav-ease); -webkit-tap-highlight-color: transparent;
+}
+.nav-get-pro:hover { background: var(--pro-tint-bg-hover); }
+/* The pill sets its own display, which outranks the UA's [hidden] rule —
+   pro-client.js hides it by attribute once a signed-in user is entitled. */
+.nav-get-pro[hidden] { display: none; }
+.nav-get-pro[data-state="account"] { background: var(--chip-bg); color: var(--text); }
+.nav-get-pro[data-state="account"]:hover { background: var(--chip-bg-hover); }
+html[data-theme="dark"] .nav-get-pro[data-state="account"] { background: var(--chip-bg); color: var(--text); }
+html[data-theme="dark"] .nav-get-pro[data-state="account"]:hover { background: var(--chip-bg-hover); }
+
+.pm-anchor { position: relative; display: inline-flex; }
+.tl-menu {
+  display: block; /* explicit, so the first-paint guard's display:none is overridden */
+  position: absolute; top: calc(100% + 6px); right: 0; width: 240px; box-sizing: border-box;
+  background: #fff; border-radius: 12px; padding: 6px; box-shadow: var(--menu-shadow); z-index: 120;
+}
+html[data-theme="dark"] .tl-menu { background: #202020;
+  box-shadow: var(--menu-shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.03); }
+.t-dropdown {
+  display: block; /* explicit, so the first-paint guard's display:none is overridden */
+  transform-origin: top right; transform: scale(var(--dropdown-pre-scale)); opacity: 0; pointer-events: none;
+  transition: transform var(--dropdown-open-dur) var(--dropdown-ease), opacity var(--dropdown-open-dur) var(--dropdown-ease);
+  will-change: transform, opacity;
+}
+.t-dropdown.is-open { transform: scale(1); opacity: 1; pointer-events: auto; }
+.t-dropdown.is-closing { transform: scale(var(--dropdown-closing-scale)); opacity: 0; pointer-events: none;
+  transition: transform var(--dropdown-close-dur) var(--dropdown-ease), opacity var(--dropdown-close-dur) var(--dropdown-ease); }
+.tl-menu-item { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 8px;
+  border-radius: 8px; font-size: 13px; font-weight: 400; line-height: 16px; color: #1b1b1b; cursor: pointer;
+  text-decoration: none; transition: background 0.1s ease, box-shadow 0.1s ease; }
+.tl-menu-item:hover { background: #f4f4f5; }
+.tl-menu-item:active { background: #ededee; }
+html[data-theme="dark"] .tl-menu-item { color: #fbfbfb; }
+html[data-theme="dark"] .tl-menu-item:hover { background: rgba(255, 255, 255, 0.04); }
+html[data-theme="dark"] .tl-menu-item:active { background: rgba(255, 255, 255, 0.06); }
+.tl-menu-item-label { flex: 1; min-width: 0; display: flex; align-items: center; }
+.tl-menu-trail { display: flex; align-items: center; gap: 4px; flex: none; }
+.tl-menu-value { font-size: 11px; line-height: 14px; color: #8b8b8b; }
+.tl-menu-chevr { display: flex; flex: none; color: #696969; }
+html[data-theme="dark"] .tl-menu-chevr { color: #8b8b8b; }
+.tl-menu-check { display: flex; flex: none; color: #1b1b1b; }
+html[data-theme="dark"] .tl-menu-check { color: #fbfbfb; }
+.tl-menu-chevr svg, .tl-menu-check svg { width: 16px; height: 16px; display: block; }
+.tl-menu-divider { height: 1px; background: var(--tl-menu-line); margin: 6px -6px; }
+
+/* Sub-pages inside the ⋮ menu (transitions.dev page side-by-side, as the
+   Appearance item there): page 1 is the list, page 2 a panel with a back
+   button. The slide's height is set by site.js to the active page's. */
+.tl-menu { overflow: hidden; }
+.tl-set-slide { position: relative; margin-left: -6px; margin-right: -6px; overflow: hidden;
+  --page-slide-dur: 250ms; --page-fade-dur: 250ms; --page-slide-distance: 8px; --page-blur: 3px;
+  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1); --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: height var(--page-slide-dur) var(--page-slide-ease); }
+.tl-set-slide .t-page[data-page-id="1"] { --t-page-from-x: calc(var(--page-slide-distance) * -1); }
+.tl-set-slide .t-page[data-page-id="2"] { --t-page-from-x: var(--page-slide-distance); }
+.tl-set-slide .t-page { position: absolute; top: 0; left: 0; right: 0; box-sizing: border-box;
+  padding-left: 6px; padding-right: 6px; opacity: 0; pointer-events: none;
+  transform: translateX(var(--t-page-from-x, 0px)); filter: blur(var(--page-blur));
+  transition: opacity var(--page-fade-dur) var(--page-fade-ease), transform var(--page-slide-dur) var(--page-slide-ease), filter var(--page-slide-dur) var(--page-slide-ease);
+  will-change: opacity, transform, filter; }
+.tl-set-slide[data-page="1"] .t-page[data-page-id="1"],
+.tl-set-slide[data-page="2"] .t-page[data-page-id="2"] {
+  opacity: 1; transform: translateX(0); filter: blur(0); }
+/* Only an open menu's page takes the pointer: the closed menu is kept in
+   the layout at opacity 0, and an active page that accepted clicks there
+   swallowed whatever sat under it (the Studio panel's Agent tab). */
+.tl-menu.is-open .tl-set-slide[data-page="1"] .t-page[data-page-id="1"],
+.tl-menu.is-open .tl-set-slide[data-page="2"] .t-page[data-page-id="2"] { pointer-events: auto; }
+.tl-set-back { display: flex; align-items: center; gap: 4px; width: 100%; box-sizing: border-box;
+  min-height: 32px; padding: 0 8px 0 4px; border: none; background: transparent; border-radius: 8px;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500; line-height: 16px; color: #1b1b1b;
+  cursor: pointer; text-align: left; transition: background 0.1s ease; }
+.tl-set-back:hover { background: #f4f4f5; }
+html[data-theme="dark"] .tl-set-back { color: #fbfbfb; }
+html[data-theme="dark"] .tl-set-back:hover { background: rgba(255, 255, 255, 0.04); }
+.tl-set-back-ic { display: flex; flex: none; color: #696969; transform: scaleX(-1); }
+.tl-set-back-ic svg { width: 16px; height: 16px; display: block; }
+html[data-theme="dark"] .tl-set-back-ic { color: #8b8b8b; }
+.tl-set-back-title { flex: 1; min-width: 0; }
+
+/* Feedback page: the menu widens for the field (card resize on width; the
+   slide carries the height). Field and button follow the sign-in modal's
+   tokens. */
+.tl-menu.t-dropdown.is-open {
+  transition: transform var(--dropdown-open-dur) var(--dropdown-ease), opacity var(--dropdown-open-dur) var(--dropdown-ease),
+    width var(--resize-dur) var(--resize-ease);
+}
+.tl-menu.is-feedback { width: 320px; }
+.pm-feedback { display: flex; flex-direction: column; gap: 8px; padding: 2px 2px 2px; }
+.pm-feedback-input {
+  width: 100%; box-sizing: border-box; min-height: 130px; padding: 10px 12px; resize: none; display: block;
+  font-family: var(--font-sans); font-size: 13px; line-height: 1.4; color: #0f0f0f;
+  background: #fff; border: 1px solid #dcdcdc; border-radius: 12px; outline: none;
+  transition: border-color 120ms ease;
+}
+/* The optional address: the same field, one line. */
+.pm-feedback-email {
+  width: 100%; box-sizing: border-box; height: 40px; padding: 0 12px; display: block;
+  font-family: var(--font-sans); font-size: 13px; line-height: 1.4; color: #0f0f0f;
+  background: #fff; border: 1px solid #dcdcdc; border-radius: 12px; outline: none;
+  transition: border-color 120ms ease;
+}
+.pm-feedback-input::placeholder, .pm-feedback-email::placeholder { color: #828282; }
+.pm-feedback-input:focus, .pm-feedback-email:focus { border-color: #585858; }
+.pm-feedback-input.is-error, .pm-feedback-input.is-error:focus,
+.pm-feedback-email.is-error, .pm-feedback-email.is-error:focus { border-color: #e23014; }
+html[data-theme="dark"] .pm-feedback-input, html[data-theme="dark"] .pm-feedback-email { background: #151517; color: #f2f2f2; border-color: #3a3a3d; }
+html[data-theme="dark"] .pm-feedback-input:focus, html[data-theme="dark"] .pm-feedback-email:focus { border-color: #a5a5a5; }
+html[data-theme="dark"] .pm-feedback-input.is-error, html[data-theme="dark"] .pm-feedback-email.is-error { border-color: #e23014; }
+.pm-feedback-btn {
+  width: 100%; height: 40px; border: 0; border-radius: 26px; background: #17181c; color: #fff;
+  font-family: var(--font-sans); font-size: 13px; line-height: 13px; font-weight: 500; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), scale 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+.pm-feedback-btn:hover { background: #2a2a2a; }
+.pm-feedback-btn:not([disabled]):active { scale: 0.96; background: #000; }
+.pm-feedback-btn[disabled] { opacity: 0.6; cursor: default; }
+.pm-feedback-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+html[data-theme="dark"] .pm-feedback-btn { background: #f2f2f2; color: #111; }
+html[data-theme="dark"] .pm-feedback-btn:hover { background: #e8e8e8; }
+html[data-theme="dark"] .pm-feedback-btn:not([disabled]):active { background: #d8d8d8; }
+.pm-feedback-note { margin: -2px 0 0; padding: 0 2px; font-size: 13px; line-height: 1.4; color: #4d4d4d; }
+.pm-feedback-note[hidden] { display: none; }
+.pm-feedback-note[data-kind="ok"] { color: #16a34a; }
+.pm-feedback-note[data-kind="err"] { color: #d62b11; }
+.pm-feedback-note a { color: inherit; font-weight: 500; }
+/* Error-state shake (transitions.dev 12) on an empty send. */
+.pm-feedback-input.is-shaking, .pm-feedback-email.is-shaking { animation: pm-shake 280ms linear; }
+@keyframes pm-shake {
+  0% { transform: translateX(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  28.57% { transform: translateX(6px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  57.14% { transform: translateX(-6px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  78.57% { transform: translateX(4px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-menu.t-dropdown.is-open, .tl-set-slide, .tl-set-slide .t-page { transition: none !important; }
+  .pm-feedback-input, .pm-feedback-email { animation: none !important; }
+}
+
+/* ─── Command palette (⌘K) ───────────────────────────────── */
+.cmdk-overlay {
+  position: fixed; inset: 0; z-index: 200; display: flex;
+  justify-content: center; align-items: flex-start; padding: 14vh 16px 16px;
+  background: rgba(15, 15, 15, 0.28);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  opacity: 0; pointer-events: none; transition: opacity 200ms var(--nav-ease);
+}
+html[data-theme="dark"] .cmdk-overlay { background: rgba(0, 0, 0, 0.5); }
+.cmdk-overlay[data-open="true"] { opacity: 1; pointer-events: auto; }
+.cmdk-panel {
+  width: 100%; max-width: 560px; background: #fff; border-radius: 14px;
+  box-shadow: var(--menu-shadow); overflow: hidden;
+  transform-origin: center;
+  transform: scale(var(--p7-scale)); opacity: 0;
+  transition:
+    transform var(--p7-close-dur) var(--p7-ease),
+    opacity   var(--p7-close-dur) var(--p7-ease);
+  will-change: transform, opacity;
+}
+html[data-theme="dark"] .cmdk-panel { background: #202020; }
+.cmdk-overlay[data-open="true"] .cmdk-panel {
+  transform: scale(1); opacity: 1;
+  transition:
+    transform var(--p7-open-dur) var(--p7-ease),
+    opacity   var(--p7-open-dur) var(--p7-ease);
+}
+.cmdk-search { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--nav-line); }
+.cmdk-search svg { width: 18px; height: 18px; flex: none; color: #8b8b8b; }
+.cmdk-input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--text); font-family: var(--font-sans); font-size: 15px; line-height: 22px; }
+.cmdk-input::placeholder { color: #999; }
+.cmdk-esc { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; background: rgba(0,0,0,0.04); color: #999; font-size: 11px; font-weight: 500; }
+html[data-theme="dark"] .cmdk-esc { background: rgba(255, 255, 255, 0.08); color: #8b8b8b; }
+.cmdk-list { max-height: 340px; overflow-y: auto; padding: 6px; }
+.cmdk-group-label { padding: 10px 8px 4px; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: #999; text-transform: uppercase; }
+.cmdk-item { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border: 0; width: 100%; background: none; border-radius: 9px; color: var(--text); font-family: var(--font-sans); font-size: 14px; text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cmdk-item:hover, .cmdk-item[data-active="true"] { background: #f4f4f5; }
+html[data-theme="dark"] .cmdk-item:hover, html[data-theme="dark"] .cmdk-item[data-active="true"] { background: rgba(255,255,255,0.05); }
+.cmdk-item-ic { display: inline-flex; flex: none; color: #8b8b8b; }
+.cmdk-item-ic svg { width: 16px; height: 16px; display: block; }
+.cmdk-item-label { flex: 1; min-width: 0; }
+.cmdk-item-hint { flex: none; color: #999; font-size: 12px; }
+.cmdk-empty { padding: 24px 12px; text-align: center; color: #999; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .t-dropdown, .cmdk-overlay, .cmdk-panel { transition: none !important; }
+}
+
+/* ─── Hero ────────────────────────────────────────────────── */
+.header {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.header-icon-wrap {
+  position: relative;
+  width: 136px;
+  height: 140px;
+  margin-top: -43px;
+  margin-bottom: -27px;
+  overflow: visible;
+}
+
+.header-icon-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 136px;
+  height: 140px;
+  display: block;
+  user-select: none;
+  transform-origin: center;
+  transition:
+    filter 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .header-icon-wrap:hover .header-icon-img {
+    filter: hue-rotate(60deg) saturate(1.6);
+    transform: rotate(8deg) scale(1.06);
+  }
+}
+.header-icon-wrap.is-tapped .header-icon-img {
+  filter: hue-rotate(60deg) saturate(1.6);
+  transform: rotate(8deg) scale(1.06);
+}
+
+.title {
+  margin-top: 8px;
+  font-family: "Saans", var(--font-sans);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 42px;
+  color: var(--text);
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+.subtitle {
+  margin-top: 8px;
+  max-width: 430px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.subtitle-skill {
+  color: var(--text);
+  text-decoration: none;
+}
+.subtitle-skill:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.skill-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.skill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 26px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-btn--primary {
+  background: #17181c;
+  color: #ffffff;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+}
+.skill-btn--primary:hover { background: #2a2a2a; }
+.skill-btn--primary:active { background: #000000; }
+html[data-theme="dark"] .skill-btn--primary {
+  background: #ffffff;
+  color: #0d0d0d;
+}
+html[data-theme="dark"] .skill-btn--primary:hover { background: #e8e8e8; }
+html[data-theme="dark"] .skill-btn--primary:active { background: #d8d8d8; }
+
+.skill-btn--secondary {
+  background: #f5f5f5;
+  color: #17181c;
+}
+.skill-btn--secondary:hover { background: #ececec; }
+.skill-btn--secondary:active { background: #e0e0e0; }
+html[data-theme="dark"] .skill-btn--secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ededed;
+}
+html[data-theme="dark"] .skill-btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+html[data-theme="dark"] .skill-btn--secondary:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+.skill-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: currentColor;
+}
+.skill-btn:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* ─── Cards grid ──────────────────────────────────────────── */
+.cards {
+  width: 100%;
+  max-width: 1008px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-content: center;
+  gap: 24px;
+  align-items: start;
+}
+/* Rows of three: every card a third of the row, libraries and models
+   alike, so the nine libraries and three models fill four rows with nothing
+   left over. The cards drop their fixed 320px so the tracks size them. */
+.cards > .lib-card { width: auto; grid-column: span 2; }
+/* The stage is absolutely placed, so it needs both insets to follow a
+   card that is no longer a fixed width. */
+.cards > .lib-card .card-stage { right: 12px; width: auto; max-width: none; }
+.card[hidden] { display: none; }
+
+/* ─── Card ────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  width: 320px;
+  height: 344px;
+  min-height: 344px;
+  max-height: 344px;
+  border-radius: 24px;
+  background-color: var(--card-bg);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 1px var(--card-border),
+    inset 0 -1px 0 0 var(--card-border);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.card:hover {
+  background-color: color-mix(in srgb, var(--card-bg) 99%, #000 1%);
+}
+
+html[data-theme="dark"] .card {
+  background-color: #181818;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.07);
+}
+/* Hover lifts the fill to #1c1c1c, exactly what the hero tiles do - the
+   0.5% mix it used before was a change no eye could catch. */
+html[data-theme="dark"] .card:hover {
+  background-color: #1c1c1c;
+}
+
+/* The testimonial cards take Figma 1411:37077: a #1a1a1a fill under a
+   single hairline ring with a brighter top edge, and no drop shadow.
+   Fill and shadow only; unlike .card they size themselves and are laid
+   out by their own grid in index.html. */
+.pro-quote,
+/* The accessibility/docs statement cards wear the same quote-card material,
+   so every card family on the site reads as one. */
+html[data-theme="dark"] .docs-card {
+  background-color: #1a1a1a;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.02),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+/* The how-to-use steps wear the gallery card's surface instead, so the
+   two card families on the homepage read as one. Surface only — the
+   steps size themselves from their own grid. */
+.howto-step {
+  background-color: var(--card-bg);
+  box-shadow:
+    var(--card-shadow),
+    inset 0 0 0 1px var(--card-border),
+    inset 0 -1px 0 0 var(--card-border);
+  transition: box-shadow 0.15s ease, background-color 0.2s ease;
+}
+html[data-theme="dark"] .howto-step {
+  background-color: #181818;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.07);
+}
+/* The gallery card's inner panel: its stage sits 12px in on a darker fill
+   behind its own hairline, so the card reads as a panel within a panel.
+   The steps have no stage element, so the panel is drawn directly and the
+   content rides on top of it. */
+.howto-step { position: relative; }
+.howto-step::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 14px;
+  background: var(--stage-bg);
+  box-shadow: inset 0 0 0 1px var(--stage-border);
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .howto-step::before {
+  background: #131313;
+  box-shadow: inset 0 0 0 1px rgba(191, 192, 203, 0.08);
+}
+
+.card-stage {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 296px;
+  max-width: calc(100% - 24px);
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--stage-border);
+  pointer-events: none;
+  z-index: 10;
+}
+
+html[data-theme="dark"] .card-stage {
+  background: #131313;
+}
+/* The hero tile's stage ring, to the value: a white-2% lift under the
+   191/192/203 hairline. A single 8% pass read as no border at all
+   against the video inside. */
+html[data-theme="dark"] .card-stage::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    inset 0 0 0 1px rgba(191, 192, 203, 0.1);
+}
+
+.card-meta {
+  position: absolute;
+  left: var(--card-pad-x);
+  bottom: 20px;
+  width: calc(100% - 2 * var(--card-pad-x) - 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text);
+}
+
+.card-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 13px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 3px;
+  margin-bottom: -3px;
+}
+
+html[data-theme="dark"] .card-title { color: #ededed; }
+html[data-theme="dark"] .card-subtitle { color: #767676; }
+
+.card-copy {
+  position: absolute;
+  right: var(--card-pad-x);
+  bottom: 16px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--copy-bg-tint);
+  background-image: linear-gradient(90deg, var(--copy-bg) 0%, var(--copy-bg) 100%);
+  color: var(--icon-color-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-theme="dark"] .card-copy {
+  background-color: transparent;
+  background-image: none;
+  background: var(--copy-bg);
+}
+
+.card-copy:hover {
+  background-color: var(--copy-bg-tint);
+  background-image: linear-gradient(90deg, var(--copy-bg-hover) 0%, var(--copy-bg-hover) 100%);
+  color: var(--icon-color);
+}
+html[data-theme="dark"] .card-copy:hover {
+  background-image: none;
+  background: var(--copy-bg-hover);
+  color: var(--icon-color);
+}
+
+.card-copy:active {
+  background-color: var(--copy-bg-tint);
+  background-image: linear-gradient(90deg, var(--copy-bg-pressed) 0%, var(--copy-bg-pressed) 100%);
+  color: var(--icon-color);
+}
+html[data-theme="dark"] .card-copy:active {
+  background-image: none;
+  background: var(--copy-bg-pressed);
+  color: var(--icon-color);
+}
+
+.card-copy:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 2px;
+}
+
+.card-copy svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  display: block;
+  transform-origin: center;
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-copy .icon-copy {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+}
+.card-copy .icon-check {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.25);
+  filter: blur(4px);
+  color: currentColor;
+}
+.card-copy[data-copied="true"] .icon-copy {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.25);
+  filter: blur(4px);
+}
+.card-copy[data-copied="true"] .icon-check {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  filter: blur(0);
+}
+
+/* ─── Copy-button tooltip ─────────────────────────────────── */
+.card-copy-tooltip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  box-sizing: border-box;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  /* Opens and closes on a 3px cross blur, not a plain fade. */
+  filter: blur(var(--blur-medium));
+  transition:
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 150ms;
+  background: #ffffff;
+  color: #17181c;
+  box-shadow:
+    0 2px 8px 0 rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .card-copy-tooltip {
+  background: #181818;
+  color: #e3e3e3;
+  box-shadow:
+    0 1px 16px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.08);
+}
+
+@media (hover: hover) {
+  .card-copy:hover .card-copy-tooltip,
+  .card-copy:focus-visible .card-copy-tooltip,
+  .card-copy[data-copied="true"] .card-copy-tooltip {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      filter 150ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      visibility 0s linear 50ms;
+  }
+  .card-copy[data-copied="true"] .card-copy-tooltip {
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear;
+  }
+}
+.card-copy-tooltip .tt-text {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 16px;
+}
+
+.card-copy-tooltip .tt-swap {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 16px;
+  width: var(--tt-w-a, auto);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-copy-tooltip .tt-swap[data-state="copied"] {
+  width: var(--tt-w-b, auto);
+}
+
+.card-copy-tooltip .tt-label {
+  white-space: pre;
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter;
+}
+
+.card-copy-tooltip .tt-a {
+  display: inline-block;
+}
+
+.card-copy-tooltip .tt-b {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.card-copy-tooltip .tt-swap .tt-a { opacity: 1; filter: blur(0); }
+.card-copy-tooltip .tt-swap .tt-b { opacity: 0; filter: blur(2px); }
+.card-copy-tooltip .tt-swap[data-state="copied"] .tt-a {
+  opacity: 0;
+  filter: blur(2px);
+}
+.card-copy-tooltip .tt-swap[data-state="copied"] .tt-b {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Same tooltip on the Studio's snippet copy button. */
+/* ─── Copy-button tooltip ─────────────────────────────────── */
+.code-copy-tooltip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 8px);
+  box-sizing: border-box;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  /* Opens and closes on a 3px cross blur, not a plain fade. */
+  filter: blur(var(--blur-medium));
+  transition:
+    opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 150ms;
+  background: #ffffff;
+  color: #17181c;
+  box-shadow:
+    0 2px 8px 0 rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme="dark"] .code-copy-tooltip {
+  background: #181818;
+  color: #e3e3e3;
+  box-shadow:
+    0 1px 16px 0 rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px rgba(196, 196, 196, 0.08);
+}
+
+@media (hover: hover) {
+  .code-copy:hover .code-copy-tooltip,
+  .code-copy:focus-visible .code-copy-tooltip,
+  .code-copy[data-copied="true"] .code-copy-tooltip {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      filter 150ms cubic-bezier(0.22, 1, 0.36, 1) 50ms,
+      visibility 0s linear 50ms;
+  }
+  .code-copy[data-copied="true"] .code-copy-tooltip {
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear;
+  }
+}
+.code-copy-tooltip .tt-text {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 16px;
+}
+
+.code-copy-tooltip .tt-swap {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 16px;
+  width: var(--tt-w-a, auto);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.code-copy-tooltip .tt-swap[data-state="copied"] {
+  width: var(--tt-w-b, auto);
+}
+
+.code-copy-tooltip .tt-label {
+  white-space: pre;
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, filter;
+}
+
+.code-copy-tooltip .tt-a {
+  display: inline-block;
+}
+
+.code-copy-tooltip .tt-b {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.code-copy-tooltip .tt-swap .tt-a { opacity: 1; filter: blur(0); }
+.code-copy-tooltip .tt-swap .tt-b { opacity: 0; filter: blur(2px); }
+.code-copy-tooltip .tt-swap[data-state="copied"] .tt-a {
+  opacity: 0;
+  filter: blur(2px);
+}
+.code-copy-tooltip .tt-swap[data-state="copied"] .tt-b {
+  opacity: 1;
+  filter: blur(0);
+}
+
+@media (hover: none) {
+  .card-copy[data-copied="true"] .card-copy-tooltip {
+    opacity: 1;
+    visibility: visible;
+    filter: blur(0);
+    transition:
+      opacity 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 150ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear;
+  }
+  .card-copy-tooltip .tt-swap {
+    width: var(--tt-w-b, auto);
+    transition: none;
+  }
+  .card-copy-tooltip .tt-label {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-copy-tooltip,
+  .card-copy-tooltip .tt-swap,
+  .card-copy-tooltip .tt-label {
+    transition: none !important;
+  }
+}
+
+/* ─── Animate button ──────────────────────────────────────── */
+.btn-animate {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 40px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--animate-text);
+  background-color: var(--animate-bg-tint);
+  background-image: linear-gradient(90deg, var(--animate-bg) 0%, var(--animate-bg) 100%);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, filter 0.15s ease;
+  z-index: 5;
+  flex-shrink: 0;
+}
+html[data-theme="dark"] .btn-animate {
+  background-color: transparent;
+  background-image: none;
+  background: var(--animate-bg);
+}
+
+.btn-animate:hover { filter: brightness(0.98); }
+html[data-theme="dark"] .btn-animate:hover {
+  background: var(--animate-bg-hover);
+  filter: none;
+}
+html[data-theme="dark"] .btn-animate:active {
+  background: var(--animate-bg-pressed);
+  filter: none;
+}
+html[data-theme="dark"] .btn-animate:disabled {
+  background: var(--animate-bg);
+  color: var(--animate-text-disabled);
+  cursor: not-allowed;
+}
+html[data-theme="dark"] .btn-animate:disabled:hover {
+  background: var(--animate-bg);
+  color: var(--animate-text-disabled);
+}
+.btn-animate:active { filter: brightness(0.95); }
+.btn-animate:focus-visible {
+  outline: 2px solid var(--animate-text);
+  outline-offset: 2px;
+}
+
+/* ─── Stage helpers ───────────────────────────────────────── */
+.stage-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 56px;
+}
+.stage-inner--no-btn { padding-bottom: 0; }
+
+.sk,
+.skeleton {
+  background: var(--skeleton);
+  border-radius: 4px;
+}
+
+.surface {
+  background: var(--material-bg);
+  border-radius: 12px;
+  box-shadow: var(--material-shadow);
+  overflow: hidden;
+}
+
+/* ─── Footer ──────────────────────────────────────────────── */
+/* Spans the .app column like .site-nav-inner, so its edges line up with
+   the top bar's brand and actions on every page and at every width. */
+.footer {
+  width: 100%;
+  margin: 112px auto 0;
+  padding: 0 0 40px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18.2px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 260px;
+}
+.footer-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.7;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease;
+  transform-origin: center;
+}
+.footer-brand-logo:hover { opacity: 1; transform: scale(1.02); }
+.footer-brand-logo:hover .brand-draw { animation: brand-redraw 1.15s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-brand-logo { transition: opacity 150ms ease; }
+  .footer-brand-logo:hover { transform: none; }
+  .footer-brand-logo:hover .brand-mark { transform: none; }
+}
+.footer-tagline {
+  margin: 0;
+  color: var(--text-muted);
+  /* Evens the two lines instead of dropping "React" alone on the second.
+     Ignored by browsers without it, which just fall back to normal wrapping. */
+  text-wrap: balance;
+}
+.footer-cols {
+  display: flex;
+  gap: 56px;
+}
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* The column labels sit a step under their links — same ink at 70% — so
+   the heading reads as a heading rather than another link. */
+.footer-col-title {
+  margin: 0 0 2px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+}
+.footer-col a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease-smooth-out);
+}
+.footer-col a:hover { color: var(--text); }
+.footer-credit { margin: 0; }
+.footer-muted { color: var(--text-faint); }
+.footer-name {
+  color: var(--text-footer-name);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  transition: color 150ms ease, text-decoration-color 180ms ease;
+  margin-left: 4px;
+}
+.footer-name:hover {
+  color: #0d0d0d;
+  text-decoration-color: currentColor;
+}
+html[data-theme="dark"] .footer-name:hover {
+  color: #ffffff;
+  text-decoration-color: currentColor;
+}
+.footer-byline { display: flex; flex-direction: column; gap: 6px; }
+/* A second, quieter line under the byline: 11px in the faint ink, the
+   linked name only a shade brighter on hover. */
+.footer-thanks { margin: 0; font-size: 11px; line-height: 16px; color: color-mix(in srgb, var(--text-faint) 80%, transparent); }
+.footer-thanks a { color: var(--text-faint); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); transition: text-decoration-color 180ms ease; }
+.footer-thanks a:hover { text-decoration-color: currentColor; }
+@media (max-width: 720px) {
+  .footer-top { flex-direction: column; gap: 32px; }
+  .footer-cols { gap: 40px; flex-wrap: wrap; row-gap: 32px; }
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 664px; }
+  .cards > .lib-card { grid-column: span 1; }
+}
+@media (max-width: 900px) {
+  .nav-search-label, .nav-search-kbd { display: none; }
+  .nav-search { width: 36px; padding: 0; gap: 0; justify-content: center; }
+  .site-nav-right #gh-stars-btn,
+  .site-nav-right a[href*="x.com"] { display: none; }
+  .site-nav-right { gap: 8px; }
+  .cmdk-overlay { padding: 8vh 12px 12px; }
+}
+@media (max-width: 740px) {
+  /* Single column, and the cards run edge to edge of the page gutter — the
+     same width the testimonial cards take — rather than a 320px island. */
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: none; }
+}
+/* Pricing is the fifth pill; below 900px the Get Pro button beside the
+   avatar already leads to the same page, so the pill steps aside and the
+   four that remain keep the spacing tuned below. */
+@media (max-width: 900px) {
+  .nav-pill--pricing { display: none; }
+}
+/* Four nav pills (Libraries, How to use, Skill, Studio) only just fit
+   before the burger takes over at 639px: tighten the pills and the
+   brand-to-pills gap so they clear the buttons on the right. */
+@media (min-width: 640px) and (max-width: 760px) {
+  .site-nav-left { gap: 14px; }
+  .nav-pill { padding: 0 9px; }
+  .nav-pill:has(.nav-pill-pro) { padding-right: 6px; }
+}
+@media (max-width: 639px) {
+  .app { --app-gutter: 12px; padding: 0 var(--app-gutter) 48px; }
+  .site-nav-menu { display: none; }
+  #more-anchor { display: none; }
+  .nav-burger { display: inline-flex; }
+  .nav-get-pro { height: 34px; padding: 0 12px; }
+  .site-nav-right #gh-stars-btn,
+  .site-nav-right a[href*="x.com"] { display: inline-flex; }
+  .cards { grid-template-columns: 1fr; }
+  .card { width: 100%; }
+  .card-stage { right: 12px; width: auto; max-width: none; }
+  .header {
+    height: auto;
+    min-height: 180px;
+    padding-top: 24px;
+    padding-bottom: 72px;
+    justify-content: flex-end;
+  }
+  .title { font-size: 26px; line-height: 32px; }
+  .subtitle { font-size: 15px; line-height: 22px; }
+  .footer { padding: 0 0 24px; }
+}
+@media (max-width: 380px) {
+  .nav-get-pro { padding: 0 10px; font-size: 13px; }
+}
+
+/* ── Video blur-up ─────────────────────────────────────────────
+   A clip's first frame ships two ways: as the <video>'s poster, and as
+   a 20px JPEG inlined in --lqip on this wrapper. The inline one paints
+   with the HTML - before any request lands - blurred and slightly
+   scaled so its edges never show. Once the sharp poster (or the video's
+   own first frame) has decoded, data-ready fades the blur away and the
+   poster sits underneath until the clip plays. */
+.vid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #101010;
+}
+.vid > video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--lqip) center / cover no-repeat;
+  filter: blur(14px);
+  transform: scale(1.08);
+  opacity: 1;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.vid[data-ready]::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .vid::before { transition: none; }
+}
+/* The top bar's Products menu (Libraries, Models, Skill), built on the nav's
+   3-dot menu component (.tl-menu.t-dropdown). Shared by every page; ported
+   from transitions.dev. */
+.nav-products { position: relative; display: inline-flex; }
+.nav-products-btn { display: inline-flex; align-items: center; gap: 2px; border: 0; background: transparent; font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nav-products-btn svg { width: 14px; height: 14px; margin-right: -4px; opacity: 0.7; }
+.tl-menu.nav-products-menu { top: calc(100% + 8px); left: -6px; right: auto; width: 296px; padding: 6px; transform-origin: top left; }
+.nav-products-item { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 52px; padding: 7px 10px; text-decoration: none; }
+.nav-products-name { font-size: 13px; line-height: 16px; font-weight: 500; color: var(--text); }
+.nav-products-hint { font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.nav-products-item[aria-current="page"] { background: var(--chip-bg); }
+.mobile-menu-group { padding: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+/* Mobile menu: the entrance staggers top to bottom (--mm-delay, set by
+   nav-products.js); the close is one quick fade with no delay, the group
+   labels included, so nothing lingers after the backdrop is gone. */
+body.menu-open .mobile-menu-list > li > .mobile-menu-link { transition-delay: var(--mm-delay, 0ms); }
+body.menu-closing .mobile-menu-link, body.menu-closing .mobile-menu-group,
+body.menu-closing .mobile-menu-cta, body.menu-closing .mobile-menu-theme {
+  /* The backdrop's curve, a touch shorter (0.2s against its 0.25s). */
+  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-delay: 0s !important;
+}
+.mobile-menu-group { opacity: 0; transition: opacity 0.2s ease; }
+body.menu-open .mobile-menu-group { opacity: 1; transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+body.menu-closing .mobile-menu-group { opacity: 0; }
+/* Mobile menu: Products expands its links (nav-products.js). */
+.mobile-menu-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; }
+.mobile-menu-chev { width: 18px; height: 18px; color: var(--text-muted); }
+.mobile-menu-sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.mobile-menu-products[data-open="true"] .mobile-menu-sub { grid-template-rows: 1fr; }
+.mobile-menu-sub-list { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px;
+  opacity: 0; filter: blur(2px); transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1), filter 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.mobile-menu-products[data-open="true"] .mobile-menu-sub-list { opacity: 1; filter: blur(0); padding-top: 20px; }
+.mobile-menu-sub-list > li { padding-bottom: 16px; }
+.mobile-menu-sub-list .mobile-menu-sublink { font-size: 17px; color: var(--text-muted); transition-delay: 0ms !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-sub { transition: none; }
+  .mobile-menu-sub-list { filter: none; transition: opacity 150ms linear; }
+}
+/* "New" next to Models, in the Products menu and the mobile menu (the same
+   blue pill as the Pro badge, inline). */
+.nav-new-badge { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 6px; border-radius: 50px;
+  background: rgba(0, 115, 255, 0.06); font: 500 11px/1.4 Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: rgba(0, 83, 227, 0.8);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), inset 0 0 0 1px rgba(0, 101, 208, 0.1), inset 0 -1px 0 0 rgba(0, 0, 0, 0.06), inset 0 0 0 1px rgba(196, 196, 196, 0.1); }
+html[data-theme="dark"] .nav-new-badge { background: rgba(0, 115, 255, 0.16); color: rgba(122, 168, 255, 0.95); }
+.nav-products-name:has(.nav-new-badge) { display: inline-flex; align-items: center; }
+.mobile-menu-link:has(> .nav-new-badge) { display: inline-flex; align-items: center; }
+/* transitions.dev / UI generation: the overlay ui-generation.js draws over an element while it "generates".
+   Tune it with the variables below; everything else reads from them. */
+:root {
+  --gen-line: #9a9a9a;              /* dotted lines: outline, parts, guides */
+  --gen-strong: #6c6c6c;            /* moving dot heads, handles, reticle, lit dots, labels */
+  --gen-ink: rgba(13, 13, 13, 0.32);/* the resting dot field */
+  --gen-surface: #ffffff;           /* fill of the corner handles */
+  --gen-text: #0d0d0d;              /* panel headings */
+  --gen-muted: #8b8b8b;             /* panel copy */
+  --gen-dot: 2.1px;                 /* dot size on the traced lines */
+  --gen-font: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --gen-line: #6f6f6f; --gen-strong: #a3a3a3; --gen-ink: rgba(245, 245, 245, 0.3); --gen-surface: #181818; --gen-text: #f2f2f2; --gen-muted: #8f8f8f; }
+}
+[data-theme="dark"] { --gen-line: #6f6f6f; --gen-strong: #a3a3a3; --gen-ink: rgba(245, 245, 245, 0.3); --gen-surface: #181818; --gen-text: #f2f2f2; --gen-muted: #8f8f8f; }
+
+/* the overlay sits exactly over the element, above the page, and never takes input */
+.t-gen { position: absolute; z-index: 2147483000; pointer-events: none; }
+.t-gen-svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+.t-gen-dot { fill: var(--gen-ink); }
+.t-gen-dot.is-lit { fill: var(--gen-strong); }
+.t-gen-wireframe { stroke-width: var(--gen-dot); }
+.t-gen-wire { fill: none; stroke: var(--gen-line); stroke-linecap: round; stroke-linejoin: round; } /* drawn as round dots */
+.t-gen-guide { fill: none; stroke: var(--gen-line); stroke-width: 1.6; stroke-linecap: round; }
+.t-gen-guide--dashed, .t-gen-guide--scan { stroke-dasharray: 0 5; }
+.t-gen-head { fill: var(--gen-strong); }
+.t-gen-flyer { fill: var(--gen-strong); }
+.t-gen-handle { fill: var(--gen-surface); stroke: var(--gen-strong); stroke-width: 1; }
+.t-gen-reticle { fill: none; stroke: var(--gen-strong); stroke-width: 1.2; stroke-linecap: round; }
+.t-gen-glow-stop { stop-color: var(--gen-line); }
+.t-gen-label { font-family: var(--gen-font); font-size: 9px; fill: var(--gen-line); letter-spacing: 0.02em; }
+.t-gen-label--small { font-size: 7.5px; fill: var(--gen-strong); }
+.t-gen-label--tag { font-size: 7.5px; fill: var(--gen-strong); letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* skeleton-texts: the agent log (left), the motion CSS being written (right), the step line (under) */
+.t-gen-panel { position: absolute; top: 0; font-family: var(--gen-font); font-size: 7.5px; line-height: 11px; color: var(--gen-muted);
+  letter-spacing: 0.03em; white-space: pre; overflow: hidden; opacity: 0; }
+.t-gen-panel--log { text-align: right; }
+.t-gen-panel--below { top: calc(100% + 56px); left: 0; right: 0; text-align: center; }
+.t-gen-panel-head { color: var(--gen-text); letter-spacing: 0.08em; padding-bottom: 4px; margin-bottom: 4px;
+  background: radial-gradient(circle, var(--gen-line) 0.6px, transparent 0.9px) 0 100% / 4px 2px repeat-x; }
+.t-gen-panel-foot { margin-top: 6px; color: var(--gen-text); opacity: 0.6; letter-spacing: 0.08em; }
+.t-gen-panel b { font-weight: inherit; color: var(--gen-text); opacity: 0.75; }
+.t-gen-panel em { font-style: normal; opacity: 0.6; }
+.t-gen-panel .is-comment { color: var(--gen-text); opacity: 0.9; letter-spacing: 0.06em; }
+.t-gen-panel .is-selector { color: var(--gen-text); opacity: 0.75; }
+.t-gen-steps { position: absolute; left: 50%; top: calc(100% + 28px); height: 18px; }
+.t-gen-step { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; opacity: 0;
+  font-family: var(--gen-font); font-size: 11px; line-height: 18px; color: var(--gen-muted); }
+.t-gen-step i { width: 6px; height: 6px; border-radius: 50%; background: var(--gen-line); animation: t-gen-pulse 560ms ease-in-out infinite alternate; }
+.t-gen-step.is-done i { animation: none; }
+@keyframes t-gen-pulse { from { transform: scale(0.6); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .t-gen { display: none; } /* ui-generation.js also skips the drawing and fades the element in instead */
+}
+:root { --font-sans: Arial, Helvetica, sans-serif; --font-mono: "Courier New", monospace; }
+body { font-family: Arial, Helvetica, sans-serif; }
+.preview-note { height: 28px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #262626; color: #eee; font: 11px Arial, sans-serif; }
+.preview-note strong { font-weight: 500; }
+.preview-note span { color: #bbb; }
+.live-orb { display: flex; align-items: center; justify-content: center; gap: 24px; width: 100%; height: 100%; }
+.live-beam { width: 180px; height: 78px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 16px; background: #171717; color: #bcbcbc; font-size: 15px; }
+.preview-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 10000; max-width: min(90vw, 500px); padding: 12px 18px; border-radius: 12px; background: #efefef; color: #171717; font: 13px/1.4 Arial, sans-serif; box-shadow: 0 4px 40px #0008; }
+@media(max-width:600px) { .preview-note span { display: none; } .live-orb { gap: 10px; } }

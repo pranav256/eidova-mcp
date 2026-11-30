@@ -1,0 +1,41 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/94h2ciu-crumple-changelog",
+  "scope": "Six-poster changelog with scrubbing and paper-fragment transition",
+  "interactions": [
+    "Timeline changes update; click, Space or Enter advances.",
+    "Poster breaks into perspective fragments during the change.",
+    "Play cycles updates; Pause, Restart or hidden tab stops autoplay."
+  ],
+  "deviations": [
+    "Crumpling uses CSS 3D paper fragments instead of the original simulated cloth mesh.",
+    "Poster texture and sample update copy are authored locally."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Six-poster changelog with scrubbing and paper-fragment transition",
+    "palette": [
+      "#777",
+      "#fff",
+      "#171717",
+      "#25171e",
+      "#ff3278",
+      "#ffffffc9",
+      "#121212",
+      "#f4f4f4"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "12 explicit font-size rules; samples: 12px, 13px, 10px, 11px."
+    },
+    "composition": "The page contains 1 semantic section and 4 headings; its stylesheet uses grid and flex layout patterns with width constraints 65px, 44px, 700px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, layered shadows, CSS filters, rounded surfaces, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Timeline changes update; click, Space or Enter advances.",
+      "Poster breaks into perspective fragments during the change.",
+      "Play cycles updates; Pause, Restart or hidden tab stops autoplay."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

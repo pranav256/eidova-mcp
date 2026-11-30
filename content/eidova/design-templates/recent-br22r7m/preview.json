@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/br22r7m-mason-personal-site",
+  "sourcePostUrl": "https://x.com/madebymbw/status/2080078485759152276",
+  "creator": "mason",
+  "licenseStatus": "Reference code and photography license not verified; independently authored reconstruction.",
+  "scope": "Browser-framed personal portfolio with now/next/past lists, landscape gallery, selectable thumbnails and online/offline theme switch.",
+  "interactions": [
+    "Availability switch changes site theme and ambient backdrop.",
+    "Thumbnail row and now/next work rows change the featured landscape.",
+    "Switch remains keyboard-operable as a switch control."
+  ],
+  "deviations": [
+    "Gallery landscapes are original CSS gradients, not the source creator's photographs.",
+    "Work names are representative sample portfolio content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Quiet personal site inside a light browser frame over warm outdoor scenery.",
+    "palette": {
+      "paper": "#fbfbf8",
+      "ink": "#171817",
+      "online": "#73a97f",
+      "offline": "#111310",
+      "landscape": "#dac9ba"
+    },
+    "typography": {
+      "body": "Arial; 9–12px",
+      "labels": "Courier New; 8px",
+      "headline": "Compact bold sans-serif."
+    },
+    "layout": "Centered 1200px browser frame; two-column now/next and gallery; concise intro; thumbnail rail.",
+    "signatureArt": "CSS landscape backdrop and color-block gallery scenes stand in for selected outdoor photos.",
+    "motion": "Online/offline switch changes color scheme and backdrop; reduced-motion support.",
+    "responsive": "Timeline lists become a 2-column grid, then gallery moves below; browser chrome and thumb rail remain compact."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "mddgs1k",
+  "reference": "https://recent.design/i/mddgs1k-aave-ghost-pass-page",
+  "scope": "Responsive waitlist pass landing page with original ghost illustration, copyable code, process steps and FAQ.",
+  "interactions": [
+    "Copy code copies the local pass code and confirms success with a live status.",
+    "The responsive navigation opens and closes accessibly.",
+    "FAQ answers use native disclosure controls."
+  ],
+  "deviations": [
+    "The mascot is original inline SVG and is not the reference 3D asset.",
+    "The access code and copy are demonstration content; there is no connection to a real waitlist."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Playful lilac waitlist access pass.",
+    "paletteTokens": "#f7f5ff / #343044 / #716d81 / #8173c8 / #ffffff",
+    "typeAndScale": "Inter/system sans with Georgia ticket display; 55–91px hero, 32px ticket.",
+    "spacingAndLayout": "Two-column copy/ticket, then 3-up steps and 2-col FAQ; ticket centered on mobile.",
+    "signatureArt": "Inline SVG ghost with CSS gradient orbit and ticket treatment.",
+    "responsiveBehavior": "Hero and FAQs stack; responsive navigation collapses.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

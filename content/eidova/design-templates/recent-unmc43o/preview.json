@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/unmc43o-skale-website-footer",
+  "scope": "Full responsive moving-image studio site with oversize Skale wordmark, pixel/halftone hero, three project stories, editorial studio section, and conversion-focused footer.",
+  "interactions": [
+    "Pixel dissolve button reveals and resets a custom CSS/DOM particle field.",
+    "Contact CTA opens a validated local project form with visible confirmation.",
+    "Navigation links move to the matching page sections."
+  ],
+  "deviations": [
+    "Project visuals are original CSS compositions, not client footage or source imagery.",
+    "Contact form stays local and does not send data."
+  ],
+  "creator": "Mark Vassilevskiy",
+  "sourcePostUrl": "https://x.com/MarkKnd/status/2106401042913247273",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "CSS halftone portrait and generated pixel field echo production grids and dissolve into the red plane.",
+    "motion": "96 original DOM pixels reveal on button action; no autoplay; reduced-motion honors system preference.",
+    "typography": {
+      "body": "Arial, sans-serif; 9–10px labels",
+      "secondary": "Georgia, serif; clamp(22px, 3.2vw, 40px)",
+      "display": "Arial, sans-serif; clamp(90px, 16vw, 210px) wordmark"
+    },
+    "palette": {
+      "background": "#f7f7f5",
+      "soft": "#efefec",
+      "red": "#f21e17",
+      "foreground": "#181817",
+      "dark": "#171716"
+    },
+    "visualIdentity": "Graphic moving-image studio identity on warm white, interrupted by a saturated red field and oversized wordmark.",
+    "layout": "5vw page gutter; centered masthead; full-bleed red scene; three-up work grid; horizontal studio statement; full-width red close.",
+    "responsive": "Project tiles stack below 520px; studio statement becomes one column; large type scales with viewport."
+  }
+}

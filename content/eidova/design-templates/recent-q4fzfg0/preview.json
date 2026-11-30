@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "q4fzfg0",
+  "reference": "https://recent.design/i/q4fzfg0-profound-website-redesign",
+  "scope": "Responsive AI marketing platform landing page with product workspace, visibility chart, signal workflow and research index.",
+  "interactions": [
+    "Demo actions open an accessible email dialog; local validation and completion feedback work without network submission.",
+    "The mobile menu opens and closes with a visible state.",
+    "Workspace report panels are composed as a reusable product specimen."
+  ],
+  "deviations": [
+    "The dashboard values and research content are illustrative, not live company data.",
+    "Interface artwork is original HTML/CSS/SVG and does not include reference assets."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Dark evidence-led AI marketing platform.",
+    "paletteTokens": "#08090d / #101217 / #f2f2ed / #92949b / #b4f084",
+    "typeAndScale": "Inter/system sans, Georgia accent; display 48–92px, dashboard values 20–23px, labels 9–13px.",
+    "spacingAndLayout": "Centered hero above 3-pane workspace; 34px wide gutters, 16–20px mobile, 8px card radius.",
+    "signatureArt": "Hand-authored HTML dashboard and SVG chart.",
+    "responsiveBehavior": "Mobile nav and insight panel reflow; dashboard rail hides on phones.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

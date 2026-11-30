@@ -1,0 +1,35 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/8sy6r7f-asmr-portfolio-interactions",
+  "sourcePostUrl": "https://x.com/YousufSoomroDev/status/2085800942633664613",
+  "creator": "Gionatannese",
+  "licenseStatus": "Reference implementation license not verified; independently authored reconstruction.",
+  "scope": "Full responsive visual-design portfolio with centered orbital object studies, project index, and studio introduction.",
+  "interactions": [
+    "Chrome cursor follows pointer over the orbit.",
+    "Pause/resume stops floating tiles.",
+    "Project tiles and index rows open detail dialogs."
+  ],
+  "deviations": [
+    "Artwork is composed from CSS shapes and gradients rather than supplied project imagery.",
+    "Source implementation and interaction timing are not licensed or copied."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Spare art-direction portfolio: quiet ivory canvas, floating object studies and large editorial type.",
+    "palette": {
+      "paper": "#f5f4f1",
+      "ink": "#171716",
+      "muted": "#777671",
+      "chrome": "#c9c9c7"
+    },
+    "typography": {
+      "display": "Georgia; clamp(62px, 10vw, 134px)",
+      "body": "Arial; 10–12px",
+      "labels": "Courier New; 8–9px"
+    },
+    "layout": "5vw outer gutter; asymmetric oversized heading; central 660×480px orbit; full-width index rows.",
+    "signatureArt": "Four framed product studies orbit around a metallic pointer sphere.",
+    "motion": "Tiles float; pointer steers the chrome orb; pause and reduced-motion support.",
+    "responsive": "Orbit expands relative to viewport with tighter card spacing; work index drops its metadata column below 650px."
+  }
+}

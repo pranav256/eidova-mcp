@@ -1,0 +1,35 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/dr1cn19-offline-website-footer",
+  "sourcePostUrl": "https://x.com/alimdesigner_/status/2082449286642737341",
+  "creator": "Alim Joldaspayev",
+  "licenseStatus": "Reference code and 3D scene license not verified; independently authored reconstruction.",
+  "scope": "Full brand site centered on the dusk/night footer scene, retro computer illustration, navigational columns and manifesto sections.",
+  "interactions": [
+    "Day/night toggle changes sky, moon and star field.",
+    "Power button turns the computer screen on/off and updates accessible label and caption.",
+    "Navigation links reach page sections."
+  ],
+  "deviations": [
+    "Computer, hills and star field are original layered CSS; no source 3D assets are included."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Dreamlike dusk-to-night scene with cream Macintosh on a grassy hill and quiet serif brand copy.",
+    "palette": {
+      "day": "#213d79",
+      "evening": "#f3c58d",
+      "night": "#08132e",
+      "grass": "#33432f",
+      "computer": "#efc993"
+    },
+    "typography": {
+      "display": "Georgia; clamp(44px, 7vw, 82px)",
+      "body": "Arial; 10–13px",
+      "labels": "Courier New; 8–9px"
+    },
+    "layout": "Full-width scene under a compact overlay header; four-column footer above foreground computer; manifesto chapter.",
+    "signatureArt": "CSS hill layers, star/moon/sun, and a dimensional retro desktop computer.",
+    "motion": "Day/night state transition and screen power state; reduced-motion disables transitions.",
+    "responsive": "Computer scales and stays central; navigation hides on narrow screens; footer becomes two columns."
+  }
+}

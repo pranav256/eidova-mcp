@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/v4ggrgh-wild-craft-site",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Editorial agency page with oversized typography and animated pixel landscape.",
+  "interactions": [
+    "Pointer movement gives the pixel band subtle response.",
+    "Pause/resume the field.",
+    "Scroll through studio capabilities."
+  ],
+  "deviations": [
+    "Pixel art is generated from original CSS blocks rather than copied source artwork."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Split oversize hero header, central full-bleed pixel-art band, editorial statement, and three capability columns.",
+    "typography": "Very large uppercase sans balanced by micro labels and compact copy.",
+    "spacing": "Grid-like modular top region gives way to a wide central artwork band and generous editorial gutters.",
+    "motion": "Pixel blocks react subtly to pointer; pause control stops the field.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

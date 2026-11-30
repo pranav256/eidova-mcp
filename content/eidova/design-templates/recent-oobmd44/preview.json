@@ -1,0 +1,31 @@
+{
+  "title": "glimm",
+  "interactions": [
+    "Primary action opens a bounded local dialog.",
+    "Range and tint controls update the material preview.",
+    "Responsive layout preserves the hero and cards on mobile."
+  ],
+  "license": "MIT",
+  "designAnalysis": {
+    "motion": "Controls and dialogs provide local interaction; reduced motion is respected.",
+    "responsive": "Two-column hero and three-card grid collapse below 740px.",
+    "palette": {
+      "bg": "#ffffff",
+      "accent": "#63ff77",
+      "panel": "#fbfbfb"
+    },
+    "visualIdentity": "A tiny toolkit for shader-driven transitions, easing and custom palettes.",
+    "spacing": "5vw chrome, 10vw section gutters, 17px card gaps and 84–110px section rhythm.",
+    "typeStack": "Inter, Arial, sans-serif with Courier New metadata and Georgia italic emphasis.",
+    "artTreatment": "Original layered CSS material treatment adapted to the reference direction."
+  },
+  "deviations": [
+    "Original CSS reconstruction; supplied media is not bundled.",
+    "Copy and art are illustrative placeholders."
+  ],
+  "reference": "https://recent.design/i/oobmd44",
+  "scope": "A tiny toolkit for shader-driven transitions, easing and custom palettes.",
+  "status": "reconstructed",
+  "sourcePost": "",
+  "id": "oobmd44"
+}

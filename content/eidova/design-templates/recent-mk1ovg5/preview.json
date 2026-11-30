@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/mk1ovg5-vercel-open-source-page",
+  "originalDestination": "http://vercel.com/oss",
+  "sourcePostUrl": "https://x.com/rauchg/status/2081571905157714199",
+  "creator": "Logan Liffick",
+  "licenseStatus": "Reference implementation license not verified; independently authored reconstruction.",
+  "scope": "Responsive open-source showcase page with dark hero, moving project-name rail, scrollable project shelf, project detail dialogs and editorial close.",
+  "interactions": [
+    "Project name strip animates across the hero.",
+    "Project shelf supports drag, snap scrolling and arrow buttons.",
+    "Project cards open local details."
+  ],
+  "deviations": [
+    "Project marks are plain text; no original logo assets are copied.",
+    "Project descriptions are summary-level examples."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Near-black software showcase with a quiet radial glow and prominent typographic proposition.",
+    "palette": {
+      "background": "#050506",
+      "foreground": "#f5f5f5",
+      "muted": "#88898d",
+      "surface": "#141517"
+    },
+    "typography": {
+      "display": "Arial; clamp(48px, 7.6vw, 92px)",
+      "body": "Arial; 10–14px",
+      "labels": "Courier New; 8–9px"
+    },
+    "layout": "5vw global gutter; framed visual; centered text hero; single horizontal project shelf; two-column editorial close.",
+    "signatureArt": "Text-only framework chips orbiting a shadowed triangular mark; intentionally avoids copied brand logos.",
+    "motion": "Drag/arrow horizontal shelf with scroll snap; reduced-motion-safe transitions.",
+    "responsive": "Project shelf cards adapt to 69vw; heading and about section reflow to single column."
+  }
+}

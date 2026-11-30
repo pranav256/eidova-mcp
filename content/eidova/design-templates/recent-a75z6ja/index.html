@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090d">
+<title>Elsewhere — portal worlds</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="mark" href="#top" aria-label="Elsewhere home"><span class="mark-orb"></span>ELSEWHERE<span class="mark-sub">FIELD STUDIES 01</span></a>
+  <nav aria-label="Main navigation"><a href="#worlds">Worlds</a><a href="#method">Method</a><a href="#about">About</a></nav>
+  <button class="sound" id="scene-reset" type="button">Reset scene</button>
+</header>
+<main id="top">
+  <section class="hero" id="worlds">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="signal"></span> REALITY REFRAMED / EXPERIMENT 01</p>
+      <h1>Step through<br><em>the almost real.</em></h1>
+      <p class="intro">A field guide to places that only exist for a moment. Choose a world, find the portal, and follow the light.</p>
+      <a class="text-link" href="#method">How it works <span aria-hidden="true">↘</span></a>
+    </div>
+    <div class="scene" id="scene" data-world="bedroom" aria-label="An animated portal connecting imagined places">
+      <div class="room">
+        <div class="wall"></div><div class="window"><i></i><i></i></div><div class="frame"></div>
+        <div class="bed"><i class="pillow"></i><i class="cover"></i></div><div class="floor"></div>
+        <div class="portal"><i></i><i></i><b></b></div>
+        <div class="dust dust-a"></div><div class="dust dust-b"></div><div class="dust dust-c"></div>
+      </div>
+      <div class="scene-caption"><span id="scene-index">01 / 04</span><strong id="scene-name">The quiet room</strong><span class="scene-state" id="scene-state" role="status" aria-live="polite">Stable</span></div>
+      <button class="jump" id="jump" type="button"><span aria-hidden="true">↗</span> Jump through</button>
+    </div>
+  </section>
+  <section class="world-picker" aria-labelledby="world-label">
+    <div><p class="eyebrow" id="world-label">Choose a destination</p><p class="picker-note">A new world changes the light, not the way home.</p></div>
+    <div class="world-list" role="group" aria-label="Portal destinations">
+      <button type="button" data-world="bedroom" aria-pressed="true"><span>01</span> Bedroom</button>
+      <button type="button" data-world="neon" aria-pressed="false"><span>02</span> Neon room</button>
+      <button type="button" data-world="temple" aria-pressed="false"><span>03</span> Mountain shrine</button>
+      <button type="button" data-world="palace" aria-pressed="false"><span>04</span> Winter salon</button>
+    </div>
+  </section>
+  <section class="method" id="method">
+    <p class="eyebrow">A portal is a threshold</p><h2>One room. Four ways<br>to see it differently.</h2>
+    <div class="steps"><article><span>01</span><h3>Capture the space</h3><p>Light and depth become a navigable field rather than a flat image.</p></article><article><span>02</span><h3>Open a passage</h3><p>A bright ring marks a change in place. The scene stays grounded around it.</p></article><article><span>03</span><h3>Keep your bearings</h3><p>Every destination has a name, an active state and a clear way back.</p></article></div>
+  </section>
+</main>
+<footer id="about"><span>ELSEWHERE / SPATIAL STUDIES</span><span>Independent CSS scene study · no headset required</span></footer>
+</body>
+</html>

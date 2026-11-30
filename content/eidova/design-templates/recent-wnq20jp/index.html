@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070910">
+  <title>Crestora — built for the long road</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="closing" aria-label="Crestora company and product links">
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Crestora home"><span class="crest">C</span><span>CRESTORA</span></a>
+        <p>Drive further.<br>See the whole road.</p>
+        <button class="contact" type="button" data-dialog="Start a conversation">LET’S TALK <span aria-hidden="true">↗</span></button>
+      </header>
+
+      <div class="scene" aria-hidden="true">
+        <div class="light light-one"></div><div class="light light-two"></div><div class="light light-three"></div>
+        <div class="road"></div>
+        <div class="car"><span class="window"></span><span class="wheel wheel-left"></span><span class="wheel wheel-right"></span><span class="tail-light"></span></div>
+      </div>
+
+      <div class="footer-content">
+        <div class="footer-intro"><span class="eyebrow">BUILT FOR WHAT’S NEXT</span><h1>Keep moving<br><em>forward.</em></h1><button class="newsletter-open" type="button">Join the road ahead <span aria-hidden="true">↗</span></button></div>
+        <nav class="link-column" aria-label="Explore"><h2>Explore</h2><a href="#vehicles" data-dialog="The collection">The collection</a><a href="#craft" data-dialog="Craft & engineering">Craft &amp; engineering</a><a href="#stories" data-dialog="Stories from the road">Stories from the road</a></nav>
+        <nav class="link-column" aria-label="Company"><h2>Company</h2><a href="#about" data-dialog="About Crestora">Our story</a><a href="#careers" data-dialog="Careers">Careers</a><a href="#press" data-dialog="Press room">Press room</a></nav>
+        <nav class="link-column" aria-label="Follow"><h2>Follow along</h2><a href="#instagram" data-dialog="Instagram">Instagram ↗</a><a href="#youtube" data-dialog="YouTube">YouTube ↗</a><a href="#linkedin" data-dialog="LinkedIn">LinkedIn ↗</a></nav>
+      </div>
+      <div class="wordmark" aria-hidden="true">CRESTORA</div>
+      <div class="legal"><span>© 2026 CRESTORA MOTOR COMPANY</span><button type="button" data-dialog="Privacy and terms">PRIVACY &amp; TERMS</button><span>MADE FOR THE OPEN ROAD</span></div>
+    </section>
+  </main>
+  <dialog id="site-dialog"><form method="dialog"><button class="close" aria-label="Close dialog">×</button><span class="eyebrow">CRESTORA</span><h2></h2><p>Every journey starts with a clear view of what matters. Tell us where you want to go and we’ll help you get there.</p><button class="dialog-action">Got it</button></form></dialog>
+  <dialog id="newsletter"><form id="signup-form"><button class="close" type="button" aria-label="Close dialog">×</button><span class="eyebrow">THE CRESTORA JOURNAL</span><h2>Good roads.<br>Good stories.</h2><p>Occasional notes from the road ahead.</p><label for="email">Email address</label><div class="email-row"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><button type="submit">Join ↗</button></div><p class="form-note" aria-live="polite"></p></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

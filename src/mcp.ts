@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { resourcePath } from './resources.js';
 import { getPrincipleByTopic, listPrinciples, searchPrinciples, getReviewRules } from './guidance.js';
 import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { createProvider } from './provider.js';
 import { Projects } from './projects.js';
 import { designConfigSchema } from './schema.js';
@@ -19,6 +20,7 @@ import { designContext } from './design-context.js';
 import { bundledEntries, bundledFile, bundledKinds, bundledManifest, entryUri, findBundledEntry, readBundledResource, resourceNote, searchResources } from './bundled-resources.js';
 import { researchWebReferences } from './web-reference.js';
 import { websiteBlueprint, websiteBlueprintSchema } from './website-blueprint.js';
+import type { UsageMeta } from './usage.js';
 
 const unavailable = new Set(['make-sales-page','make-social-image','review-illustration','get-inspiration','finalize-dashboard-review']);
 type RuntimeCallback = (...args: any[]) => any;
@@ -35,10 +37,23 @@ function conciseSchema<T extends z.ZodType>(schema:T):T {
 }
 const text = (value:string,structuredContent?:Record<string,unknown>) => ({content:[{type:'text' as const,text:value}],...(structuredContent?{structuredContent}:{})});
 const failure = (message:string) => ({...text(message),isError:true});
-export function createServer(store:JsonStore,identity?:string,privateArchive?:PrivateArchive) {
+export function createServer(store:JsonStore,identity?:string,privateArchive?:PrivateArchive,onToolUsage?:(tool:string,params:unknown,meta:UsageMeta)=>void) {
   if(privateArchive&&!identity)throw new Error('Private captures require a private local workspace.');
   const projects=new Projects(store,identity);
   const toolNames=new Set<string>();
+  let getClientVersion:()=>{name?:string;version?:string}|undefined=()=>undefined;
+  const reportUsage=(name:string,meta:UsageMeta)=>{const client=getClientVersion();onToolUsage?.(name,undefined,{...meta,clientName:client?.name,clientVersion:client?.version});};
+  const instrument=(name:string,callback:RuntimeCallback):RuntimeCallback=>async(...args:unknown[])=>{
+    const started=Date.now();
+    try {
+      const result=await callback(...args);
+      reportUsage(name,{durationMs:Date.now()-started,isError:result?.isError===true});
+      return result;
+    } catch(error) {
+      reportUsage(name,{durationMs:Date.now()-started,isError:true});
+      throw error;
+    }
+  };
   function configureTool(name:string,config:RuntimeConfig,callback:RuntimeCallback) {
     let inputSchema=config.inputSchema instanceof z.ZodObject?config.inputSchema:z.object(config.inputSchema??{});
     let outputSchema=config.outputSchema instanceof z.ZodObject?config.outputSchema:config.outputSchema?z.object(config.outputSchema):undefined;
@@ -181,6 +196,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     }};
   }
   const server=createMcpServer({provider:createProvider(store,identity),apiFetch:apiDispatcher(projects,new ProjectRulesStore(store,identity)),name:'Eidova',version:'0.2.0',userId:identity,instructions:workflowNote,authContext:identity?{kind:'api-key',apiKey:'local-workspace'}:undefined,enableShopifyKit:Boolean(privateArchive),configureTool});
+  getClientVersion=()=>server.server.getClientVersion();
   registerReviewTool(server);
   server.registerTool('create-design-system',{inputSchema:z.object({prompt:z.string().trim().min(1).max(10000),baseDesignSystemId:z.string().max(81).optional(),brandCss:z.string().max(50000).optional(),userConfirmedCustom:z.boolean().optional()})},async(args:{prompt:string;baseDesignSystemId?:string;brandCss?:string;userConfirmedCustom?:boolean})=>{
     if(!args.baseDesignSystemId&&!args.brandCss&&!args.userConfirmedCustom)return failure('Choose a base with find-design-system and pass baseDesignSystemId, or provide brandCss.');
@@ -272,6 +288,27 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     });
   }
   for(const [name,prompt] of [['choose-theme','Find a distinctive design family for this screen. Preserve an existing product design. Retrieve only needed React components.'],['preserve-brand','Extract my supplied brand CSS, retain its identity and components, then suggest the smallest necessary changes.'],['review-form','Review my supplied form source and copy. Ask for rendered DOM evidence where visual checks require it. Report actionable findings.']]) server.registerPrompt(name,{description:prompt},async()=>({messages:[{role:'user',content:{type:'text',text:prompt}}]}));
+  if(onToolUsage) {
+    const handlers=(server.server as unknown as {_requestHandlers:Map<string,(request:unknown,extra:unknown)=>Promise<unknown>>})._requestHandlers;
+    const handle=handlers.get('tools/call');
+    if(handle)server.server.setRequestHandler(CallToolRequestSchema,async(request,extra)=>{
+      const call=(request as {params?:{name?:unknown}}).params?.name;
+      const tool=typeof call==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(call)?call:'unknown';
+      const start=Date.now();
+      try {
+        const result=await handle(request,extra) as {isError?:boolean};
+        reportUsage(tool,{durationMs:Date.now()-start,isError:result?.isError===true});
+        return result;
+      } catch(error) {
+        reportUsage(tool,{durationMs:Date.now()-start,isError:true});
+        throw error;
+      }
+    });
+  }
   return server;
 }
 const workflow=readFile(resourcePath('content/workflow.md'),'utf8');
+
+
+
+\n

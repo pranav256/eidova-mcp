@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/s5paozt-designer-portfolio-website",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Chapter-based editorial portfolio with serif type and a metallic abstract orb.",
+  "interactions": [
+    "Scroll through numbered chapters.",
+    "Move pointer to subtly shift the metallic illustration.",
+    "Use chapter navigation for direct jumps."
+  ],
+  "deviations": [
+    "Metallic orb is an original CSS form; source model and animation are not included."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Centered serif thesis and abstract metallic form introduce three spacious numbered chapters.",
+    "typography": "High-contrast editorial serif headline with small sans navigation and chapter labels.",
+    "spacing": "Full-height hero and broad chapter bands separated by fine hairline rules.",
+    "motion": "Metal form responds subtly to pointer position; chapter links navigate the page.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

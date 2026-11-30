@@ -1,0 +1,34 @@
+{
+  "id": "ghuhuwu",
+  "title": "Factory Automation Interface",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/ghuhuwu-factory-automation-interface",
+  "sourcePost": "https://x.com/hugojuteau/status/2091929024566120455",
+  "license": "MIT",
+  "scope": "Complete industrial software landing page with three selectable workflow states, original factory line illustration, platform explanation, metrics and demo request form.",
+  "interactions": [
+    "Connect, Interact and Integrate tabs update the copy, selected state and orange/purple/blue machinery overlay.",
+    "Demo buttons open a validated inquiry dialog.",
+    "All primary content reflows into a mobile stack."
+  ],
+  "deviations": [
+    "Machinery is drawn from original CSS shapes rather than source 3D assets or screenshots.",
+    "Metric figures and supporting platform copy are illustrative placeholders."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Soft ivory industrial interface with precise pill stepper, explanatory copy and a metallic factory line accented in orange, purple or blue.",
+    "palette": {
+      "paper": "#f2f1ed",
+      "ink": "#1b2020",
+      "muted": "#747a79",
+      "orange": "#ee805c",
+      "purple": "#af8cdf",
+      "line": "#d8d8d3"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Courier New technical labels; hero title clamp(34px,4vw,58px).",
+    "spacing": "5vw chrome, 10vw content gutters, 20px panel radius, 30px process columns.",
+    "artTreatment": "Original CSS vessels, pipes, rails and control box recreate a diagrammatic production line.",
+    "motion": "Tabs change live copy and highlight geometry; dialog opens a local demo request; reduced-motion keeps state changes immediate.",
+    "responsive": "Machine panel stacks copy over factory drawing below 760px; process cards and metrics follow one column."
+  }
+}

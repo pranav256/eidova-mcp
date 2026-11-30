@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "0303xu7",
+  "reference": "https://recent.design/i/0303xu7-soundre-website-loader",
+  "scope": "Full studio site with staged image-card intro, skip/replay loader controls, immersive blue hero, selected work list, and studio story.",
+  "interactions": [
+    "Intro runs into the page after a short local sequence; Skip Intro reveals the page immediately.",
+    "Replay Intro restarts the sequence.",
+    "Work links navigate to contact section."
+  ],
+  "deviations": [
+    "The loading cards and organic shapes are original CSS artwork; reference footage is not bundled.",
+    "The loader is local presentation only and performs no asset loading."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Cinematic studio experience that begins with stacked print cards and reveals an atmospheric deep-blue scene with soft organic shapes.",
+    "paletteTokens": "blue #080d4a; secondary #1b2790; foreground #f3f4fa; muted #b7bedf; border white at 16%.",
+    "typeAndScale": "Inter/system sans and Georgia italic; 58–112px display, 8px mono navigation/meta.",
+    "spacingAndLayout": "Full-screen card intro transitions to a large immersive hero, then selected-work list and studio chapter.",
+    "signatureArt": "Original CSS paper cards, grain dots and blurred organic gradient shapes.",
+    "responsiveBehavior": "Loader has explicit skip/replay; responsive hero and project rows; reduced-motion preference skips animated intro.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

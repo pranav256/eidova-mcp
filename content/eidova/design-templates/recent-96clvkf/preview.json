@@ -1,0 +1,42 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/96clvkf-animated-footer-logo",
+  "scope": "The Ascend product footer and interactive oversized wordmark.",
+  "interactions": [
+    "Pointer and keyboard hover illuminate each individual character and reveal its vector points.",
+    "Click a character to toggle its illuminated state.",
+    "Responsive navigation and focus states are included."
+  ],
+  "deviations": [
+    "Independent reconstruction from the supplied screen recording; original source code and typeface are unavailable.",
+    "The animated artwork is a local vector approximation of the recorded font outlines.",
+    "Brand and destination links use public placeholder destinations."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "The Ascend product footer and interactive oversized wordmark.",
+    "palette": [
+      "#777",
+      "#101010",
+      "#d1d1d1",
+      "#fff",
+      "#aaa",
+      "#bfbfbf",
+      "#9cff00",
+      "#737373"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "8 explicit font-size rules; samples: 12px, 11px, clamp(70px,19.9vw,275px), 10px."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses grid and flex layout patterns with width constraints 1280px, 25px, 1030px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains conic gradients, layered shadows, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Pointer and keyboard hover illuminate each individual character and reveal its vector points.",
+      "Click a character to toggle its illuminated state.",
+      "Responsive navigation and focus states are included."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

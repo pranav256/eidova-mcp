@@ -3,7 +3,8 @@ Eidova MCP
 Copyright (c) 2026 Eidova contributors. Licensed under the MIT License.
 
 Bundled resource files under content/eidova are licensed under Apache-2.0 except per-package overrides.
-Original files are unmodified; Eidova adds index.json and discovery adapters.
+Imported originals retain their notices; Eidova also includes independent reconstructions
+and source adaptations identified by each package's preview.json and license files.
 Identical files share storage while retaining their logical paths, hashes and notices.
 See content/eidova/LICENSE and each entry's licensePaths in index.json for
 retained MIT, Apache-2.0, CC-BY-4.0 and font OFL notices and authors. Brand names identify references only;

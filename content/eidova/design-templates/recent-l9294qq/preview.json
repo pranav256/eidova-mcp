@@ -1,0 +1,40 @@
+{
+  "status": "reconstructed",
+  "scope": "An interactive deep-time globe with nine historical eras.",
+  "interactions": [
+    "Scrub the timeline or choose an era to change the globe surface and captions.",
+    "Drag the globe to rotate it, or pause automatic rotation.",
+    "Molten crust, oceans, land, ice and lighting are rendered locally per pixel."
+  ],
+  "deviations": [
+    "Independent reconstruction; procedural geography is illustrative rather than an accurate paleogeographic model.",
+    "The history is condensed to nine eras and the original globe materials are approximated."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "An interactive deep-time globe with nine historical eras.",
+    "palette": [
+      "#333",
+      "#aaa",
+      "#1b1b1b",
+      "#0000000b",
+      "#888",
+      "#444",
+      "#bbb",
+      "#999"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "5 explicit font-size rules; samples: 15px, 12px, 9px, 8px."
+    },
+    "composition": "The page contains 0 semantic sections and 1 heading; its stylesheet uses flex layout patterns with width constraints 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Scrub the timeline or choose an era to change the globe surface and captions.",
+      "Drag the globe to rotate it, or pause automatic rotation.",
+      "Molten crust, oceans, land, ice and lighting are rendered locally per pixel."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

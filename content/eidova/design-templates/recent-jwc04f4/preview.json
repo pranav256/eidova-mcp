@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/jwc04f4-linear-animation-principle",
+  "scope": "Full responsive product-page study with a dark restrained navigation, hand-and-cursor motion scene, written motion principle, adjustable response speed, pause control, and interaction section.",
+  "interactions": [
+    "Pointer motion influences the cursor swarm.",
+    "The range control changes cursor response speed.",
+    "Pause motion stops the hand and swarm animations."
+  ],
+  "deviations": [
+    "The hand is an original inline SVG illustration, not the source site's imagery.",
+    "No Linear code, customer assets, or external libraries are included."
+  ],
+  "creator": "Emil Kowalski",
+  "sourcePostUrl": "https://x.com/emilkowalski/status/2108531407786242389",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "Original inline SVG hand anchors a field of small cursor glyphs on a black stage.",
+    "motion": "Cursor swarm reacts to pointer and speed slider; large hand drifts slowly; pause control and reduced-motion rule are included.",
+    "typography": {
+      "body": "Arial, Helvetica, sans-serif; 13px",
+      "mono": "Courier New, monospace; 9–13px",
+      "display": "Georgia, serif; clamp(54px, 8vw, 104px)"
+    },
+    "palette": {
+      "background": "#07080a",
+      "hand": "#d3d3d4",
+      "muted": "#a3a3a6",
+      "foreground": "#f5f4f2",
+      "line": "#ffffff15"
+    },
+    "visualIdentity": "Near-black, precise product page whose contrast between large slow form and small fast cursors explains the motion principle.",
+    "layout": "8vw hero gutters; centered 1180px motion stage; 1:1 detail split with 10vw gap; controls align to a narrow explanatory column.",
+    "responsive": "Navigation pares back at 760px; stage rebalances below 500px; detail becomes a single column."
+  }
+}

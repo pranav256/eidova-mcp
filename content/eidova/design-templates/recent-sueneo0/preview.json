@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "sueneo0",
+  "reference": "https://recent.design/i/sueneo0-infinite-rolling-paper-strip",
+  "scope": "Interactive portfolio object with a draggable CSS perspective paper ribbon, rotating tape-roll illustration, keyboard movement, speed controls, and work details.",
+  "interactions": [
+    "Drag the canvas or use arrow keys to move the strip.",
+    "Sensitivity buttons adjust drag distance.",
+    "Selecting a printed panel opens its project note."
+  ],
+  "deviations": [
+    "Tape geometry and print panels are original HTML/CSS, not the original Three.js scene or external images.",
+    "Content is illustrative."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Tactile publication archive with a long printed paper strip curving around a three-dimensional roll on a nearly blank stage.",
+    "paletteTokens": "paper #fafaf8; ink #1c1c1a; muted #888; print yellow #f5c92f, dark #171819, orange #e75e30, blue #384ede.",
+    "typeAndScale": "Inter/system copy, Georgia cover lettering, ui-monospace labels; 8px stage metadata and 42–70px lower title.",
+    "spacingAndLayout": "Full viewport art stage, horizontal strip at center and bottom operation/status bar; story and footer follow.",
+    "signatureArt": "Perspective CSS strip, sheet illustrations, roll/cylinder gradients; no Three.js or reference images.",
+    "responsiveBehavior": "Drag/touch and keyboard move the strip; stage clips its artwork without creating page overflow; mobile panels shrink.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

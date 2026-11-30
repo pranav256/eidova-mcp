@@ -1,0 +1,33 @@
+{
+  "id": "7eq5d9w",
+  "title": "Koi Fish Hero",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/7eq5d9w-koi-fish-portfolio-hero",
+  "sourcePost": "https://x.com/thedesignely/status/2092306365142257951",
+  "license": "MIT",
+  "scope": "Full designer portfolio website with blue-water animated hero, original koi illustration, portfolio, services, journal and contact dialog.",
+  "interactions": [
+    "Contact buttons open a validated local project inquiry.",
+    "Koi illustration can be paused by clicking it; the accessible label reflects the state.",
+    "Anchor navigation leads through portfolio sections."
+  ],
+  "deviations": [
+    "Water ripples, fish and project backgrounds are original CSS/SVG art rather than the reference WebGL/video assets.",
+    "Project copy and cards are illustrative; no third-party imagery is bundled."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Vivid blue koi-pond portfolio with glass pill navigation, white sans/italic serif pairing and tactile CTA hierarchy.",
+    "palette": {
+      "deep": "#0a3c8b",
+      "blue": "#176edf",
+      "cyan": "#6dd8f6",
+      "ink": "#121a22",
+      "line": "#ffffff45"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Georgia italic display accents and Courier New metadata; hero clamp(48px,7.2vw,94px).",
+    "spacing": "5vw hero copy, 10vw editorial gutters, 17px card gaps, 84–115px section rhythm.",
+    "artTreatment": "CSS radial ripples, bubbles, and original inline SVG koi illustration create a watery focal scene.",
+    "motion": "Ripple, koi and tail animations can be paused with an accessible button; reduced-motion disables all animation.",
+    "responsive": "Hero art and controls scale for 390px; portfolio and service grids become one column."
+  }
+}

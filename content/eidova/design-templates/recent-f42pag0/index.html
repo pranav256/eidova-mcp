@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laurent — Shape archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Laurent home">laurent<span>.txt</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#archive">archive</a>
+      <a href="#about">about me</a>
+      <button id="theme-toggle" type="button" aria-pressed="false">◐ <span>night</span></button>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">visual archive / 2026</p>
+      <h1 id="intro-title">A small collection<br>of things I saved.</h1>
+      <p class="lede">Screens, textures and tiny ideas gathered into one playful archive. Change the arrangement to see the collection become a shape.</p>
+      <a class="jump" href="#archive">browse the archive <span>↓</span></a>
+    </section>
+    <section id="archive" class="archive" aria-labelledby="archive-title">
+      <div class="archive-topline">
+        <div><p class="eyebrow">saved images / 24</p><h2 id="archive-title">shape mode</h2></div>
+        <p id="mode-description" role="status">A loose grid for browsing the collection.</p>
+      </div>
+      <div class="mode-bar" role="toolbar" aria-label="Arrange saved images">
+        <button class="mode is-active" type="button" data-mode="grid" aria-pressed="true">grid</button>
+        <button class="mode" type="button" data-mode="sphere" aria-pressed="false">sphere</button>
+        <button class="mode" type="button" data-mode="heart" aria-pressed="false">heart</button>
+        <button class="mode" type="button" data-mode="star" aria-pressed="false">star</button>
+        <button class="mode" type="button" data-mode="smile" aria-pressed="false">smile</button>
+      </div>
+      <div class="canvas" id="canvas" tabindex="0" aria-label="Interactive collection of saved image tiles">
+        <div class="canvas-note">select a shape<br>to rearrange</div>
+        <div class="tiles" id="tiles"></div>
+        <span class="canvas-label label-left">24° 02′ N</span>
+        <span class="canvas-label label-right">select / keys 1–5</span>
+      </div>
+      <p class="tip">Tip: use the buttons or press 1–5. Every tile is an independently authored placeholder for this local review preview.</p>
+    </section>
+    <section id="about" class="about">
+      <p class="eyebrow">about this preview</p>
+      <h2>The archive is<br>always moving.</h2>
+      <p>This reconstruction captures the reference's playful image-shape interaction with original HTML, CSS and JavaScript. No upstream code or third-party images are bundled.</p>
+    </section>
+  </main>
+  <footer><span>LAURENT / VISUAL ARCHIVE</span><span>LOCAL PRESENTATION · 2026</span></footer>
+</body>
+</html>

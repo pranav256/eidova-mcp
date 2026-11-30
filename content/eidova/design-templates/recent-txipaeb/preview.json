@@ -1,0 +1,35 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/txipaeb-silicon-mania-website",
+  "sourcePostUrl": "https://x.com/siliconmania/status/2083765632601149453",
+  "creator": "Silicon Mania",
+  "licenseStatus": "Reference implementation license not verified; independently authored reconstruction.",
+  "scope": "Full responsive media-production studio site with editorial hero, concept reel, partner categories, format filters, project details and studio contact.",
+  "interactions": [
+    "Reel play button animates and pauses the composition.",
+    "Format filters show film, conversation or live concepts.",
+    "Concept projects open accessible detail dialogs."
+  ],
+  "deviations": [
+    "Work and partnership labels are illustrative; no actual client or investor claims are made.",
+    "Visual production imagery is composed from CSS shapes."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Clean white technology-media site with understated editorial language and muted green-gray visual stage.",
+    "palette": {
+      "paper": "#fbfbfa",
+      "ink": "#111211",
+      "muted": "#777b77",
+      "accent": "#c5d9d3"
+    },
+    "typography": {
+      "display": "Georgia; clamp(48px, 7vw, 88px)",
+      "body": "Arial; 10–14px",
+      "labels": "Courier New; 8–9px"
+    },
+    "layout": "6–8vw margins; centered hierarchy; landscape feature stage; partner rail; 0.8fr/1.5fr work section.",
+    "signatureArt": "Orbiting metallic media disc over softly graded still-stage, with typographic production labels.",
+    "motion": "Play toggles disc/ellipse motion; reduced-motion disables animation.",
+    "responsive": "Navigation simplifies on mobile; work cards become one column; partner labels wrap naturally."
+  }
+}

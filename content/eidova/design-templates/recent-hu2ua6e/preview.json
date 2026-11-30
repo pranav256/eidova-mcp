@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/hu2ua6e-portfolio-in-flow-state",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "A quiet floating portfolio canvas with draggable project cards and focus/grid modes.",
+  "interactions": [
+    "Switch Focus/Grid views.",
+    "Drag and drop projects to reorder.",
+    "Click a project to update the index; Alt+Arrow keys move focused cards."
+  ],
+  "deviations": [
+    "Original project photography and source layout assets are not included; CSS-generated cards are used."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Rounded white canvas floats over blurred blue-green fields. Compact navigation frames a sparse portfolio canvas; draggable project cards occupy the center.",
+    "typography": "Restrained large sans headline with tiny low-contrast utility labels.",
+    "spacing": "Wide empty intervals and a centered reading column; cards overlap loosely at desktop and become a vertical stack on mobile.",
+    "motion": "Cards drag and reorder; Focus/Grid controls reshape the same project content. Reduced-motion is supported.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "c6deg41",
+  "reference": "https://recent.design/i/c6deg41-liquid-glass-hero-section",
+  "scope": "Responsive cinematic liquid-glass material study with original CSS art, pointer response, adjustable refraction and editorial notes.",
+  "interactions": [
+    "Pointer movement shifts the glass shapes subtly; touch retains a static composition.",
+    "The refraction range changes the material blur and updates its value.",
+    "Motion can be paused and resumed; reset restores the initial material."
+  ],
+  "deviations": [
+    "Glass and atmosphere are CSS gradients, not a WebGL fluid simulation or source footage.",
+    "No third-party image or shader assets are shipped."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Cinematic smoky liquid-glass material study.",
+    "paletteTokens": "#11131a / #101218 / #f5f4f1 / #a2a5ad; cyan-lavender-pink-mint spectrum",
+    "typeAndScale": "Inter/system sans, Georgia italic; 72–160px display, 9–12px annotations.",
+    "spacingAndLayout": "Viewport-height scene, title anchored lower left, two-column controls then linear notes.",
+    "signatureArt": "CSS gradient clouds and refractive glass forms; no shader.",
+    "responsiveBehavior": "At <=700px scene crops/reflows while title and controls remain readable.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

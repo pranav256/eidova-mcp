@@ -1,0 +1,41 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/0l89gp5-shopify-expo-mode",
+  "scope": "Responsive CSS first-person runway for a long-form changelog, with selectable release panels and a linear release-notes continuation.",
+  "interactions": [
+    "Scroll, touch, keyboard arrows, timeline panels and previous/next buttons move through the release sequence.",
+    "A progress indicator and accessible live label track the active section.",
+    "The help control opens a keyboard-dismissible navigation guide."
+  ],
+  "deviations": [
+    "The runway, perspective and release panels are a CSS reconstruction; the original HTML-in-canvas rendering, 3D scene and full-length changelog are not bundled.",
+    "Release titles and copy are representative sample content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Responsive CSS first-person runway for a long-form changelog, with selectable release panels and a linear release-notes continuation.",
+    "palette": [
+      "#d7ff72",
+      "#eaf1ee",
+      "hsl(var(--hue)",
+      "#080b0f",
+      "#b4f435",
+      "#111",
+      "#a0a9a6",
+      "#5a625f"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "21 explicit font-size rules; samples: 18px, 12px, 16px, 14px."
+    },
+    "composition": "The page contains 2 semantic sections and 3 headings; its stylesheet uses grid and flex layout patterns with width constraints 22px, 20px, 450px, 140px, 34px.",
+    "responsive": "Responsive media-query breakpoints: 720px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Scroll, touch, keyboard arrows, timeline panels and previous/next buttons move through the release sequence.",
+      "A progress indicator and accessible live label track the active section.",
+      "The help control opens a keyboard-dismissible navigation guide."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

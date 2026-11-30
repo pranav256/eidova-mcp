@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "wu4fp5s",
+  "reference": "https://recent.design/i/wu4fp5s-tensorlake-brand-website",
+  "scope": "Dark technical API product landing page with interactive document pipeline, feature accordions, responsive navigation and data-ingestion sections.",
+  "interactions": [
+    "Selecting pipeline stages updates the demo output.",
+    "Feature rows expand their explanation.",
+    "The mobile navigation opens and closes."
+  ],
+  "deviations": [
+    "The sample pipeline output and product claims are illustrative.",
+    "Diagram, graphs, and interface are original HTML/CSS/SVG; no live backend is connected."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Technical dark API product page with terminal green.",
+    "paletteTokens": "#0b0d0c / #101412 / #eeefea / #a0a8a0 / #29322c / #86c99b",
+    "typeAndScale": "System sans display/body with monospace labels; 56–94px hero, 8–11px diagram labels.",
+    "spacingAndLayout": "2-column product demo, feature cards below; 7vw desktop gutters.",
+    "signatureArt": "CSS grid plus original HTML document and SVG trendline.",
+    "responsiveBehavior": "At 760px sections stack and nav collapses.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

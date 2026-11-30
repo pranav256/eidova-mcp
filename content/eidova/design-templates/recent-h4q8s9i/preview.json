@@ -1,0 +1,35 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/h4q8s9i-igochi-studio-website",
+  "originalDestination": "http://igochi.studio",
+  "sourcePostUrl": "https://x.com/arushiupmanyu/status/2077767367174799579",
+  "creator": "Arushi Upmanyu",
+  "licenseStatus": "Reference code and imagery license not verified; independently authored reconstruction.",
+  "scope": "Full editorial studio site with drawn logotype, forest frame, selectable artifact collection, field-note dialog and studio introduction.",
+  "interactions": [
+    "Hand-lettered SVG wordmark draws on page load.",
+    "Artifact items reveal a caption and accessible dialog.",
+    "Motion control pauses/resumes the logotype draw."
+  ],
+  "deviations": [
+    "Forest, objects and wordmark are original CSS/SVG illustrations rather than copied studio assets."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Poetic editorial portfolio, white page framed by a quiet layered forest.",
+    "palette": {
+      "forest": "#e7ebe7",
+      "paper": "#ffffff",
+      "ink": "#171a18",
+      "muted": "#7f8580"
+    },
+    "typography": {
+      "display": "Georgia; clamp(48px, 8vw, 92px)",
+      "body": "Arial; 10–13px",
+      "captions": "Courier New; 7–9px"
+    },
+    "layout": "88vw page shell; short top masthead; centered drawn wordmark; loose artifact row; right-aligned caption.",
+    "signatureArt": "SVG brush wordmark and atmospheric CSS forest silhouettes.",
+    "motion": "SVG stroke draws once; explicit pause control; reduced-motion rule shortens animation.",
+    "responsive": "Page becomes 94vw; artifacts wrap; story caption and controls remain within the hero."
+  }
+}

@@ -67,7 +67,7 @@ try {
     assert.match(JSON.stringify(await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'}})),/Linear/);
     assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'})),/Linear/);
     const capabilities=JSON.parse((await client.callTool({name:'get-capabilities',arguments:{}})).content[0].text);
-    assert.equal(capabilities.library.total,783);
+    assert.equal(capabilities.library.total,943);
     assert.equal((await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/plugins/design-systems-airbnb'}})).isError,true);
     assert.equal((await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/skills/unslop/files/SKILL.md'}})).isError,true);
     assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/design-templates/aster-atelier/files/example.html'})),/Aster/);

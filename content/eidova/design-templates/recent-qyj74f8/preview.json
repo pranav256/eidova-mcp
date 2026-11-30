@@ -1,0 +1,31 @@
+{
+  "status": "reconstructed",
+  "scope": "The centered on-Earth-since-1993 personal-site detail.",
+  "interactions": [
+    "The year decodes from binary to scrambled digits and resolves to 1993.",
+    "Tap, hover or keyboard activation replays it; reduced motion shows the final year."
+  ],
+  "deviations": [
+    "Reconstructed from the reference; the surrounding unpublished personal website is not invented."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "The centered on-Earth-since-1993 personal-site detail.",
+    "palette": [
+      "#8c8b94",
+      "#ccc"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "4 explicit font-size rules; samples: 22px, 17px, 19px."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses grid and flex layout patterns with width constraints 145px, 500px, 126px.",
+    "responsive": "Responsive media-query breakpoints: 500px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains flat color surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "The year decodes from binary to scrambled digits and resolves to 1993.",
+      "Tap, hover or keyboard activation replays it; reduced motion shows the final year."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

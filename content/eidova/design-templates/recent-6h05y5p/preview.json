@@ -1,0 +1,45 @@
+{
+  "id": "6h05y5p",
+  "title": "The Design Office",
+  "status": "reconstructed",
+  "original": "Captured original website frames and local assets saved beside this preview; source owner live pages can change.",
+  "interactions": [
+    "Project and catalog navigation",
+    "Logo, digital, physical catalog filters and connected category paths",
+    "Project detail dialogs and original project links",
+    "About and contact panels with email-copy feedback",
+    "Hero artwork advances with scroll; keyboard activation and project/catalog view toggles"
+  ],
+  "deviations": "Rebuilds the saved projects/catalog surfaces and key navigation, filtering and project detail behavior. The captured source only exposes a subset of the 106-item catalog, so nine captured representative items are shown; no generated filler entries were added. The original home-scene lighting animation is approximated with two original saved images and CSS motion.",
+  "assetNote": "Local preview assets are from the supplied original page capture. Check source and license before distributing these reconstructions as reusable themes.",
+  "verification": "Rendered and checked at 1440px and 390px with no horizontal overflow, uncaught page errors or failed local assets. Main interactions exercised in Playwright.",
+  "designAnalysis": {
+    "visualIdentity": "Portfolio website for a brand and software design studio, scrolling through client projects spanning identity, web, and app work with a restrained white layout.",
+    "palette": [
+      "#fff",
+      "#151515",
+      "#aaa",
+      "#f7f7f5",
+      "#ffffffda",
+      "#191919"
+    ],
+    "typography": {
+      "families": [
+        "Montreal"
+      ],
+      "scale": "12 explicit font-size rules; samples: 14px, clamp(23px,3.5vw,44px), clamp(24px,5vw,42px), 13px."
+    },
+    "composition": "The page contains 3 semantic sections and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 38px, 18px, 800px, 700px, 660px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 0 keyframe animation rule(s) are present. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Project and catalog navigation",
+      "Logo, digital, physical catalog filters and connected category paths",
+      "Project detail dialogs and original project links",
+      "About and contact panels with email-copy feedback",
+      "Hero artwork advances with scroll; keyboard activation and project/catalog view toggles"
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

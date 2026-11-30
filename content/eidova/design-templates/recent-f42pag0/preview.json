@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "sourceId": "f42pag0",
+  "reference": "https://recent.design/i/f42pag0-personal-portfolio-website",
+  "state": "light interactive shape archive",
+  "changes": [
+    "Rebuilt the portfolio's collage-like archive as an independently authored collection of visual tiles with grid, sphere, heart, star and smile arrangements.",
+    "Added explicit keyboard and touch-friendly mode buttons, responsive reflow, reduced-motion support and a light/night presentation toggle.",
+    "The tiles are CSS-authored placeholders so the interaction can be reviewed without redistributing upstream screenshots or code."
+  ],
+  "rights": "Independent local reconstruction only. No upstream code or assets included. The original recording informed composition and interaction only; image rights are not asserted.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "grid/sphere/heart/star/smile arrangement buttons",
+      "1–5 keyboard shortcuts",
+      "light/night toggle",
+      "responsive tile layout"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A personal website featuring an interactive gallery where saved screenshots and images reorganize into shapes like spheres, hearts, stars, and smiley faces in different view modes.",
+    "palette": [
+      "#f1f1ef",
+      "#151619",
+      "#343539",
+      "#666",
+      "#777",
+      "#17181b",
+      "#727479",
+      "#d7d7d4"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "14 explicit font-size rules; samples: 17px, 11px, clamp(54px,8vw,112px), 16px."
+    },
+    "composition": "The page contains 3 semantic sections and 3 headings; its stylesheet uses grid and flex layout patterns with width constraints 280px, 1170px, 760px, 430px, 410px.",
+    "responsive": "Responsive media-query breakpoints: 650px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

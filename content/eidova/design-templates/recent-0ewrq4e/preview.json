@@ -1,0 +1,38 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/0ewrq4e-krea-agent",
+  "scope": "Responsive dark creative-agent landing page with star field, CSS gravity vortex, responsive prompt composer, model controls, prompt suggestions, local result state, and editorial sections.",
+  "interactions": [
+    "Example cards and suggestion dialog fill the prompt field.",
+    "Mode and quality controls are selectable.",
+    "Submit displays a clearly labeled local concept preview and never sends the prompt to an AI service.",
+    "Edit prompt returns focus to the composer."
+  ],
+  "deviations": [
+    "The original shader is represented by layered CSS gradients and animated light trails.",
+    "No AI model, image generation, upload service, or remote prompt call is connected."
+  ],
+  "creator": "Krea",
+  "sourcePostUrl": "https://x.com/soulegit/status/2099853355946246549",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "CSS star field and layered elliptical conic gradients create a gravity-vortex rim around the prompt composer.",
+    "motion": "Stars remain static; vortex is CSS-only; prompt examples and local preview have explicit start/end states; reduced motion disables transitions.",
+    "typography": {
+      "body": "Arial, sans-serif; 12–14px",
+      "labels": "Courier New, monospace; 9px",
+      "display": "Arial, Helvetica, sans-serif; clamp(62px, 10vw, 118px)"
+    },
+    "palette": {
+      "foreground": "#f4f4f5",
+      "line": "#ffffff24",
+      "muted": "#92949b",
+      "background": "#030405",
+      "surface": "#111318",
+      "accent": "#d5d9ff"
+    },
+    "visualIdentity": "Cinematic dark creative tool with a star field, clear central headline and glowing prompt surface.",
+    "layout": "5vw header; centered hero; composer capped at 860px; three-card prompt grid; two-column about block.",
+    "responsive": "Composer controls reflow into two compact rows below 500px; examples stack; about becomes one column."
+  }
+}

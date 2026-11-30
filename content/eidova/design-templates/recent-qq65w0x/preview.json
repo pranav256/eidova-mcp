@@ -1,0 +1,41 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/qq65w0x-sedrus-footer-paper-airplanes",
+  "scope": "Responsive Sedrus-style footer with interactive paper desk",
+  "interactions": [
+    "Hover or activate the desk pill to reveal layered stationery and a gliding paper plane.",
+    "Escape or pointer leave closes the desk.",
+    "Navigation opens keyboard-dismissible local detail dialogs."
+  ],
+  "deviations": [
+    "Desk uses original CSS geometry instead of the unavailable original 3D mesh.",
+    "Contours, stationery and embossed wordmark are recreated in CSS."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Responsive Sedrus-style footer with interactive paper desk",
+    "palette": [
+      "#6f685d",
+      "#f0ede4",
+      "#332b25",
+      "#9d4b31",
+      "#fff",
+      "#e9e1d0",
+      "#9f513b",
+      "#c5c0b2"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "8 explicit font-size rules; samples: 32px, 11px, 13px, .65em."
+    },
+    "composition": "The page contains 4 semantic sections and 4 headings; its stylesheet uses grid and flex layout patterns with width constraints 170px, 1000px, 130px, 150px, 175px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Hover or activate the desk pill to reveal layered stationery and a gliding paper plane.",
+      "Escape or pointer leave closes the desk.",
+      "Navigation opens keyboard-dismissible local detail dialogs."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

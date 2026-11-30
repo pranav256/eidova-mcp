@@ -1,0 +1,32 @@
+{
+  "id": "yr4qskh",
+  "title": "Jesper Landberg Portfolio",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/yr4qskh-jesper-landberg-portfolio",
+  "sourcePost": "https://x.com/jesper_alpacka/status/2092592884071485651",
+  "license": "MIT",
+  "scope": "Dark portfolio site with perspective project-card carousel, project detail dialogs, profile panel and index list.",
+  "interactions": [
+    "Previous/next buttons and arrow keys rotate the focused card.",
+    "Cards and project index rows open named detail dialogs.",
+    "Featured/full index controls move to the work index."
+  ],
+  "deviations": [
+    "Perspective and project art use original CSS panels rather than WebGL imagery.",
+    "All project names and case-study text are illustrative, not the designer's work."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Dark art-direction portfolio with perspective project carousel, black grid floor and minimal index typography.",
+    "palette": {
+      "black": "#050607",
+      "white": "#f2f1ed",
+      "muted": "#919394",
+      "line": "#ffffff30"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Courier New labels and Georgia italic profile text; hero title up to 100px.",
+    "spacing": "4vw chrome, 12vw profile/index gutters, 17px carousel edge gaps, 130px section padding.",
+    "artTreatment": "DOM cards use perspective transforms, gradients and a floor grid to imply a curved 3D gallery.",
+    "motion": "Arrow keys/buttons rotate card focus; project and profile dialogs provide bounded transitions; reduced motion shortens them.",
+    "responsive": "Cards narrow and recede less at 700px; profile and index become one-column lists."
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101012">
+<title>Access — your corporate ID, wherever you go</title><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="logo" href="#top"><span class="sigil">A</span> ACCESS / ID</a><nav aria-label="Main navigation"><a href="#features">Platform</a><a href="#features">Security</a><a href="#features">Company</a></nav><a class="contact" href="#features">Talk to us <span aria-hidden="true">↗</span></a></header>
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">IDENTITY, ALREADY WITH YOU</p>
+  <h1>Your corporate ID,<br><span>wherever you go.</span></h1>
+  <p class="subhead">One credential for the places, people and systems that make work move.</p>
+  <div class="tabs" role="tablist" aria-label="Credential use cases">
+    <button role="tab" id="tab-corporate" aria-selected="true" aria-controls="credential-panel" data-type="corporate">Corporate ID</button>
+    <button role="tab" id="tab-multifamily" aria-selected="false" aria-controls="credential-panel" data-type="multifamily" tabindex="-1">Multifamily</button>
+    <button role="tab" id="tab-hospitality" aria-selected="false" aria-controls="credential-panel" data-type="hospitality" tabindex="-1">Hospitality</button>
+  </div>
+  <div class="credential-panel" id="credential-panel" role="tabpanel" aria-labelledby="tab-corporate">
+    <div class="credential-grid" aria-hidden="true"><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span><span class="grid-card"></span></div>
+    <article class="id-card" id="id-card" role="button" tabindex="0" aria-label="Flip credential card" aria-pressed="false">
+      <div class="card-top"><span class="card-logo">A</span><span class="nfc">)))</span></div>
+      <div class="card-portrait"><span id="portrait-letter">B</span></div>
+      <div class="card-details"><span class="role" id="card-role">SALES · FLOOR 8</span><strong id="card-name">Benjamin Scott</strong><span class="card-org" id="card-org">Northstar / Corporate</span></div>
+      <div class="card-chip"></div><span class="card-id">EID · 00842</span>
+    </article>
+    <button class="card-control prev" id="previous" type="button" aria-label="Previous credential">←</button>
+    <button class="card-control next" id="next" type="button" aria-label="Next credential">→</button>
+    <p class="panel-caption" id="panel-caption">Tap to reveal the credential</p>
+  </div>
+</section>
+<section class="features" id="features"><article><span class="feature-icon">□</span><h2>Grow at your pace.</h2><p>Start with one floor or executive group. Expand without reissuing every credential.</p></article><article><span class="feature-icon">◌</span><h2>Identity integrated.</h2><p>Access follows the employee record, from first day to a clean offboarding.</p></article><article><span class="feature-icon">▱</span><h2>Upgrade your keys.</h2><p>Move access to the phone while keeping the physical card where it helps.</p></article><article><span class="feature-icon">◉</span><h2>Biometrics stay local.</h2><p>Unlock credentials on device. Keep your identity data under your control.</p></article></section>
+<section class="closing"><p class="eyebrow">ONE IDENTITY LAYER</p><h2>The right access,<br>in the right place.</h2><a href="mailto:hello@example.com">Plan a rollout <span aria-hidden="true">↗</span></a></section>
+</main>
+<footer><a href="#top">ACCESS / ID</a><span>Identity that moves with you.</span><span>Security / Privacy / Contact</span></footer>
+</body>
+</html>
+

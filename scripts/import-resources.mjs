@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { curateResources, sha256Hex } from './curate-resources.mjs';
+import { curateResources, preserveLocalResources, sha256Hex } from './curate-resources.mjs';
 
 const revision = 'b4ec310921f49ae512de1f0a1f3a4e7ce3d05f2f';
 const repository = 'https://github.com/nexu-io/open-design';
@@ -100,12 +100,16 @@ assert.equal(new Set(entries.map(entry => entry.kind + '/' + entry.id)).size,ent
 assert.ok(entries.every(entry => entry.files.length <= 500 && entry.files.every(file => file.bytes <= 16 * 1024 * 1024)), 'Review reader bounds before importing larger packages.');
 const included = new Set(['LICENSE', ...['NOTICE', 'design-systems/README.md', 'skills/README.md', 'design-templates/AGENTS.md', 'plugins/README.md'].filter(name => files.has(name))]);
 for (const entry of entries) for (const file of entry.files) included.add(`${entry.sourcePath}/${file.path}`);
+let previous = [];
+try { previous = JSON.parse(await readFile(path.join(destination, 'index.json'), 'utf8')).entries; }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const preservedEntries = await preserveLocalResources(entries, previous);
 for (const name of included) {
   const output = path.join(destination, name);
   await mkdir(path.dirname(output), { recursive: true });
   await writeFile(output, files.get(name));
 }
-const catalog = { repository, revision, license: 'Apache-2.0 with per-package license declarations and asset notices', excludedFiles, entries };
+const catalog = { repository, revision, license: 'Apache-2.0 with per-package license declarations and asset notices', excludedFiles, entries: preservedEntries };
 await writeFile(path.join(destination, 'index.json'), JSON.stringify(catalog, null, 2) + '\n');
 const website = process.argv[3];
 console.log(JSON.stringify({revision, ...await curateResources(website)}));

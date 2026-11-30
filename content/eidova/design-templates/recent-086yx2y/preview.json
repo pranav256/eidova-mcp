@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/086yx2y-about-page-design",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Vintage desktop-style about page with olive paper, blackletter-like hierarchy, and stippled central artwork.",
+  "interactions": [
+    "Choose ink, olive, or rust for the abstract pixel artwork.",
+    "Tabs update active state and scroll to content.",
+    "Contact controls show a local address."
+  ],
+  "deviations": [
+    "Pixel work and typography are original abstractions, not copied source artwork or font files."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Framed utility bar leads into three vertical columns: biography, a central image canvas, and design/type notes.",
+    "typography": "Decorative editorial serif paired with compact uppercase interface labels.",
+    "spacing": "Dense text columns sit inside a fine ruled grid reminiscent of a printed folio.",
+    "motion": "Tabs change active state and scroll to content; central art responds to palette selection.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

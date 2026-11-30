@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/6op94z1-portfolio-site",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Dark collage portfolio with floating personal artifacts, playful notes, and a light/dark transition.",
+  "interactions": [
+    "Switch the collage between dark and light modes.",
+    "Drag artifacts to reorder; Alt+Arrow keys nudge the focused item."
+  ],
+  "deviations": [
+    "Personal photos, messages, and third-party source artwork are replaced by original CSS placeholders."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Compact centered intro above an asymmetric collage, with colorful cards, stickers, notes and social proof.",
+    "typography": "Modern sans with small labels and microcopy.",
+    "spacing": "Intentional overlaps form one central visual cluster, anchored by fixed footer contact action.",
+    "motion": "Theme switch changes the full canvas; collage artifacts can be dragged or nudged with Alt+Arrow keys.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

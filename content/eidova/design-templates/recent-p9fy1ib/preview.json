@@ -1,0 +1,38 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/p9fy1ib-animated-404-page",
+  "scope": "The full-screen Superlogical gradient 404 illustration.",
+  "interactions": [
+    "Oversized animated numerals respond to pointer movement.",
+    "Tumble again chooses a new deterministic-seed animation and Pause or Resume freezes it.",
+    "Reduced-motion preference starts with motion paused."
+  ],
+  "deviations": [
+    "Independent reconstruction from the supplied screen recording; the original background shaders and fonts are unavailable.",
+    "The gradients and numeral choreography are local CSS and canvas-free transforms."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "The full-screen Superlogical gradient 404 illustration.",
+    "palette": [
+      "#ff8358",
+      "#ffffff22",
+      "#ffffff44"
+    ],
+    "typography": {
+      "families": [
+        "Arial,sans-serif"
+      ],
+      "scale": "5 explicit font-size rules; samples: 12px, 14px, clamp(200px,42vw,690px), 10px."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses flex layout patterns with width constraints 600px, 130px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, CSS filters, rounded surfaces, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Oversized animated numerals respond to pointer movement.",
+      "Tumble again chooses a new deterministic-seed animation and Pause or Resume freezes it.",
+      "Reduced-motion preference starts with motion paused."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

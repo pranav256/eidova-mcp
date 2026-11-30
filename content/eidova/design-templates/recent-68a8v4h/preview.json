@@ -1,0 +1,50 @@
+{
+  "status": "reconstructed",
+  "sourceId": "68a8v4h",
+  "originalUrl": "https://projects.bizar.ro",
+  "reference": "https://recent.design/i/68a8v4h-webgl-portfolio-explorer",
+  "changes": [
+    "Rebuilt the dark Sony-cassette work archive with six separately selectable 3D-CSS tape models, a depth-stacked black scene, monochrome housing details and compact project HUD.",
+    "Dragging rotates the tape field, arrow keys cycle projects, a cassette opens its project panel, and the archive keeps help and optional sound toggles.",
+    "The original Three.js WebGL stage, tape assets and project thumbnail previews are replaced with original CSS objects and abstract local project panels. No music, remote links or original case-study media is copied."
+  ],
+  "rights": "Standalone reconstruction code uses no source package, fonts, images or copied artwork. Project descriptions are brief local preview text; original case-study materials are omitted.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "select six cassette projects",
+      "pointer-drag scene",
+      "arrow-key navigation",
+      "project dialog",
+      "help and sound controls"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "An interactive WebGL portfolio experiment built with Three.js where each Sony cassette tape in a dark 3D scene acts as a navigable project card with colorful thumbnail previews and HUD overlays.",
+    "palette": [
+      "#aaa",
+      "#eee",
+      "#ddd",
+      "#080808",
+      "#bbb",
+      "#777",
+      "#999",
+      "#e6e6e6"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "8 explicit font-size rules; samples: 7px, 16px, 28px, clamp(40px,7vw,75px)."
+    },
+    "composition": "The page contains 0 semantic sections and 2 headings; its stylesheet uses grid and flex layout patterns with width constraints 300px, 34px, 560px, 700px, 250px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, conic gradients, layered shadows, CSS filters, rounded surfaces, background imagery. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/ebs7osa-wireframe-studio-about-page",
+  "sourcePostUrl": "https://x.com/jamesm/status/2081742054254907823",
+  "creator": "James McDonald",
+  "licenseStatus": "Reference code and photo assets license not verified; independently authored reconstruction.",
+  "scope": "Full responsive studio about page with fixed micro-navigation, studio story, CSS artwork collage, theme switch and project-detail dialogs.",
+  "interactions": [
+    "Collage items assemble as they enter view and open detail dialogs.",
+    "Mode switch changes the page between light and dark.",
+    "Navigation links lead to the about, work, approach and contact sections."
+  ],
+  "deviations": [
+    "Collage art uses original CSS compositions rather than source photographs or client work.",
+    "Studio copy is theme sample content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Minimal white studio profile with hairline vertical grid and a playful staggered media archive.",
+    "palette": {
+      "paper": "#fafaf8",
+      "ink": "#171817",
+      "muted": "#777777",
+      "accent": "#38c4b5",
+      "dark": "#151716"
+    },
+    "typography": {
+      "display": "Arial; clamp(29px, 4vw, 44px)",
+      "body": "Arial; 12–13px",
+      "labels": "Courier New; 7–9px"
+    },
+    "layout": "Fixed left micro-navigation; narrow central reading column; floating offset collage; contact at page foot.",
+    "signatureArt": "Six CSS art frames assembled into an asymmetric collage with portrait, screen and color studies.",
+    "motion": "IntersectionObserver reveals collage; explicit light/dark toggle; reduced-motion-safe transition.",
+    "responsive": "Navigation moves into top row; collage cards reposition and shrink; copy measure stays constrained."
+  }
+}

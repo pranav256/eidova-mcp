@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "yq2q9mt",
+  "reference": "https://recent.design/i/yq2q9mt-meridian-animated-train-footer",
+  "scope": "Heritage rail travel landing page with route selector, editorial journal, newsletter form and original animated engraved train/viaduct SVG footer.",
+  "interactions": [
+    "Route cards update the selected route description.",
+    "Newsletter signup validates locally and shows completion feedback without network submission.",
+    "The decorative train animation respects reduced-motion preferences."
+  ],
+  "deviations": [
+    "The train and bridge are original inline SVG, not the reference animation.",
+    "Routes and itinerary details are sample content; no booking service is connected."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Heritage rail editorial with limestone paper and olive detail.",
+    "paletteTokens": "#eee8da / #3f3328 / #7e7060 / #d4cabb / #64705b",
+    "typeAndScale": "System sans, Georgia display, monospace route labels; 64–116px hero.",
+    "spacingAndLayout": "Wide editorial hero, route selector, split story, journal; cards list on mobile.",
+    "signatureArt": "Inline SVG etched train/viaduct with CSS sun.",
+    "responsiveBehavior": "Routes stack; footer newsletter becomes one column.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

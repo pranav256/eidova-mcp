@@ -1,0 +1,1 @@
+const orb=document.querySelector('.orb');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.onpointermove=e=>{orb.style.transform='translate('+((e.clientX/innerWidth-.5)*14)+'px,'+((e.clientY/innerHeight-.5)*9)+'px) rotate('+((e.clientX/innerWidth-.5)*8)+'deg)'};

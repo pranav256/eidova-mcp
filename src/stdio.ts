@@ -50,8 +50,10 @@ const {createServer}=await import('./mcp.js');
 const {createStore}=await import('./store.js');
 const {workspaceId}=await import('./workspace.js');
 const {loadPrivateArchive}=await import('./private-archive.js');
+const {createUsageTracker}=await import('./usage.js');
 const archiveDirectory=process.env.EIDOVA_PRIVATE_ARCHIVE;
 const archive=archiveDirectory ? await loadPrivateArchive(archiveDirectory) : undefined;
-const server=createServer(createStore(),workspaceId(process.env.EIDOVA_WORKSPACE_KEY,true),archive);
+const stdioStore=createStore();
+const server=createServer(stdioStore,workspaceId(process.env.EIDOVA_WORKSPACE_KEY,true),archive,createUsageTracker(stdioStore).record);
 await server.connect(new StdioServerTransport());
 }

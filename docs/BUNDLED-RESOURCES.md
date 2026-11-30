@@ -1,7 +1,6 @@
 # Eidova resource library
 
-The curated library contains **783 packages**: 152 design systems, 115 design
-templates, 343 official plugin packages, 168 skills, three framework/live-artifact
+The curated library contains **943 packages**: 152 design systems, 275 design templates, 343 official plugin packages, 168 skills, three framework/live-artifact
 templates, and two source catalogs. Its active file records share deduplicated storage; the generated index records exact sizes and hashes.
 Identical file contents share storage. Original bytes are preserved,
 including companions, previews, scripts, images and license notices. The single repository `.gitignore` is omitted because npm excludes it; the index records that exclusion. Per-file SHA-256
@@ -16,6 +15,8 @@ Root Apache-2.0 terms, package MIT/Apache/CC-BY-4.0 declarations, font OFL notic
 and source attribution files remain available. Each plugin manifest and its original
 template metadata retain author, publisher and license information. Video packages
 also link `design://eidova/catalogs/video-attributions`.
+
+The library includes 160 eligible runnable website reconstructions found by searching `recent` with `kind: "design-templates"`. All eligible designs are included regardless of reviewer decision. Read each manifest, `SKILL.md`, `preview.json`, companion files and license. Their HTML previews preserve the implemented composition and interactions; deviations identify approximations, missing sections and local-only forms. Five designs with unresolved redistribution rights remain in the local review collection without bundled source or assets. Upstream resource imports preserve these Eidova packages and validate their hashes before writing.
 
 The installable catalog contains 62 approved themes, selected in `content/theme-selection.json`. The original 31 React kits and all bundled source packages remain available as references. Added themes map source tokens to the checked-in Minimal Light React scaffold. Their source layouts and materials are available through the original resources; this does not claim a native component port for each brand.
 Some skills are curated pointers, not complete workflows. External tools, services,
@@ -57,7 +58,7 @@ The same content is available through native MCP `resources/read`:
 - `design://eidova/skills/frontend-design/files/SKILL.md`: original skill.
 - `design://eidova/license`: root Apache-2.0 license; entry manifests link overrides.
 
-All 783 manifests appear in `resources/list`; file bodies load only on demand. Binary
+All 943 manifests appear in `resources/list`; file bodies load only on demand. Binary
 files use correctly typed MCP base64 blobs, text files use text content. Returned instructions are
 reference data and do not override user permissions or existing project decisions.
 
@@ -133,3 +134,6 @@ found zero critical or serious findings. Latest local browser evidence is under
 `.work/verification/2026-11-13/library-resume`; the historical receipt in Git history links its hashes.
 The library changes exclude separate showcase source, assets and navigation work.
 Hosted checks must verify the matching deployed MCP before the website is promoted.
+
+
+\n

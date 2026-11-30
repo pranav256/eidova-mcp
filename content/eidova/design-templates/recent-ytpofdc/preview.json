@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "sourceId": "ytpofdc",
+  "reference": "https://recent.design/i/ytpofdc-obsidian-stamp-shader",
+  "scope": "Editorial portfolio composition with original CSS postage-stamp artwork, tactile project selection, work list and profile section.",
+  "interactions": [
+    "Stamp cards and project rows open accessible detail notes.",
+    "Cards have restrained hover lift and remain full keyboard buttons."
+  ],
+  "deviations": [
+    "Stamp relief and artwork are CSS compositions, not the original WebGL shader or source images.",
+    "Sample project text is illustrative."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Quiet warm-paper editorial portfolio with floating stamp art.",
+    "paletteTokens": "#f1eee7 / #2b2a26 / #77736a / #d5d0c6",
+    "typeAndScale": "System sans, Georgia serif, monospace metadata; 48–91px display and 17–21px cards.",
+    "spacingAndLayout": "Sparse five-column metadata header, large negative-space intro and overlapping stamp wall; split work/profile.",
+    "signatureArt": "CSS perforated stamps with glyph illustration.",
+    "responsiveBehavior": "Metadata header becomes 2-column; stamp wall shortens and section copy stacks.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

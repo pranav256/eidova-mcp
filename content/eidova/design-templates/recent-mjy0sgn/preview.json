@@ -1,0 +1,35 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/mjy0sgn-dreamvision-hero",
+  "scope": "Full responsive writing-product landing page with centered serif hero, CSS typewriter illustration, editable live typing demo, product story, three process steps, and demo-request dialog.",
+  "interactions": [
+    "Visitors can edit the line and play or pause its typing animation.",
+    "Demo buttons open a keyboard-accessible request dialog with validated email and local confirmation."
+  ],
+  "deviations": [
+    "The reference's rendered 3D typewriter is represented with custom CSS shapes.",
+    "The demo request remains local and does not send email."
+  ],
+  "creator": "Rahul Luthra",
+  "sourcePostUrl": "https://x.com/rahulluthra22/status/2109337800537690470",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "Layered CSS rollers, platen, paper sheet and key rows recreate the dark typewriter without a remote image.",
+    "motion": "One character prints every 80ms; pause/restart is explicit and text remains selectable. Reduced motion removes cursor blink.",
+    "typography": {
+      "machine": "Courier New, monospace; 10–12px",
+      "body": "Arial, Helvetica, sans-serif; 12–16px",
+      "display": "Georgia, Times New Roman, serif; clamp(35px, 4vw, 57px)"
+    },
+    "palette": {
+      "background": "#faf9f6",
+      "nav": "#eeedeb",
+      "machine": "#17191b",
+      "muted": "#777571",
+      "foreground": "#232322"
+    },
+    "visualIdentity": "Quiet paper-white product page with centered serif copy and a tactile mechanical illustration.",
+    "layout": "6vw header; centered 1180px content; 42% paper over a 75% machine; story uses a 1:1 split and wide section gutters.",
+    "responsive": "Typewriter scales inside a 315px minimum hero stage; controls wrap; story becomes a single reading column below 740px."
+  }
+}
