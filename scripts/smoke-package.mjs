@@ -55,7 +55,7 @@ try {
   const client=new Client({name:'packed-package-client',version:'1'});
   try {
     await client.connect(new StdioClientTransport({command:process.execPath,args:[entry],cwd:consumer}));
-    assert.equal((await client.listTools()).tools.length,42);
+    assert.equal((await client.listTools()).tools.length,44);
     const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',component:['button']}});
     assert.ok(!kit.isError,JSON.stringify(kit));const origin=new URL(kit.structuredContent.designContext.url).origin;
     assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);

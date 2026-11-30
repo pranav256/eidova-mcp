@@ -17,6 +17,8 @@ import type { PrivateArchive } from './private-archive.js';
 import { normalizeDtcg } from './dtcg.js';
 import { designContext } from './design-context.js';
 import { bundledEntries, bundledFile, bundledKinds, bundledManifest, entryUri, findBundledEntry, readBundledResource, resourceNote, searchResources } from './bundled-resources.js';
+import { researchWebReferences } from './web-reference.js';
+import { websiteBlueprint, websiteBlueprintSchema } from './website-blueprint.js';
 
 const unavailable = new Set(['make-sales-page','make-social-image','review-illustration','get-inspiration','finalize-dashboard-review']);
 type RuntimeCallback = (...args: any[]) => any;
@@ -171,7 +173,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
       schemas={inputSchema:conciseSchema(inputSchema),...(outputSchema?{outputSchema:conciseSchema(outputSchema)}:{})};
       schemaCache.set(schemaKey,schemas);
     }
-    return {name,config:{...config,description,...schemas,annotations:{readOnlyHint:!mutates,destructiveHint:['set-team-rules','set-design-config'].includes(name),idempotentHint:name!=='create-design-system',openWorldHint:name==='extract-from-url'}},callback:async(args:unknown,extra:unknown)=>{
+    return {name,config:{...config,description,...schemas,annotations:{readOnlyHint:!mutates,destructiveHint:['set-team-rules','set-design-config'].includes(name),idempotentHint:name!=='create-design-system',openWorldHint:['extract-from-url','research-web-reference'].includes(name)}},callback:async(args:unknown,extra:unknown)=>{
       try {
         const result=await execute(args,extra);
         return result?.structuredContent?.status==='error'?{...result,isError:true}:result;
@@ -196,6 +198,22 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     const matches=results.map(item=>({id:item.id,name:item.title,description:item.family.description,personality:item.personality.join(', '),family:item.family.title,variant:item.variant,font:item.font,radius:item.borderRadius,source:item.source,componentSource:item.componentSource,matchedTerms:item.matchedTerms,useCases:item.family.useCases,tradeoff:item.family.tradeoff,previewUrl:item.source==='bundled'?(item.sourcePreviewUrl??`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.id}`):`${process.env.EIDOVA_WEBSITE_URL??'https://eidova.vercel.app'}/?preview=${item.family.representative}`,next:{tool:'get-design-system-kit',arguments:{target:'react',designSystemId:item.id,component:requiredComponents??['button','input']}}}));
     const result={buildInstructions:workflowNote,matches,...(!matches.length?{nextStep:'Try a family name, style or font, or remove component requirements; no matching systems were found.'}:{})};
     return text([workflowNote,...matches.map(item=>`${item.name} (${item.id}): ${item.useCases.join('; ')}. ${item.tradeoff}`),matches.length?`Next: get-design-system-kit with the selected designSystemId, target:react, component:${JSON.stringify(requiredComponents??['button','input'])}.`:result.nextStep].join('\n\n'),result);
+  });
+  server.registerTool('get-website-blueprint',{
+    description:toolDescriptions['get-website-blueprint'],
+    inputSchema:websiteBlueprintSchema,
+    annotations:{readOnlyHint:true,openWorldHint:false,idempotentHint:true},
+  },async input=>{
+    const result=await websiteBlueprint(input);
+    return text(JSON.stringify(result),result);
+  });
+  server.registerTool('research-web-reference',{
+    description:toolDescriptions['research-web-reference'],
+    inputSchema:z.object({urls:z.array(z.string().url().max(2000)).min(1).max(3)}),
+    annotations:{readOnlyHint:true,openWorldHint:true,idempotentHint:true},
+  },async({urls}:{urls:string[]})=>{
+    const result=await researchWebReferences(urls);
+    return {...text(JSON.stringify(result),result),...(result.status==='error'?{isError:true}:{})};
   });
   if(privateArchive)server.registerTool('get-inspiration',{
     description:'Search saved private reference sets. Returns inert captured content and source hashes; no requests or scripts are executed.',

@@ -16,7 +16,7 @@ test('default discovery includes all public tools and matches capabilities',asyn
   try {
     await server.connect(b);await client.connect(a);
     const tools=(await client.listTools()).tools;
-    assert.equal(tools.length,41);
+    assert.equal(tools.length,43);
     const result=await client.callTool({name:'get-capabilities',arguments:{}});
     const capabilities=JSON.parse((result.content as {text:string}[])[0].text);
     assert.equal(Object.hasOwn(capabilities,'profile'),false);
@@ -32,7 +32,7 @@ test('public discovery stays compact and typed while preserving executable valid
   const client=new Client({name:'plain-mcp-client',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
   try {
     await server.connect(b);await client.connect(a);
-    const list=await client.listTools();assert.equal(list.tools.length,41);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);
+    const list=await client.listTools();assert.equal(list.tools.length,43);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);
     assert.ok(list.tools.filter(tool=>!['create-design-system','set-design-config'].includes(tool.name)).every(tool=>tool.annotations?.readOnlyHint));
     assert.ok(list.tools.filter(tool=>['create-design-system','set-design-config'].includes(tool.name)).every(tool=>tool.annotations?.readOnlyHint===false));
     assert.ok(!list.tools.some(tool=>tool.name==='set-team-rules'));
@@ -85,6 +85,6 @@ test('public discovery stays compact and typed while preserving executable valid
 test('owner discovery adds private rule storage and stays within the size budget',async()=>{
   const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-owner-discovery-'));
   const server=createServer(new LocalFileStore(directory),'owner');const client=new Client({name:'owner-client',version:'1'});const[a,b]=InMemoryTransport.createLinkedPair();
-  try {await server.connect(b);await client.connect(a);const list=await client.listTools();assert.equal(list.tools.length,42);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);assert.ok(list.tools.some(tool=>tool.name==='set-team-rules'));assert.ok((client.getInstructions()??'').length<1000);}
+  try {await server.connect(b);await client.connect(a);const list=await client.listTools();assert.equal(list.tools.length,44);assert.ok(Buffer.byteLength(JSON.stringify(list))<=70*1024);assert.ok(list.tools.some(tool=>tool.name==='set-team-rules'));assert.ok((client.getInstructions()??'').length<1000);}
   finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
 });

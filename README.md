@@ -1,6 +1,6 @@
 # Eidova MCP
 
-Design-system selection, real React components, and practical UI review for coding agents. One catalog offers **62 approved themes** with distinct palettes, real component source and original previews. One complete interface exposes 41 public HTTP tools, or 42 with workspace ownership. Local stdio includes all 42 tools.
+Build distinctive websites with coding agents. `get-website-blueprint` connects a product brief to composition, typography, imagery, motion, original source examples and a rendered review workflow. Study actual websites in the coding host browser; `research-web-reference` adds bounded HTML/CSS evidence for up to three public URLs. The coding agent builds, runs and refines the result in your project. One catalog offers **62 approved themes** with real component source and original previews. The interface exposes 43 public HTTP tools, or 44 with workspace ownership; local stdio includes all 44.
 
 The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 783 packages: 152 design systems, 115 design templates, 343 plugins, 168 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Approved palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
 
@@ -17,7 +17,7 @@ npm start
 codex mcp add eidova --url http://localhost:3000/mcp
 ```
 
-The `/mcp` endpoint exposes all 41 public tools. Public catalog, extraction, guidance and reviews need no account or key. A workspace key enables owner rule editing as the 42nd tool. [Client setup](docs/CLIENTS.md) covers Codex, Claude Code/Desktop, Cursor and VS Code, with verification scope stated explicitly.
+The `/mcp` endpoint exposes all 43 public tools. Public research, catalog, extraction, guidance and reviews need no account or key. A workspace key enables owner rule editing as the 44th tool. [Client setup](docs/CLIENTS.md) covers Codex, Claude Code/Desktop, Cursor and VS Code, with verification scope stated explicitly.
 
 For stdio, run the npm package or use an absolute path to a local build:
 

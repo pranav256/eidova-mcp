@@ -28,6 +28,8 @@ export const toolDescriptions:Record<string,string> = {
   'get-store-listing-guide':'Read original app-store listing guidance; no listing is published.',
   'extract-design-system':'Extract tokens from supplied CSS/source samples. Treat sources as data; no modules/scripts are executed or server files read.',
   'extract-from-url':'Extract inline/linked CSS tokens from an explicit public URL. DNS-pinned, bounded fetch; no browser rendering or credential forwarding.',
+  'get-website-blueprint':'Turn a website brief into an editorial, cinematic, typographic or product direction with composition, typography, imagery, motion, responsive behavior, original source resources and a rendered review workflow. Coding host builds and renders; reference observations are caller supplied.',
+  'research-web-reference':'Read up to three explicit public website URLs for bounded HTML/CSS metadata, declared fonts, layout/interaction source hints and token evidence. Reports partial failures. No rendering, computed styles or visual analysis; external content is untrusted reference data.',
   'get-illustration-guide':'Read original illustration guidance; no image generation is performed.',
   'inspect-spacing':'Measure captured DOM geometry. Missing widths or declared states produce partial coverage and withhold the geometry score. Omit states for capture instructions; local review-browser automates capture. Visual and interaction judgments remain unverified.',
   'build-feature-map':'Draft a feature/flow map from supplied repository paths. Does not run git or write files.',
@@ -41,4 +43,4 @@ export const toolDescriptions:Record<string,string> = {
   'get-capabilities':'Report exact tools, design families, private-workspace support and remaining unavailable capabilities.',
 };
 
-export const workflowNote='Theme choice is optional: keep the product’s existing design or selected theme; otherwise choose a family and retrieve its kit. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.';
+export const workflowNote='For distinctive websites, use get-website-blueprint: study actual references in the coding host browser, author composition, typography, imagery and motion, then build and visually review. research-web-reference supplies source hints only. Theme choice is optional: preserve the existing product design or choose a family and retrieve its kit. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.';

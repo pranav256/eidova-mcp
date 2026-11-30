@@ -7,7 +7,7 @@ const client = new Client({name:'eidova-verification',version:'0.1.0'});
 await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)));
 await mkdir('.work/verification',{recursive:true});
 const list=await client.listTools();
-assert.equal(list.tools.length,41,'Unexpected public tool count');
+assert.equal(list.tools.length,43,'Unexpected public tool count');
 await writeFile('.work/verification/tools.json',JSON.stringify(list,null,2));
 console.log(JSON.stringify({endpoint,tools:list.tools.map(t=>t.name)}));
 const calls=[

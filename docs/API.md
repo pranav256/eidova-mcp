@@ -1,12 +1,12 @@
 # Public API — 0.2.0
 
-These routes describe the 0.2.0 API. This source exposes one complete MCP interface at `/mcp`, with 41 public tools or 42 with workspace ownership. Deployment must be verified separately. See [release evidence](RELEASE-VERIFICATION.md) for dates and local changes awaiting deployment, and [deployment](DEPLOYMENT.md) for coordinated promotion.
+These routes describe the 0.2.0 API. This source exposes one complete MCP interface at `/mcp`, with 43 public tools or 44 with workspace ownership. Deployment must be verified separately. See [release evidence](RELEASE-VERIFICATION.md) for dates and local changes awaiting deployment, and [deployment](DEPLOYMENT.md) for coordinated promotion.
 
 | Route | Method | Result |
 | --- | --- | --- |
 | `/` | GET | Service metadata and website/repository links |
 | `/health` | GET | Health and API version |
-| `/mcp` | POST | Complete MCP, 41 public tools or 42 with an owner key |
+| `/mcp` | POST | Complete MCP, 43 public tools or 44 with an owner key |
 | `/api/catalog` | GET | All 62 theme IDs with family/category, component-source and source-file metadata |
 | `/api/design-systems/{id}/design.md` | GET | Portable DESIGN.md attachment with exact tokens, CSS hash and usage rules |
 | `/registry/{system}/{component}.json` | GET | shadcn item with local dependency closure |
@@ -23,7 +23,11 @@ These routes describe the 0.2.0 API. This source exposes one complete MCP interf
 | `/api/v1/project-rules/{id}` | PUT, owner key | Save a slot; conflicting replacement requires `replaceExisting: true` |
 | `/design-systems/{id}`, `/projects/{id}` | GET | JSON metadata endpoints |
 
-MCP uses POST, not a browser GET or legacy SSE connection. GET on `/mcp` returns 405. Initialize each stateless connection; there is no persistent session ID. Discovery has 41 anonymous tools and 42 with an owner key. Exact schemas, resources and prompts are discoverable through the protocol. Local stdio includes all 42 tools and keeps workspace state local by default.
+MCP uses POST, not a browser GET or legacy SSE connection. GET on `/mcp` returns 405. Initialize each stateless connection; there is no persistent session ID. Discovery has 43 anonymous tools and 44 with an owner key. Exact schemas, resources and prompts are discoverable through the protocol. Local stdio includes all 44 tools and keeps workspace state local by default.
+
+`get-website-blueprint` accepts a product `brief`, `audience`, `primaryAction` and a coding-agent-selected `direction` (`editorial`, `cinematic`, `typographic` or `product`). Optional `references` contain a URL, concrete observations and an evidence type (`rendered-browser`, `supplied-screenshot` or `source-only`); optional `effects` select `scroll`, `3d` or `shader` source guidance. It returns composition, typography, imagery, motion, mobile adaptations, original resource reads and a rendered review workflow. The coding host implements and runs the site. Supplied observations are not independently verified and source-only research remains incomplete.
+
+`research-web-reference` accepts `urls` (one to three explicit public HTTP(S) URLs). It returns bounded HTML/CSS metadata, source hints and token evidence with per-reference failures. All references failing is a tool error; partial results preserve usable evidence. It does not render sites or verify appearance, motion or the active font. The existing public fetch restrictions, size limits and shared deadline apply.
 
 `find-design-system` accepts `query`, optional `limit` (1–8) and optional `requiredComponents` (1–12 exact registry names). Results include actual matched terms, family use cases and tradeoffs. Required components are hard constraints; an unknown component produces no matches. Ranking is lexical, ignores common brief filler, and preserves exact ID selection. Suitability is editorial guidance, not user research.
 
