@@ -7,7 +7,7 @@ import os from 'node:os';
 const client=new Client({name:'stdio-package-verification',version:'1'});
 try {
   await client.connect(new StdioClientTransport({command:process.execPath,args:[fileURLToPath(new URL('../dist/stdio.js',import.meta.url))],cwd:os.tmpdir()}));
-  assert.equal((await client.listTools()).tools.length,42,'Stdio exposes the complete tool set with local workspace ownership.');
+  assert.equal((await client.listTools()).tools.length,44,'Stdio exposes the complete tool set with local workspace ownership.');
   const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',component:['button']}});
   assert.ok(!kit.isError);
   const origin=new URL(kit.structuredContent.designContext.url).origin;

@@ -18,7 +18,7 @@ $env:EIDOVA_WEBSITE_URL='http://127.0.0.1:5174'
 npm start
 ```
 
-Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio includes all 42 tools and local workspace ownership by default; hosted owner features require a workspace key.
+Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio includes all 44 tools and local workspace ownership by default; hosted owner features require a workspace key.
 
 ```powershell
 # eidova-website

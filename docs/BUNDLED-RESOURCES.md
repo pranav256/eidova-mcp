@@ -23,7 +23,7 @@ fonts and dependencies mentioned by the source are not bundled merely because a
 document links them. Included local assets, fonts, audio and video are preserved.
 No imported scripts, HTML or skills execute on the server.
 
-The complete interface (41 public HTTP tools / 42 owner or local stdio tools) includes `search-resources` and `read-resource`. Search first:
+The complete interface (43 public HTTP tools / 44 owner or local stdio tools) includes `search-resources` and `read-resource`. Search first:
 
 ```json
 {"query":"linear","kind":"design-systems","limit":8,"offset":0}

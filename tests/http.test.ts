@@ -23,7 +23,7 @@ test('HTTP exposes one complete tool set and keeps private responses out of cach
     assert.deepEqual(manifest.remotes,[{type:'streamable-http',url:'https://eidova-mcp.vercel.app/mcp'}]);
     const catalog=await fetch(origin+'/api/catalog');const etag=catalog.headers.get('etag');assert.ok(etag);assert.match(catalog.headers.get('cache-control')!,/public/);
     assert.equal((await fetch(origin+'/api/catalog',{headers:{'if-none-match':etag},cache:'force-cache'})).status,304);
-    for(const[count,owner]of [[41,false],[42,true]] as const) {
+    for(const[count,owner]of [[43,false],[44,true]] as const) {
       const client=new Client({name:'http-test',version:'1'});
       try {
         await client.connect(new StreamableHTTPClientTransport(new URL(origin+'/mcp'),{requestInit:owner?{headers:{Authorization:'Bearer '+'a'.repeat(43)}}:undefined}));
