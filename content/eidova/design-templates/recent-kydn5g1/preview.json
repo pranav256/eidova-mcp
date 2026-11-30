@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "sourceId": "kydn5g1",
+  "reference": "https://recent.design/i/kydn5g1-solutions-website-portfolio",
+  "changes": [
+    "Rebuilt the spacious fashion-publisher index with a project-number rail, central framed apparel view, oversized whitespace and scroll-led editorial follow-up sections.",
+    "The collection opens as a separate dark-label catalog with independently selectable categories, typographic garment renderings, product entries and a local shopping-bag confirmation.",
+    "The supplied recording shows circular fashion catalog transitions embedded in an art-direction portfolio; this reconstruction uses a CSS fashion lookbook and editable storefront view. Product photography, exact source code and original interaction assets were unavailable."
+  ],
+  "rights": "All HTML, CSS and interactions are independently authored. Apparel forms are CSS illustrations; no product photography or third-party code is included.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "open collection",
+      "select portfolio project",
+      "product add-to-bag feedback",
+      "bag dialog",
+      "category filter"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A fashion e-commerce site shown inside a portfolio, featuring a circular grid catalog of streetwear items with smooth scroll and zoom transitions between views.",
+    "palette": [
+      "#888",
+      "#999",
+      "#fff",
+      "#777",
+      "#aaa",
+      "#1c1c1c",
+      "#555",
+      "#b31e24"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "20 explicit font-size rules; samples: 10px, 14px, 11px, 12px."
+    },
+    "composition": "The page contains 3 semantic sections and 4 headings; its stylesheet uses grid and flex layout patterns with width constraints 180px, 170px, 60px, 320px, 1100px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

@@ -1,0 +1,4 @@
+const track=document.getElementById('project-track');document.getElementById('prev').addEventListener('click',()=>track.scrollBy({left:-300,behavior:'smooth'}));document.getElementById('next').addEventListener('click',()=>track.scrollBy({left:300,behavior:'smooth'}));
+let down=false,start=0,scroll=0;track.addEventListener('pointerdown',event=>{if(event.target.closest('.project'))return;down=true;start=event.clientX;scroll=track.scrollLeft;track.setPointerCapture(event.pointerId)});track.addEventListener('pointermove',event=>{if(down)track.scrollLeft=scroll-(event.clientX-start)});track.addEventListener('pointerup',()=>down=false);track.addEventListener('pointercancel',()=>down=false);
+document.querySelectorAll('.project').forEach(card=>card.addEventListener('click',()=>{document.getElementById('dialog-title').textContent=card.dataset.title;document.getElementById('dialog-copy').textContent=card.dataset.copy;document.getElementById('project-dialog').showModal()}));
+

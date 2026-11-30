@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="styles.css">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dynamo — iridescent foil reconstruction</title><main><header><div><div class="logo">dynamo</div><div class="eyebrow">EXPERIMENTS / IRIDESCENT-FOIL</div></div><button class="toggle" aria-label="Toggle dark mode" aria-pressed="false">◐</button></header><h1>Iridescent Foil</h1><p class="intro">Holographic foil built from layered CSS gradients. Scroll the page and move your pointer to shift the iridescent colour and specular glare across the sticker.</p><div class="actions"><button id="agent">↗ Copy prompt for coding agent</button><button id="mechanism">↗ Copy as markdown</button></div><div class="stage" aria-label="Move over the foil card to tilt it and change its colors"><div class="card"><small>A PRODUCT BY</small><div class="title"><span>THE</span><span>INTERFACE</span><span>COMPANY</span><span>OF LONDON</span></div><span class="cross">⌖</span></div></div><div class="codebar"><span>IridescentFoil.css</span><button id="copy">Copy</button></div><pre id="code">.foil {
+  background: linear-gradient(120deg, #f4f4f2, #c8d5d8);
+  transform: perspective(900px) rotateX(var(--rx))
+    rotateY(var(--ry));
+}
+.foil::before {
+  background: repeating-linear-gradient(125deg,
+    #e2e7c7, #c8e7ef, #dfc6e1, #f7efc6, #c5e2db);
+  mix-blend-mode: color-burn;
+}</pre><div id="status" role="status"></div><p class="note">A quiet material, until the light catches it. Move across the surface or keep scrolling to see the colour change.</p></main></html>
+
+<script src="app.js" defer></script>

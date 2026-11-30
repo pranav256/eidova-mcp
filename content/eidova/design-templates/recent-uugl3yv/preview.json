@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/uugl3yv-sam-cheng-personal-site",
+  "scope": "Full responsive editorial portfolio with corner biography notes, oversized name marquee, draggable profile badge, project list, and contact section.",
+  "interactions": [
+    "The profile badge follows pointer drag with spring return and supports arrow-key movement.",
+    "The more link opens a short accessible biography dialog.",
+    "Project links scroll to the contact section."
+  ],
+  "deviations": [
+    "Profile details and project descriptions are sample portfolio copy.",
+    "The badge/lanyard interaction is recreated with CSS and pointer events rather than source physics assets."
+  ],
+  "creator": "Sam Cheng",
+  "sourcePostUrl": "https://x.com/samfcheng/status/2104993779510047203",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "CSS lanyard, metallic clip and translucent ID badge sit above the oversize serif name.",
+    "motion": "Badge tracks pointer with spring return and moves with arrow keys; less motion mode removes transitions.",
+    "typography": {
+      "badge": "Georgia, serif; 38–51px",
+      "body": "Arial, sans-serif; 9–14px",
+      "display": "Georgia, Times New Roman, serif; marquee clamp(122px, 22.5vw, 300px)"
+    },
+    "palette": {
+      "background": "#fcfcfb",
+      "section": "#f1f1ef",
+      "muted": "#6d6d6b",
+      "foreground": "#111111",
+      "blue": "#1547e5"
+    },
+    "visualIdentity": "Airy personal portfolio with editorial corner notes, a suspended visitor badge and a huge name marquee.",
+    "layout": "5vw utility header; corner notes at 9vw; centered badge; edge-cropped marquee; 10vw project list gutter.",
+    "responsive": "Notes and badge reposition at 700px; marquee remains large and clipped; project list collapses to one text column."
+  }
+}

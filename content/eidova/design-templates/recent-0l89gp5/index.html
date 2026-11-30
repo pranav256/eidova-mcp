@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0f">
+  <title>Shopify Expo Mode — Changelog Run</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topline"><a class="shopify" href="#top" aria-label="Shopify home"><span class="bag">S</span> shopify</a><span class="top-title">EXPO MODE <i>—</i> WINTER ’26</span><button id="help" type="button">HOW TO EXPLORE <span>?</span></button></header>
+  <main id="top">
+    <section class="runway" aria-labelledby="title">
+      <div class="ambient" aria-hidden="true"></div>
+      <div class="hero-copy"><p class="eyebrow">A CHANGELOG YOU CAN MOVE THROUGH</p><h1 id="title">Ship shape.</h1><p class="subhead">New ideas, out in the open.</p><button id="begin" type="button">ENTER EXPO MODE <span aria-hidden="true">↓</span></button></div>
+      <div class="flight-hud" aria-live="polite"><span id="flight-count">01 <i>/ 05</i></span><strong id="flight-name">The launchpad</strong><span class="hud-hint">SCROLL OR USE ↑ ↓</span></div>
+      <div class="tunnel" aria-label="Interactive release timeline">
+        <div class="vanishing" aria-hidden="true"></div>
+        <div class="rail rail-left" aria-hidden="true"></div><div class="rail rail-right" aria-hidden="true"></div>
+        <div class="lane lane-left" aria-hidden="true"></div><div class="lane lane-right" aria-hidden="true"></div>
+        <div class="floor-grid" aria-hidden="true"></div>
+        <div class="release-card is-active" tabindex="0" role="button" data-release="0" style="--depth:0;--hue:145"><span class="card-date">01 / WINTER ’26</span><b>Every launch<br>starts somewhere.</b><small>YOUR EXPO MODE TOUR</small></div>
+        <div class="release-card" tabindex="0" role="button" data-release="1" style="--depth:1;--hue:270"><span class="card-date">02 / THE PLATFORM</span><b>One storefront.<br>More ways to grow.</b><small>COMMERCE FOUNDATIONS</small></div>
+        <div class="release-card" tabindex="0" role="button" data-release="2" style="--depth:2;--hue:32"><span class="card-date">03 / CHECKOUT</span><b>Fewer steps.<br>More momentum.</b><small>CHECKOUT UPDATES</small></div>
+        <div class="release-card" tabindex="0" role="button" data-release="3" style="--depth:3;--hue:194"><span class="card-date">04 / DISCOVERY</span><b>Find your next<br>best customer.</b><small>CHANNELS &amp; AUDIENCES</small></div>
+        <div class="release-card" tabindex="0" role="button" data-release="4" style="--depth:4;--hue:346"><span class="card-date">05 / WHAT’S NEXT</span><b>Keep making<br>room for more.</b><small>THE ROAD AHEAD</small></div>
+        <div class="speed-lines" aria-hidden="true"></div>
+      </div>
+      <div class="control-bar"><button id="previous" type="button" aria-label="Previous release">↑</button><div class="progress-track"><span id="progress"></span></div><button id="next" type="button" aria-label="Next release">↓</button></div>
+      <p class="stage-note">A guided preview of a long-form changelog expressed as a neon first-person runway.</p>
+    </section>
+    <section class="release-notes" id="notes"><p class="eyebrow">OUT OF THE RUNWAY</p><h2>Made for momentum.</h2><p>Expo Mode turns a long list of launches into a journey. Move through each section, pause on an update, and pick up where the next idea begins.</p><button type="button" id="return">BACK TO THE LAUNCHPAD ↑</button></section>
+  </main>
+  <dialog id="guide"><form method="dialog"><button class="close" aria-label="Close">×</button><p class="eyebrow">NAVIGATION</p><h2>Take it for a spin.</h2><p>Scroll or use the arrow keys to fly through the releases. Select a panel to jump to its section. The timeline also works with touch and keyboard focus.</p><button class="done">Back to Expo Mode</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

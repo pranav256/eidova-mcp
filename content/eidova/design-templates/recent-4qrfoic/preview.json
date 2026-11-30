@@ -1,0 +1,51 @@
+{
+  "status": "reconstructed",
+  "sourceId": "4qrfoic",
+  "reference": "https://mikes.cv",
+  "state": "light/dark portfolio state",
+  "changes": [
+    "Rebuilt the centered airplane window as layered, opening/closing shade geometry with drifting sky and cloud details.",
+    "Recreated the compact Manchester coordinate rail, centered portfolio intro, dotted route, dated flight-plan work history and fixed small footer.",
+    "The window control switches the entire page between paper-day and dark-night palettes with an animated shade; project entries and contact feedback are local dialogs/messages.",
+    "The original source and window artwork were unavailable. Fonts, work marks and the page were independently authored; no third-party images are bundled."
+  ],
+  "rights": "Independent local reconstruction only. No upstream code or assets included. Brand names and work samples are reference content; no redistribution rights are asserted. Live mikes.cv was temporarily paused during inspection.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "window theme toggle",
+      "work entry dialog",
+      "contact feedback"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A minimal portfolio site for a software designer and creative technologist featuring an airplane window motif, shown transitioning smoothly between light and dark modes.",
+    "palette": [
+      "#242424",
+      "#faf2f1",
+      "#828080",
+      "#5553b5",
+      "#c9c2c2",
+      "#171717",
+      "#e7e6e5",
+      "#92908f"
+    ],
+    "typography": {
+      "families": [
+        "Arial,Helvetica,sans-serif"
+      ],
+      "scale": "33 explicit font-size rules; samples: 24px, 16px, 22px, 5px."
+    },
+    "composition": "The page contains 3 semantic sections and 8 headings; its stylesheet uses grid and flex layout patterns with width constraints 174px, 120px, 100px, 130px, 42px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, background imagery, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

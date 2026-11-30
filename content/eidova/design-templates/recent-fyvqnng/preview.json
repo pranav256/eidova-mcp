@@ -1,0 +1,38 @@
+{
+  "status": "reconstructed",
+  "scope": "The full botanical text-selection experiment.",
+  "interactions": [
+    "Select text with a pointer or keyboard to grow seeded vector flowers along the highlighted text.",
+    "Release the pointer to retract the plants.",
+    "An optional cursor-planting mode follows pointer movement."
+  ],
+  "deviations": [
+    "Independent reconstruction from the supplied screen recording; botanical paths and growth choreography are locally written approximations.",
+    "Georgia replaces the unavailable original serif font."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "The full botanical text-selection experiment.",
+    "palette": [
+      "#161713",
+      "#fffefb",
+      "#dce6c46b",
+      "#14180f",
+      "#999",
+      "#777"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "4 explicit font-size rules; samples: clamp(35px,4vw,48px), 17px, 38px, 16px."
+    },
+    "composition": "The page contains 0 semantic sections and 1 heading; its stylesheet uses block/positioned layout patterns with width constraints 570px, 480px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains flat color surfaces, 2 keyframe animations. No screenshot or review image is needed to render this page.",
+    "motion": "2 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Select text with a pointer or keyboard to grow seeded vector flowers along the highlighted text.",
+      "Release the pointer to retract the plants.",
+      "An optional cursor-planting mode follows pointer movement."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

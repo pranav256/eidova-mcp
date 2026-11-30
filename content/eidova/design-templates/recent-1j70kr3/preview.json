@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "sourceId": "1j70kr3",
+  "reference": "https://recent.design/i/1j70kr3-framer-template-suite",
+  "scope": "Editorial portfolio template suite with orbital page previews, template detail dialog, product features and suite CTA.",
+  "interactions": [
+    "Selecting a portfolio page updates the selected template, index, and opens details.",
+    "Orbiting layouts are keyboard-accessible buttons."
+  ],
+  "deviations": [
+    "Template miniatures are original HTML/CSS compositions, not the original Framer templates or source assets.",
+    "No paid checkout is connected."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "High-whitespace portfolio-template catalog with tiny studio labels, loose orbit of miniature editorial pages, and bold lower page sections.",
+    "paletteTokens": "paper #f8f8f6; ink #161715; muted #81827d; line #e3e3df; six monochrome/tinted miniature page palettes.",
+    "typeAndScale": "Inter/system body, Georgia miniature editorial type, ui-monospace labels; 48–84px headline, 7–10px labels.",
+    "spacingAndLayout": "Orbit of six 148×194 mock pages within 600px stage; selected name in bottom status; sections separated by rules.",
+    "signatureArt": "Original CSS-created page thumbnails and orbit geometry.",
+    "responsiveBehavior": "Orbit scales and repositions at <=780px; cards retain selection and detail interaction.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

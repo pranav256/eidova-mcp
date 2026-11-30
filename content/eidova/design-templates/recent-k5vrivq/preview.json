@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/k5vrivq-ghost-ai-core-website",
+  "scope": "Dark hardware launch hero with a widely tracked CORE wordmark, glossy white computer device, technical callouts and bottom purchase bar.",
+  "interactions": [
+    "Choose any technical highlight button to change product copy and device lighting/angle.",
+    "Reserve and header links show clear local-only feedback without creating an order."
+  ],
+  "deviations": [
+    "Original scroll-driven CAD renders, exact branding and device mesh are approximated by a responsive CSS model; no original product photography or 3D assets are included.",
+    "Price and batch label are demonstration copy and do not represent a real product offer."
+  ],
+  "verification": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "primaryInteractions": true,
+    "localRuntime": true,
+    "pageErrors": 0,
+    "horizontalOverflow": false
+  },
+  "designAnalysis": {
+    "visualIdentity": "Dark hardware launch hero with a widely tracked CORE wordmark, glossy white computer device, technical callouts and bottom purchase bar.",
+    "palette": [
+      "#fff",
+      "#080a0d",
+      "#e9edf2",
+      "#7c281c",
+      "#ffc8b8",
+      "#ced7e4",
+      "#555",
+      "#101318"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "10 explicit font-size rules; samples: 9px, 10px, 14px, clamp(42px,8vw,103px)."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses flex layout patterns with width constraints 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Choose any technical highlight button to change product copy and device lighting/angle.",
+      "Reserve and header links show clear local-only feedback without creating an order."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

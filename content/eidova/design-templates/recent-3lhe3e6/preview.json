@@ -1,0 +1,47 @@
+{
+  "id": "3lhe3e6",
+  "title": "Fallengrey Studio",
+  "status": "reconstructed",
+  "original": "Captured original website frames and local assets saved beside this preview; source owner live pages can change.",
+  "interactions": [
+    "Halo and gallery modes",
+    "Drag, wheel and arrow-key controls rotate selected work",
+    "Pause/play motion",
+    "Artwork detail dialog with previous/next controls",
+    "Contact panel and client marquee pause-on-hover"
+  ],
+  "deviations": "The reference builds a true springy three-dimensional circular artwork ribbon; this local reconstruction uses a CSS-perspective ellipse with local source thumbnails. The gallery, rotation, detail viewing and mode switch are live. Logos and thumbnails are supplied original reference assets.",
+  "assetNote": "Local preview assets are from the supplied original page capture. Check source and license before distributing these reconstructions as reusable themes.",
+  "verification": "Rendered and checked at 1440px and 390px with no horizontal overflow, uncaught page errors or failed local assets. Main interactions exercised in Playwright.",
+  "designAnalysis": {
+    "visualIdentity": "Design studio portfolio site with two browsing modes: a rotating halo of orbiting project cards and a flat gallery carousel, each revealing past client work.",
+    "palette": [
+      "#f3f3f3",
+      "#232320",
+      "#969692",
+      "#111",
+      "#8a8a84",
+      "#c3c3bf",
+      "#efefefdc",
+      "#777"
+    ],
+    "typography": {
+      "families": [
+        "Grey"
+      ],
+      "scale": "10 explicit font-size rules; samples: 32px, 13px, 12px, 20px."
+    },
+    "composition": "The page contains 2 semantic sections and 2 headings; its stylesheet uses flex layout patterns with width constraints 210px, 1200px, 115px, 480px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains layered shadows, CSS filters, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Halo and gallery modes",
+      "Drag, wheel and arrow-key controls rotate selected work",
+      "Pause/play motion",
+      "Artwork detail dialog with previous/next controls",
+      "Contact panel and client marquee pause-on-hover"
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/o5w1k5q-physical-texture-web-experiments",
+  "scope": "Editorial material study with pointer lens and switchable surfaces",
+  "interactions": [
+    "Pointer lens follows mouse or touch.",
+    "Paper, Ink and Glass switch the surface treatment.",
+    "Lens button or L key toggles the effect."
+  ],
+  "deviations": [
+    "Lens uses backdrop filters rather than original refraction shader.",
+    "Editorial body copy and procedural texture are authored locally."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Editorial material study with pointer lens and switchable surfaces",
+    "palette": [
+      "#242322",
+      "#efeee8",
+      "#ffffffca",
+      "#4c4c46",
+      "#252723",
+      "#fff",
+      "#ffffff08",
+      "#e4e0cd"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "4 explicit font-size rules; samples: clamp(20px,2.6vw,35px), 17vw, 23px, 9px."
+    },
+    "composition": "The page contains 0 semantic sections and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 1400px, 1120px, 90px, 220px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Pointer lens follows mouse or touch.",
+      "Paper, Ink and Glass switch the surface treatment.",
+      "Lens button or L key toggles the effect."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

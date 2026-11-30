@@ -1,0 +1,40 @@
+{
+  "status": "reconstructed",
+  "sourceId": "i50sj5g",
+  "originalUrl": "https://deimos.evilrabbit.com/",
+  "changes": [
+    "Independent HTML/CSS/JS recreation of the Design Zeitgeist composition, drifting perspective books, mobile book fan, full designer collection and physical bookshelf.",
+    "Uses the original public Geist and Geist Serif font files, reference book colors, names, and locally downloaded Wikimedia image plates.",
+    "Search, book selection, local article navigation, light/dark switching, contents links and horizontally scrollable lifelines work without an API.",
+    "The original custom 3D book renderer is approximated with CSS transforms. Four profiles have locally written factual summaries; remaining profiles have a short introductory local entry with links to the original research rather than copied full articles.",
+    "Live AI research, source verification, and the original complete article database are not reproduced."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Deimos is an AI-researched website profiling iconic designers, with editorial articles, sourced image plates, and a scrollable year-by-year lifeline for each subject.",
+    "palette": [
+      "#f7f7f5",
+      "#101010",
+      "#686868",
+      "#d3d3cf",
+      "#121311",
+      "#eaece5",
+      "#a4a69e",
+      "#3f413b"
+    ],
+    "typography": {
+      "families": [
+        "Geist",
+        "GeistSerif",
+        "Geist,Arial,sans-serif",
+        "GeistSerif,Georgia,serif"
+      ],
+      "scale": "46 explicit font-size rules; samples: 24px, 21px, 11px, 12px."
+    },
+    "composition": "The page contains 2 semantic sections and 2 headings; its stylesheet uses grid and flex layout patterns with width constraints 1132px, 48px, 380px, 450px, 40px.",
+    "responsive": "Responsive media-query breakpoints: 1200px, 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

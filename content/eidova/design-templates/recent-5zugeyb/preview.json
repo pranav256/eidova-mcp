@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "5zugeyb",
+  "reference": "https://recent.design/i/5zugeyb-webgl-mobile-portfolio-gallery",
+  "scope": "Mobile-first portfolio preview with paired phone compositions, CSS-orb gallery, project details, navigation and contact.",
+  "interactions": [
+    "Tapping an orb or project row opens a project detail dialog.",
+    "Each phone navigation menu opens locally.",
+    "Orb hover/focus adds a subtle lift for pointer and keyboard users."
+  ],
+  "deviations": [
+    "Circular images are original CSS material studies rather than source photography or WebGL textures.",
+    "Project names and contact details are sample content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Minimal white portfolio in paired tall phone canvases.",
+    "paletteTokens": "#fbfbf9 / #111111 / #e7e7e3 / #e8e8e4; muted red/green/gray/copper/wine orbs",
+    "typeAndScale": "System sans and Georgia italic with monospace metadata; device headings 35–52px.",
+    "spacingAndLayout": "Two phone previews side by side then full-width index; single device column below 800px.",
+    "signatureArt": "Radial-gradient CSS glass orbs with layered highlights.",
+    "responsiveBehavior": "Phone mockups stack and project list becomes one column.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e8">
+  <title>The Blue Hour — Issue 04</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="#top" class="wordmark">THE BLUE HOUR</a>
+    <div class="issue-meta"><span>NO. 004 · THE NIGHT ISSUE</span><span>FRIDAY, 24 OCTOBER 2026</span></div>
+    <button class="issue-button" type="button" aria-expanded="false" aria-controls="issue-menu">Read this issue <span aria-hidden="true">↗</span></button>
+  </header>
+  <nav id="issue-menu" class="issue-menu" aria-label="Issue sections" hidden><a href="#dispatch">Dispatch</a><a href="#sky">The sky</a><a href="#culture">Culture</a><a href="#notes">Field notes</a></nav>
+  <main id="top">
+    <section class="front-page" aria-labelledby="main-title">
+      <div class="edition-row"><span>AN INDEPENDENT JOURNAL OF THE NIGHT</span><span>VOL. 01 — 2026</span><span>THE LAST LIGHT OF AUTUMN</span></div>
+      <div class="lead-grid">
+        <article class="lead-copy" id="dispatch"><p class="kicker">FIELD DISPATCH · 7 MIN READ</p><h1 id="main-title">The city changes when the sky turns blue.</h1><p class="dek">Between the last gold of afternoon and the first deep dark, the ordinary world becomes a little unfamiliar.</p><div class="byline"><span class="byline-mark">K</span><span>Words by Keshav<br><small>From the October night desk</small></span></div></article>
+        <figure class="moon-figure" id="sky" aria-label="Diagram of the moon moving into its blue-hour orbit"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="moon"></div><div class="moon-small"></div><span class="caption top-caption">CIVIL TWILIGHT<br>6:14 PM</span><span class="caption bottom-caption">MOONRISE<br>7:02 PM</span><span class="star star-a">✳</span><span class="star star-b">✦</span><span class="star star-c">✳</span><figcaption>A small atlas of the hour just after sundown. <b>01 / 03</b></figcaption></figure>
+      </div>
+      <div class="rule"></div>
+      <section class="story-grid" id="culture" aria-label="Stories in this issue">
+        <article class="story story-small"><p class="kicker">NIGHT WALK · 4 MIN</p><h2>Notes from a city that has finally gone quiet</h2><p>At street level, even the familiar corners begin to tell a different story.</p><button type="button" data-story="Notes from a city that has finally gone quiet">Read the dispatch <span>↗</span></button></article>
+        <article class="story story-illustrated"><p class="kicker">OBSERVATORY · 6 MIN</p><div class="phase-row" aria-label="Moon phases"><span class="phase new"></span><span class="phase crescent"></span><span class="phase half"></span><span class="phase gibbous"></span><span class="phase full"></span></div><h2>Five small things you can see without a telescope</h2><button type="button" data-story="Five small things you can see without a telescope">Open the field guide <span>↗</span></button></article>
+        <article class="story story-column"><p class="kicker">AFTER HOURS · 3 MIN</p><h2>Where the old cinemas keep their blue light</h2><p>Projectors, painted ceilings, and the long walk home after the credits.</p><button type="button" data-story="Where the old cinemas keep their blue light">Read the story <span>↗</span></button></article>
+        <aside class="weather-card"><span class="kicker">TONIGHT’S SKY</span><div class="weather-icon" aria-hidden="true">◒</div><strong>Clear after 9</strong><p>Waxing crescent · 13°</p><button type="button" data-story="Tonight’s sky">View the sky notes ↗</button></aside>
+      </section>
+      <footer id="notes"><span>THE BLUE HOUR · AN EDITION FOR THE EVENING</span><span>PRINTED WITH CARE · MADE TO BE READ SLOWLY</span><a href="#top">Back to top ↑</a></footer>
+    </section>
+  </main>
+  <dialog id="story-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><p class="kicker">FROM THE BLUE HOUR ARCHIVE</p><h2></h2><p>Stay with the small details. We’re setting this dispatch by lamplight, one careful paragraph at a time.</p><button class="read-close">Return to the issue</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

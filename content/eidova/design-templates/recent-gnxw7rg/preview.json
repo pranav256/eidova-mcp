@@ -1,0 +1,38 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/gnxw7rg-antimetal-product-pages",
+  "scope": "Bright engineering observability product story with answer prompt, diagnose diagram, integrations, prevention and fix sections.",
+  "interactions": [
+    "Ask, Plan and Debug modes update the example prompt.",
+    "Submitting a question returns a clearly labeled local demo answer; nav links move to product sections."
+  ],
+  "deviations": [
+    "Original Northstar name, copy and CSS interface graphics are used. No live service or external form is connected."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Bright engineering observability product story with answer prompt, diagnose diagram, integrations, prevention and fix sections.",
+    "palette": [
+      "#fff",
+      "#202431",
+      "#6e7480",
+      "#e9ebef",
+      "#2865f5",
+      "#f5f6fb",
+      "#ffffffed",
+      "#606675"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "16 explicit font-size rules; samples: 13px, 10px, 46px, 12px."
+    },
+    "composition": "The page contains 3 semantic sections and 7 headings; its stylesheet uses grid and flex layout patterns with width constraints 25px, 700px, 520px, 590px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 650px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Ask, Plan and Debug modes update the example prompt.",
+      "Submitting a question returns a clearly labeled local demo answer; nav links move to product sections."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

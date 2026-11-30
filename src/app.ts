@@ -1,6 +1,6 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
-import { randomBytes, randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { catalog, registryItem, baseUrl, systemWithComponents } from './catalog.js';
 import { iconSvg } from './icons.js';
 import { workspaceId } from './workspace.js';
@@ -12,6 +12,7 @@ import { designContext } from './design-context.js';
 import { readFile } from 'node:fs/promises';
 import { resourcePath } from './resources.js';
 import { bundledFile, bundledKinds, bundledManifest, bundledPreviewFile, findBundledEntry, searchResources } from './bundled-resources.js';
+import { createUsageTracker } from './usage.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -42,7 +43,17 @@ app.use((req,res,next)=> {
 });
 app.use(express.json({limit:'4mb',strict:true,verify:(_req,res,buffer)=>{(res as Response).locals.requestBytes=buffer.byteLength;}}));
 const store=createStore();
+const usage=createUsageTracker(store);
 app.get('/health',(_req,res)=>res.json({status:'ok',name:'Eidova MCP',version:'0.2.0'}));
+app.get('/api/usage',async(req,res)=>{
+  const expected=process.env.EIDOVA_USAGE_KEY;
+  const supplied=req.headers.authorization?.match(/^Bearer (.+)$/)?.[1]??'';
+  if(!expected||expected.length<32){res.status(503).json({error:'Usage reports are not configured. Set a dedicated EIDOVA_USAGE_KEY.'});return;}
+  const expectedBytes=Buffer.from(expected),suppliedBytes=Buffer.from(supplied);
+  if(expectedBytes.length!==suppliedBytes.length||!timingSafeEqual(expectedBytes,suppliedBytes)){res.status(401).json({error:'A valid usage-report key is required.'});return;}
+  res.setHeader('Cache-Control','no-store');
+  res.json({retentionDays:30,privacy:'Aggregated tool calls, client names, errors and durations only. Prompts, arguments, outputs and workspace keys are not stored.',days:await usage.read()});
+});
 app.get('/api/catalog',async (_req,res)=>{res.setHeader('Cache-Control','public,max-age=300');res.json(await catalog());});
 app.get('/api/resources',async (req,res)=>{
   const {query='',kind,offset='0'}=req.query;
@@ -123,7 +134,7 @@ app.all(mcpPath,async (req,res)=> {
   const [{createServer},{StreamableHTTPServerTransport}]=await Promise.all([
     import('./mcp.js'),import('@modelcontextprotocol/sdk/server/streamableHttp.js'),
   ]);
-  const server=createServer(store,owner);
+  const server=createServer(store,owner,undefined,usage.record);
   const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined,enableJsonResponse:true});
   const close=()=> {void transport.close();void server.close();};
   res.on('close',close);

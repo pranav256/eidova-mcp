@@ -1,0 +1,52 @@
+{
+  "status": "reconstructed",
+  "sourceId": "476ip78",
+  "reference": "https://mikes.cv",
+  "state": "boarding pass entrance to portfolio",
+  "changes": [
+    "Built an interactive travel gate with a detailed Northern Air boarding pass, swipable card, slot reader, illuminated scanning state and portfolio transition.",
+    "Pointer/touch drag across the reader or Enter triggers the transition. Skip bypasses the gate; Return to Gate replays it.",
+    "The destination reuses the distinct flight-plan portfolio page and includes its separate window theme toggle.",
+    "Original 3D flight-pass and card-reader assets are approximated with layered CSS. Original source artwork was unavailable."
+  ],
+  "rights": "Independent local reconstruction only; no third-party code or assets included. Brand name, route and portfolio text reflect visible reference content; no redistribution rights are asserted.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "keyboard Enter entrance",
+      "skip entrance",
+      "theme toggle",
+      "return to gate"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A delightful travel-themed intro for Mike Barton's portfolio where visitors swipe a custom boarding pass through a card reader to gain access before landing on his work history.",
+    "palette": [
+      "#242424",
+      "#faf2f1",
+      "#828080",
+      "#5553b5",
+      "#c9c2c2",
+      "#171717",
+      "#e7e6e5",
+      "#92908f"
+    ],
+    "typography": {
+      "families": [
+        "Arial,Helvetica,sans-serif"
+      ],
+      "scale": "33 explicit font-size rules; samples: 24px, 16px, 22px, 5px."
+    },
+    "composition": "The page contains 3 semantic sections and 8 headings; its stylesheet uses grid and flex layout patterns with width constraints 174px, 120px, 100px, 130px, 42px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, background imagery, 1 keyframe animation. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "0zcxn9i",
+  "title": "Glass Website",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/0zcxn9i-real-time-glass-website",
+  "sourcePost": "https://x.com/kaolti/status/2050715622879760502",
+  "license": "MIT",
+  "scope": "Multi-section material studio landing page with interactive glass panel showcase, dispersion/transmission sliders, tint selection, material cards and pricing CTA.",
+  "interactions": [
+    "Sliders update live material values and blur.",
+    "Tint buttons change the original CSS glass treatment.",
+    "Reset restores all controls; sign-in opens an honest local-only dialog."
+  ],
+  "deviations": [
+    "The original Three.js/html-in-canvas refraction is approximated by layered CSS glass panels and gradients.",
+    "All imagery is original CSS; no poster, video or external source code is included."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Dark material laboratory with rounded translucent panels, technical microcopy and high-contrast glass controls.",
+    "palette": {
+      "bg": "#090a0c",
+      "panel": "#141619",
+      "text": "#f2f3f4",
+      "muted": "#969da1",
+      "line": "#ffffff24",
+      "tint": "#8d78ff"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Courier New micro labels; hero title clamp(65px,10vw,130px).",
+    "spacing": "4vw outer frame, 8vw content sections, 16px playground radius, 18px material gaps.",
+    "artTreatment": "Layered CSS glass panes with translucent borders, blur, gradients and skewed panel grid.",
+    "motion": "Live range controls update dispersion/transmission and tint; panel transitions are short and reduced-motion safe.",
+    "responsive": "Hero glass grid changes to two columns; playground and material cards stack under 720px."
+  }
+}

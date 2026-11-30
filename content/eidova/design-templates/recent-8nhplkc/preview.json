@@ -1,0 +1,40 @@
+{
+  "status": "reconstructed",
+  "scope": "The four-stage Explore, Generate, Refine and Scale process section.",
+  "interactions": [
+    "Choose a process stage to reform 1,150 live pixels into a different spatial pattern.",
+    "The field reacts to the cursor; Pause particles freezes movement.",
+    "The process navigation reflows into two columns on mobile."
+  ],
+  "deviations": [
+    "Independent reconstruction from the supplied screen recording; original particles and motion paths are unavailable.",
+    "The local particle scene and unseen body copy approximate the original process."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "The four-stage Explore, Generate, Refine and Scale process section.",
+    "palette": [
+      "#777",
+      "#aaa",
+      "#171719",
+      "#444",
+      "#9d9da4",
+      "#999",
+      "#9e99b2",
+      "#222"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "7 explicit font-size rules; samples: clamp(25px,3vw,40px), 12px, 8px, 11px."
+    },
+    "composition": "The page contains 1 semantic section and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 1250px, 400px, 16px, 600px, 90px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Choose a process stage to reform 1,150 live pixels into a different spatial pattern.",
+      "The field reacts to the cursor; Pause particles freezes movement.",
+      "The process navigation reflows into two columns on mobile."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

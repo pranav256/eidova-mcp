@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "sourceId": "4cbs9fj",
+  "reference": "https://recent.design/i/4cbs9fj-designcode-5-website",
+  "state": "dark violet course landing",
+  "changes": [
+    "Recreated the dark course landing composition, violet light sculpture, tool strip, course library, learning steps and membership offer with independently authored CSS and HTML.",
+    "Added accessible course filters and outline dialogs plus a compact mobile menu; membership remains local-only.",
+    "The recorded $499 membership amount is labeled as a captured offer for visual context, not a live checkout."
+  ],
+  "rights": "Independent local reconstruction only. No upstream source or media bundled; CSS artwork is original. Any offer shown is reference context and not asserted as currently available.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "course category filters",
+      "course outline dialogs",
+      "mobile menu",
+      "membership local notice"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A dark, Three.js-powered website for DesignCode 5 featuring a Codex masterclass, membership passes, course outlines, and a global workshop presence map.",
+    "palette": [
+      "#aaa4b2",
+      "#f3f1f6",
+      "#c7a8ff",
+      "#bc92ff",
+      "#15121b",
+      "#07070a",
+      "#111116",
+      "#292831"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "31 explicit font-size rules; samples: 9px, 11px, clamp(56px,7.3vw,102px), 16px."
+    },
+    "composition": "The page contains 5 semantic sections and 12 headings; its stylesheet uses grid and flex layout patterns with width constraints 300px, 25px, 510px, 420px, 345px.",
+    "responsive": "Responsive media-query breakpoints: 780px, 520px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, background imagery, 2 keyframe animations. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 2 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

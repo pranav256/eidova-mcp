@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "status": "reconstructed",
+  "liveUrl": "https://tinycomputer.co",
+  "deviations": [
+    "Rebuilt from the live public DOM, original responsive styles and 127 local individual gallery images. Category selection works locally.",
+    "The proprietary Family and Sohne Mono font files are not redistributed. OFL Newsreader and Paper Mono provide the closest available local typography; private symbol icons are replaced with Unicode.",
+    "Waitlist validates locally and explicitly reports that no email was submitted. Notes and mail links open their original external destinations.",
+    "Video tiles show their original poster imagery; production video playback is not included."
+  ],
+  "verification": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "localAssets": true,
+    "primaryInteractions": true,
+    "networkRequiredForInitialRender": false
+  },
+  "designAnalysis": {
+    "visualIdentity": "Clean, minimal website for Tiny Computer Co. showcasing their indie app Boardwalk, a visual library for MacOS, iPad and iPhone, with a typewriter reveal effect and a changelog-style log of studio you",
+    "palette": [
+      "#0000",
+      "#fff",
+      "#0000000a",
+      "#00000014",
+      "#1c1c1c",
+      "#0006",
+      "#ffffff12",
+      "rgb(from red r g b)"
+    ],
+    "typography": {
+      "families": [
+        "family,family Fallback",
+        "sohneMono,sohneMono Fallback",
+        "symbols",
+        "var(--font-display), ui-serif, Georgia, serif"
+      ],
+      "scale": "8 explicit font-size rules; samples: 1em, 11px, 13px, 19px."
+    },
+    "composition": "The page contains 2 semantic sections and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 810px, 14px, 17px, 1108px, 24px.",
+    "responsive": "Responsive media-query breakpoints: 810px, 1108px, 560px, 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, layered shadows, CSS filters, rounded surfaces, background imagery, 12 keyframe animations. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 12 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

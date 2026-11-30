@@ -1,0 +1,49 @@
+{
+  "id": "quzz0mb",
+  "title": "Katamari Internet Game",
+  "status": "reconstructed",
+  "original": "Source-inspired single-screen canvas game that rolls a ball through a playful field of mock 1990s web pages.",
+  "interactions": [
+    "Move with arrow keys or the on-screen directional pad",
+    "Collect nearby mock pages and grow the ball",
+    "Reset the game",
+    "Pause with the menu",
+    "Toggle the optional synthesized note",
+    "Open the sponsor notice"
+  ],
+  "deviations": "The source describes archived web pages as game objects. This standalone preview renders original mock page cards in Canvas; it does not load an archive or collect live URLs. Sound is an opt-in synthesized note.",
+  "assetNote": "Game graphics are generated locally in Canvas. No original archive pages or source assets are bundled.",
+  "verification": "Visually checked at 1440px and 390px. Reset, menu, sponsor notice and sound control exercised; the mobile scoreboard and sponsor were separated after review. No horizontal overflow.",
+  "designAnalysis": {
+    "visualIdentity": "A playful browser game where you roll a Katamari ball across archived 90s web pages, collecting hyperlinks to grow larger as you explore the old internet.",
+    "palette": [
+      "#fff",
+      "#171923",
+      "#eceaf5",
+      "#00f",
+      "#13142644",
+      "#ffffffcc",
+      "#ffffffe0",
+      "#21212be8"
+    ],
+    "typography": {
+      "families": [
+        "Arial,sans-serif"
+      ],
+      "scale": "11 explicit font-size rules; samples: clamp(22px,3vw,34px), 12px, 25px, 20px."
+    },
+    "composition": "The page contains 0 semantic sections and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 58px, 22px, 600px, 46px, 18px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains radial gradients, layered shadows, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Move with arrow keys or the on-screen directional pad",
+      "Collect nearby mock pages and grow the ball",
+      "Reset the game",
+      "Pause with the menu",
+      "Toggle the optional synthesized note",
+      "Open the sponsor notice"
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

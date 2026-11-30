@@ -1,0 +1,25 @@
+{
+  "status": "reconstructed",
+  "sourceId": "kasvcjn",
+  "reference": "https://recent.design/i/kasvcjn-sois-2026",
+  "liveReference": "http://glauber.org/archive/sois",
+  "scope": "Generative art project case study with live CSS color canvas, palette selection, motion tempo and companion-device specimen.",
+  "interactions": [
+    "Four palette presets update canvas and device art.",
+    "Tempo control adjusts motion pace and label.",
+    "New variation selects a local palette."
+  ],
+  "deviations": [
+    "Artwork is original CSS gradient animation rather than the source WebGL canvas.",
+    "No real companion app or hardware control is connected."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Minimal generative-art case study centered on a vivid ambient colorfield and small interaction console.",
+    "paletteTokens": "bg #f7f6f3; ink #191919; muted #777; white canvas; live configurable magenta/green/blue/pink gradients",
+    "typeAndScale": "Inter/system UI and Georgia display; 45–82px statement, 8px metadata.",
+    "spacingAndLayout": "Central artwork dominates; three-part statement and two-column control/device section; 8vw gutters.",
+    "signatureArt": "CSS gradients, layered rings and blurred forms approximate generative canvas; original companion-device specimen.",
+    "responsiveBehavior": "Art becomes a vertical stack of forms and below-canvas controls on small screens; motion honors reduced motion.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

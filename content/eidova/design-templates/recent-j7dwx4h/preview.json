@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "sourceId": "j7dwx4h",
+  "reference": "https://recent.design/i/j7dwx4h-spanish-learning-app-website",
+  "scope": "Playful language-learning landing page with parrot illustration, bilingual rotating headline, learning steps, and a local translation quiz.",
+  "interactions": [
+    "Headline cycles between English and Spanish examples.",
+    "Three quiz answers provide immediate local feedback."
+  ],
+  "deviations": [
+    "Parrot mascot is original inline SVG, not the reference 3D asset.",
+    "No real app download or learner statistics are included."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Friendly language-learning page with powder-blue atmosphere, orange lesson highlight, floating vocabulary cards and illustrated parrot.",
+    "paletteTokens": "bg #f4f8fd; ink #161a21; muted #696f78; blue #3e81d7; orange #f1843e; pale-blue rule #dce5ef.",
+    "typeAndScale": "Inter/system sans; 46–76px hero, 8–10px labels, Georgia italic accent.",
+    "spacingAndLayout": "Two-column copy/mascot hero with text-safe left area and floating phrase pills; lesson sections below.",
+    "signatureArt": "Original inline SVG parrot and CSS cards/ground.",
+    "responsiveBehavior": "Hero stacks copy over mascot on phone; floating elements remain decoratively placed; reduced motion disables animation.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

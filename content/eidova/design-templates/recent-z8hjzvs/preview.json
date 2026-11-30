@@ -1,0 +1,54 @@
+{
+  "status": "reconstructed",
+  "sourceId": "z8hjzvs",
+  "originalUrl": "https://iamnoman.com",
+  "reference": "https://recent.design/i/z8hjzvs-interactive-personal-portfolio-site",
+  "changes": [
+    "Rebuilt the wide two-column portfolio grid with a fixed biography rail, soft monochrome spacing, tall dark/light interaction demos and project cards.",
+    "Recreated the isometric room navigation as an independently drawn interactive SVG mancave with six color-coded rooms, selectable furniture, drag-to-look, keyboard rotation, zoom, theme and optional generated tone.",
+    "The small lower-left mancave opens a fullscreen room explorer; project cards open local previews. Search, map, calendar and color tiles contain usable local demo controls.",
+    "The source footage shows a custom three-dimensional room; this reconstruction uses authored isometric line art. The current live portfolio has a different project grid than the referenced scene.",
+    "Fourteen publicly served portfolio images were saved in this local review preview. Their reuse rights were not verified."
+  ],
+  "assetNotice": "assets/work-*.webp are third-party portfolio artwork retained solely inside the local review preview for visual comparison. No license or redistribution permission was verified. Remove these files before any public package or deployment unless separately cleared.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "six room navigation",
+      "furniture selection",
+      "drag and keyboard navigation",
+      "zoom controls",
+      "portfolio project dialog"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A personal site built around a navigable isometric outline-art mancave with themed rooms including F1, arcade games, and gym, plus a portfolio of UI work.",
+    "palette": [
+      "#888",
+      "#777",
+      "#fff",
+      "#999",
+      "#292929",
+      "#666",
+      "#ededed",
+      "#222"
+    ],
+    "typography": {
+      "families": [
+        "Arial,Helvetica,sans-serif"
+      ],
+      "scale": "32 explicit font-size rules; samples: 12px, 10px, 11px, 17px."
+    },
+    "composition": "The page contains 3 semantic sections and 2 headings; its stylesheet uses grid and flex layout patterns with width constraints 340px, 24px, 1100px, 150px, 700px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 0 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

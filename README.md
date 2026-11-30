@@ -2,7 +2,7 @@
 
 Build distinctive websites with coding agents. `get-website-blueprint` connects a product brief to composition, typography, imagery, motion, original source examples and a rendered review workflow. Study actual websites in the coding host browser; `research-web-reference` adds bounded HTML/CSS evidence for up to three public URLs. The coding agent builds, runs and refines the result in your project. One catalog offers **62 approved themes** with real component source and original previews. The interface exposes 43 public HTTP tools, or 44 with workspace ownership; local stdio includes all 44.
 
-The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 783 packages: 152 design systems, 115 design templates, 343 plugins, 168 skills, three framework/live-artifact templates and two catalogs. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Approved palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
+The curated [Eidova resource library](docs/BUNDLED-RESOURCES.md) includes 943 packages: 152 design systems, 275 design templates, 343 plugins, 168 skills, three framework/live-artifact templates and two catalogs. It includes 160 eligible Recent website reconstructions with source, interactions and recorded deviations; five designs with unresolved redistribution rights remain in the local review collection. These reconstructions are separate from approved palette kits. Identical assets share storage; redundant wrappers are removed. Use `search-resources`, then `read-resource` for files, previews and licenses. Approved palettes also appear in the theme picker and `find-design-system`. Added themes adapt their source colors, fonts and corners to the existing Minimal Light React scaffold; their original layouts, materials and license files remain available separately.
 
 **0.2.0 provides public HTTP and local stdio transports.** The [website](https://eidova.vercel.app) and [HTTP endpoint](https://eidova-mcp.vercel.app/mcp) are the canonical public entry points. Source exposes MCP only at `/mcp`; see [rollout requirements](docs/DEPLOYMENT.md#hosting-and-endpoints). [Release verification](docs/RELEASE-VERIFICATION.md) records package checks, exact hosted evidence and remaining client acceptance.
 
@@ -91,3 +91,5 @@ This independent open-source project is licensed under the MIT License. Copyrigh
 ## Author
 
 Built by **Pranav PK** (`@pranav256`) — [Portfolio](https://pranav256.vercel.app) · [GitHub](https://github.com/pranav256)
+
+\n

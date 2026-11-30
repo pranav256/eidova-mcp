@@ -1,0 +1,34 @@
+{
+  "id": "75d9sps",
+  "title": "N233 Agency Hero",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/75d9sps-n233-agency-hero-exploration",
+  "sourcePost": "https://x.com/basit_designs/status/2095435397828628584",
+  "license": "MIT",
+  "scope": "Full minimal agency homepage with orbital composition, portfolio, process, services and contact form.",
+  "interactions": [
+    "Menu button toggles an accessible nav panel.",
+    "Contact actions open a dialog with validated project inquiry fields.",
+    "Original CSS orbs subtly respond to pointer position and stop under reduced motion."
+  ],
+  "deviations": [
+    "Circular objects and prismatic trails are original CSS gradients, not source imagery or WebGL.",
+    "Project cards use abstract placeholder art and copy. No captured image or video is bundled."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Airy white typographic agency page with centered proposition, orbiting material circles and restrained black pills.",
+    "palette": {
+      "bg": "#ffffff",
+      "surface": "#f6f6f4",
+      "ink": "#111111",
+      "muted": "#777777",
+      "line": "#e9e9e7",
+      "accent": "#557fff"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Courier New metadata and Georgia italic accents; hero 25–43px, section titles clamp(42px,7vw,88px).",
+    "spacing": "3vw header, 9vw section gutters, 18px project gaps, generous 125px section rhythm.",
+    "artTreatment": "Original CSS circles use radial and linear gradients; prismatic blurred trails frame the empty hero.",
+    "motion": "Orbital circles float and respond to pointer offset; reduced-motion disables animation.",
+    "responsive": "Orbit field scales at 700px; work/about/services/contact become single-column stacks."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "source-adapted",
+  "sourceId": "y6ryhvw",
+  "originalUrl": "https://vgpu.sh",
+  "revision": "773351f8c96d1cbec28155c0e36ae3efd1cba135",
+  "license": "MIT",
+  "changes": [
+    "Actual Hero, vgpu wordmark paths, HeroTabs, InlineCode and hero-tab state source are bundled unchanged apart from disabling an unnecessary light-mask preload.",
+    "Actual retrieved Prism renderer, scene geometry, optics, WGSL shaders and particle/light/bloom pipelines are compiled with the published MIT vgpu/core/wgsl 0.6.0 runtime and wgpu-matrix 3.4.2; original package licenses are retained under vendor.",
+    "A small React lifecycle adapter replaces the docs debug panel integration. Dark mode and low quality are pinned; GPU benchmark lookup, debug UI and full documentation search are disabled.",
+    "The actual Prism scene rendered and was visually inspected at 1440px and 390px with a GPU-capable local Chromium. Browsers without a usable WebGPU device show an explicit fallback notice with readable setup controls.",
+    "Fumadocs navigation, documentation routes, setup scripts, and below-hero sections are omitted; this is a standalone hero preview, not a complete runnable docs monorepo.",
+    "Geist variable font binaries are not included; the preview uses Arial and Courier New. A 28px review notice is added above the hero.",
+    "Source commit is pinned but exact historical match to the gallery video is not established."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "vgpu is an open-source WebGPU shader library with a dark documentation site showcasing interactive demos including light refraction, radiance cascades, fractals, glass materials, and procedural.",
+    "palette": [
+      "#fff",
+      "#000",
+      "#0000",
+      "#191919",
+      "#eee",
+      "#bbb",
+      "#777",
+      "#ccc"
+    ],
+    "typography": {
+      "families": [
+        "Arial, Helvetica, sans-serif",
+        "var(--font-sans)",
+        "var(--font-mono)",
+        "var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\")"
+      ],
+      "scale": "17 explicit font-size rules; samples: 14px, 20px, 13px, 1em."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses grid and flex layout patterns with width constraints 320px, 767px, 144px, 1448px, 200px.",
+    "responsive": "Responsive media-query breakpoints: 767px, 1100px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces, background imagery. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

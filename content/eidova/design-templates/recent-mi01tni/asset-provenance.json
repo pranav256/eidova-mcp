@@ -1,0 +1,27 @@
+{
+  "liveUrl": "https://paper.design/mono",
+  "retrievedAt": "2026-11-30T05:15:31.057Z",
+  "assets": [
+    {
+      "url": "https://paper.design/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fdesktop.37p0r37vu7gqt.png&w=1920&q=90",
+      "file": "./assets/original-1.png"
+    },
+    {
+      "url": "https://paper.design/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fmono-card-paper.2_qscyawe-3o6.png&w=360&q=75",
+      "file": "./assets/original-2.png"
+    },
+    {
+      "url": "https://paper.design/_next/static/immutable/media/mono-footer-snake.1-0csuo6ybdjw.webp",
+      "file": "./assets/original-3.webp"
+    },
+    {
+      "url": "https://paper.design/_next/static/immutable/media/mono-footer-monarch.092c_mti131pu.webp",
+      "file": "./assets/original-4.webp"
+    }
+  ],
+  "stylesheetUrls": [
+    "https://paper.design/_next/static/immutable/chunks/079-2_y4_urlp.css",
+    "https://paper.design/_next/static/immutable/chunks/15hx4ndbn9w0d.css",
+    "https://paper.design/_next/static/immutable/chunks/2apgge79crahm.css"
+  ]
+}

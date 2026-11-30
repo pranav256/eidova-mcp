@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, unlink, writeFile } from 'node:fs/promises';
+import { lstat, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,34 @@ function diskPath(relative) {
   const resolved = path.resolve(root, relative);
   assert.ok(resolved.startsWith(root), 'Resource paths must stay inside the bundle.');
   return resolved;
+}
+
+export async function preserveLocalResources(entries, previous) {
+  const local = previous.filter(entry => entry.repository || String(entry.id).startsWith('recent-') || String(entry.sourcePath).startsWith('design-templates/recent-'));
+  const identities = new Set(entries.map(entry => `${entry.kind}/${entry.id}`));
+  for (const entry of local) {
+    assert.equal(entry.repository, 'https://github.com/pranav256/eidova-mcp', 'Review the local resource repository.');
+    assert.equal(entry.kind, 'design-templates');
+    assert.match(entry.id, /^recent-[a-z0-9]{7}$/);
+    assert.equal(entry.sourcePath, `design-templates/${entry.id}`);
+    const identity = `${entry.kind}/${entry.id}`;
+    assert.ok(!identities.has(identity), `Duplicate resource: ${identity}`);
+    identities.add(identity);
+    assert.ok(Array.isArray(entry.files) && entry.files.length > 0 && entry.files.length <= 500);
+    assert.equal(new Set(entry.files.map(file => file.path)).size, entry.files.length);
+    assert.ok(entry.files.some(file => file.path === entry.entrypoint), `Missing local entrypoint: ${identity}`);
+    for (const file of entry.files) {
+      diskPath(`${entry.sourcePath}/${file.path}`);
+      assert.ok(Number.isInteger(file.bytes) && file.bytes >= 0 && file.bytes <= 16 * 1024 * 1024);
+      assert.match(file.sha256, /^[a-f0-9]{64}$/);
+      const current = diskPath(file.storagePath ?? `${entry.sourcePath}/${file.path}`);
+      assert.ok((await lstat(current)).isFile(), `Only regular local files: ${current}`);
+      const bytes = await readFile(current);
+      assert.equal(bytes.length, file.bytes, `Integrity: ${current}`);
+      assert.equal(sha256Hex(bytes), file.sha256, `Integrity: ${current}`);
+    }
+  }
+  return [...entries, ...local];
 }
 
 const sentences = new Intl.Segmenter('en', {granularity:'sentence'});
@@ -66,7 +94,8 @@ export async function curateResources(website) {
     return system && payload.length && payload.every(file => system.files.some(original => original.path === file.path && original.sha256 === file.sha256 && original.bytes === file.bytes));
   }));
   const entries = all.filter(entry => !excluded.has(entry));
-  assert.equal(entries.length, 783);
+  const local = new Set(await preserveLocalResources([], entries));
+  assert.equal(entries.filter(entry => !local.has(entry)).length, 783, 'Keep the reviewed upstream package count.');
   const storage = new Map(), remove = new Map();
   for (const entry of all) for (const file of entry.files) {
     const logicalPath = `${sourcePath(entry)}/${file.path}`;

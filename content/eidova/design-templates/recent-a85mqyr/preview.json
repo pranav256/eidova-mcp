@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "sourceId": "a85mqyr",
+  "reference": "https://recent.design/i/a85mqyr-mobile-portfolio-with-cartridge-timeline",
+  "scope": "Mobile-first portfolio with CSS-drawn game cartridges, keyboard-accessible timeline selection and career chapter details.",
+  "interactions": [
+    "Selecting a cartridge or the previous/next controls updates the career chapter and selected state.",
+    "Carousel controls remain keyboard-accessible and responsive."
+  ],
+  "deviations": [
+    "Cartridge artwork is original CSS illustration, not source 3D models.",
+    "Career milestones are sample content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Tactile retro-game portfolio in warm neutral paper.",
+    "paletteTokens": "#f3f1ec / #1b1d1a / #74766f / #d8d7d0; cartridge greens, blues, coral, violet",
+    "typeAndScale": "System sans, Georgia accent, monospace metadata; 58–110px hero.",
+    "spacingAndLayout": "Generous mobile-first intro, 4 cartridge cards, selected chapter details; 20px mobile gutters.",
+    "signatureArt": "CSS chamfered cartridge shells with simple abstract labels.",
+    "responsiveBehavior": "Cards form 2 columns; chapter details stack below 520px.",
+    "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
+  }
+}

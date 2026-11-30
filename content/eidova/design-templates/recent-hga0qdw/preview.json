@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/hga0qdw-jason-yuan",
+  "scope": "Full responsive dark editorial portfolio with profile biography, six project studies using CSS-built product imagery, category filters, project-detail dialogs, and contact close.",
+  "interactions": [
+    "All, interface, identity and campaign filters update the project grid.",
+    "Project cards open accessible detail dialogs.",
+    "Social/navigation and contact anchors remain available."
+  ],
+  "deviations": [
+    "Project descriptions are short illustrative reconstructions, not claims about deliverables beyond the reference.",
+    "CSS-built thumbnail scenes replace original project photography and source work."
+  ],
+  "creator": "Jason Yuan",
+  "sourcePostUrl": "https://x.com/jasonyuan/status/2104575354367332400",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "Project thumbnails are authored CSS scenes: operating-system card, device, typography specimens and campaign compositions.",
+    "motion": "Hover subtly lifts image contrast; category filters and detail dialog are direct and reversible; reduced motion removes transitions.",
+    "typography": {
+      "project": "Georgia, serif; 21px",
+      "body": "Arial, sans-serif; 10–13px",
+      "display": "Arial, Helvetica, sans-serif; clamp(25px, 3.5vw, 44px)"
+    },
+    "palette": {
+      "background": "#080809",
+      "surface": "#131315",
+      "muted": "#8c8b8b",
+      "foreground": "#e7e6e4",
+      "lightArt": "#e5e1dc"
+    },
+    "visualIdentity": "Dark editorial portfolio where a confident biography sits beside a carefully ordered project archive.",
+    "layout": "4vw page gutter; three-part sticky header; 1.2fr/0.8fr intro; two-column projects with broad media cells.",
+    "responsive": "Header stacks links below 720px; project grid becomes one column below 500px; filter controls wrap."
+  }
+}

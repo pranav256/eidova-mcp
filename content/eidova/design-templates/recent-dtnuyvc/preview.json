@@ -1,0 +1,34 @@
+{
+  "id": "dtnuyvc",
+  "title": "Casino Hero",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/dtnuyvc-casino-hero-section",
+  "sourcePost": "https://x.com/DevDsgn/status/2091775530358157405",
+  "license": "MIT",
+  "scope": "Dark retro casino concept with original roulette illustration, local-only wheel demo, game guide and responsible-play section.",
+  "interactions": [
+    "Free demo CTA scrolls to the wheel; Spin returns a random visual result and clearly states that no wager is placed.",
+    "Explore action opens an informational dialog.",
+    "Wheel interaction is local and does not use accounts, money, payments or prizes."
+  ],
+  "deviations": [
+    "Roulette, chips, flames and grain are original CSS art and SVG noise, not the reference image.",
+    "The spin is a local visual demo, not real gambling; copy and branding are original."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Dark grainy retro casino concept with centered theatre-first headline, coral/violet glow and a dramatic roulette scene.",
+    "palette": {
+      "black": "#09090b",
+      "panel": "#121216",
+      "white": "#f0eceb",
+      "muted": "#a09a9b",
+      "coral": "#ff725f",
+      "violet": "#564be6"
+    },
+    "typeStack": "Inter, Arial, sans-serif with Georgia italic display and Courier New labels; hero clamp(50px,7vw,86px).",
+    "spacing": "5vw top chrome, 10vw chapter gutters, 15px game radius, 115px section rhythm.",
+    "artTreatment": "CSS conic-gradient roulette, dashed chips, dice glyph, radial smoke and flame clip paths; SVG noise grain is inline.",
+    "motion": "Wheel spins to an explicitly non-wagering local result; flame and scene effects stop under reduced motion.",
+    "responsive": "Roulette scene scales below 720px; game card and responsible-play copy stack; nav trims to essentials."
+  }
+}

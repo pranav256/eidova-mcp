@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/361zrzn-corporate-id-features",
+  "scope": "Responsive dark digital-identity landing page with three credential categories, a profile card carousel, four product feature blocks, and rollout call to action.",
+  "interactions": [
+    "Corporate, multifamily and hospitality tabs switch profile content.",
+    "Previous and next controls cycle sample credentials.",
+    "Selecting the credential flips it; tabs support arrow-key movement."
+  ],
+  "deviations": [
+    "Credentials and organizations are fictional sample content.",
+    "The preview animates a CSS identity card and does not connect to an access-control system."
+  ],
+  "creator": "James McDonald",
+  "sourcePostUrl": "https://x.com/jamesm/status/2107458356684435650",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "Layered credential card with NFC mark, blurred grid of smaller credentials and a quiet blue-gray finish.",
+    "motion": "Card carousel switches sample profiles; click/keyboard flip shows an alternate face; transitions collapse for reduced motion.",
+    "typography": {
+      "editorial": "Georgia, serif; clamp(38px, 5vw, 60px)",
+      "body": "Arial, Helvetica, sans-serif; 10–13px",
+      "display": "Arial, Helvetica, sans-serif; clamp(35px, 5vw, 58px)"
+    },
+    "palette": {
+      "background": "#111113",
+      "muted": "#939297",
+      "foreground": "#f2f1f0",
+      "surface": "#1b1b1f",
+      "accent": "#a9bec0"
+    },
+    "visualIdentity": "Restrained charcoal identity product page organized around one credential sample and quiet feature notes.",
+    "layout": "6vw gutters; centered hero; a wide credential stage; four feature columns with fine top borders; closing action centered.",
+    "responsive": "Feature grid moves from four to two columns; card scales to viewport; navigation simplifies below 520px."
+  }
+}

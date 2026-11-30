@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "sourceId": "ogl6wug",
+  "reference": "https://recent.design/i/ogl6wug-kei-design-studio",
+  "liveReference": "https://kei-inc.jp/source/sibylle_bergemann/",
+  "scope": "Bilingual editorial design studio landing page with project case studies, source statement, studio contact, and original CSS artwork.",
+  "interactions": [
+    "EN/日本語 control switches headline and intro copy.",
+    "Project rows open accessible detail dialogs."
+  ],
+  "deviations": [
+    "Project imagery is represented by CSS compositions; no photography from the reference is redistributed.",
+    "Studio and project copy are sample content."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Bilingual Japanese design-studio editorial with restrained photography stand-ins, quiet project rows and generous negative space.",
+    "paletteTokens": "paper #faf9f6; ink #242420; soft #797971; line #e6e4dd; sage #899486",
+    "typeAndScale": "Inter/system body, Georgia editorial display, ui-monospace captions; 54–100px title, 8–13px labels/body.",
+    "spacingAndLayout": "12vw desktop reading margin; masthead to image-led statement to unboxed projects/source; projects stack at mobile.",
+    "signatureArt": "CSS-built grayscale architectural and garden scenes replace source photography.",
+    "responsiveBehavior": "Wide editorial spread composes into a vertical reading sequence on mobile; language toggle remains visible.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Means & Methods",
+  "interactions": [
+    "Primary action opens a bounded local dialog.",
+    "Range and tint controls update the material preview.",
+    "Responsive layout preserves the hero and cards on mobile."
+  ],
+  "license": "MIT",
+  "designAnalysis": {
+    "motion": "Controls and dialogs provide local interaction; reduced motion is respected.",
+    "responsive": "Two-column hero and three-card grid collapse below 740px.",
+    "palette": {
+      "bg": "#064b0c",
+      "accent": "#46ff96",
+      "panel": "#edff4e"
+    },
+    "visualIdentity": "A field guide to masks, gradients, alignment and the tiny details that change a surface.",
+    "spacing": "5vw chrome, 10vw section gutters, 17px card gaps and 84–110px section rhythm.",
+    "typeStack": "Inter, Arial, sans-serif with Courier New metadata and Georgia italic emphasis.",
+    "artTreatment": "Original layered CSS material treatment adapted to the reference direction."
+  },
+  "deviations": [
+    "Original CSS reconstruction; supplied media is not bundled.",
+    "Copy and art are illustrative placeholders."
+  ],
+  "reference": "https://recent.design/i/zek7cpj",
+  "scope": "A field guide to masks, gradients, alignment and the tiny details that change a surface.",
+  "status": "reconstructed",
+  "sourcePost": "",
+  "id": "zek7cpj"
+}

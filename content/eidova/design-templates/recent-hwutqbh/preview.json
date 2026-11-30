@@ -1,0 +1,24 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/hwutqbh-404-laser-beams",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Minimal black error screen with a chrome creature and pointer-steered red laser lines.",
+  "interactions": [
+    "Move pointer to steer beam lines.",
+    "Toggle lasers on or off.",
+    "Go back uses browser history when available."
+  ],
+  "deviations": [
+    "Creature is an original CSS approximation; original 3D model and renderer are not included."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Full-viewport black stage, centered glossy creature, one restrained serif error line and low-positioned return control.",
+    "typography": "Tiny monospaced utility label, small centered serif message.",
+    "spacing": "Large black negative space surrounds one small central illustration.",
+    "motion": "Pointer position steers two laser beams; a toggle disables them. Reduced motion freezes the creature.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

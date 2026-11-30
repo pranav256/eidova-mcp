@@ -1,0 +1,36 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/a75z6ja-gaussian-splat-portal-jumping",
+  "scope": "Full responsive spatial-exploration landing page with four CSS-rendered destinations, glowing portal scene, scene reset, and three editorial chapters.",
+  "interactions": [
+    "Destination buttons change the scene state and accessible selection.",
+    "Jump through plays a short portal transition.",
+    "Reset scene returns to the bedroom world."
+  ],
+  "deviations": [
+    "The original WebGPU gaussian-splat world transfer is represented with a lightweight CSS scene, not 3D capture or splat assets.",
+    "No remote assets or original site code are included."
+  ],
+  "creator": "Ian Curtis",
+  "sourcePostUrl": "https://x.com/XRarchitect/status/2112207444101541962",
+  "licenseStatus": "Reference implementation license not verified; this is an independently authored reconstruction.",
+  "designAnalysis": {
+    "signatureArt": "CSS planes form a warm room around a layered violet/cyan portal, with drifting particle fields.",
+    "motion": "Dust drifts continuously; Jump through pulses the portal for 900ms. prefers-reduced-motion removes animation.",
+    "typography": {
+      "body": "Arial, Helvetica, sans-serif; 13–15px",
+      "labels": "9–10px uppercase tracking",
+      "display": "Georgia, serif; clamp(42px, 5.3vw, 78px)"
+    },
+    "palette": {
+      "background": "#08090d",
+      "cyan": "#7ce6ff",
+      "muted": "#a09a94",
+      "foreground": "#f4f0e8",
+      "violet": "#d458ff"
+    },
+    "visualIdentity": "Immersive spatial experiment: a calm editorial column offsets a luminous portal scene.",
+    "layout": "5.5vw outer gutters; desktop 0.72fr/1.6fr hero split; selector is a full-width divider; generous 100px chapter spacing.",
+    "responsive": "Single-column hero below 850px; destination controls become a 2×2 grid below 560px; chapters stack at the same breakpoint."
+  }
+}

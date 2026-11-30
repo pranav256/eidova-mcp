@@ -1,0 +1,1 @@
+document.querySelectorAll('.v').forEach(c=>c.onclick=()=>{const open=c.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.v').forEach(x=>x.setAttribute('aria-expanded',String(x===c&&open)))});

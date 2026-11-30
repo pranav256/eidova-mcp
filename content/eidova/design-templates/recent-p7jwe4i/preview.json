@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "sourceId": "p7jwe4i",
+  "reference": "https://recent.design/i/p7jwe4i-mobile-wallet-credentials-landing",
+  "state": "light wallet credentials landing",
+  "changes": [
+    "Rebuilt the airy split hero with a floating NFC credential stack, soft blue halo and compact floating navigation.",
+    "Recreated the social-proof logo grid, three-step API explanation and local pass preview form with responsive reflow.",
+    "Added local dialogs for developer and pricing navigation plus a safe sample pass update; no wallet credential is issued."
+  ],
+  "rights": "Independent local reconstruction only. No upstream code or assets included. Brand names are illustrative reference content; no redistribution rights are asserted.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "navigation info dialog",
+      "sample pass name/type update",
+      "hero scroll",
+      "customer stories dialog"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A clean, minimal landing page for a mobile wallet credentials platform showing an NFC card mockup and animated customer logo grid for social proof.",
+    "palette": [
+      "#777",
+      "#fff",
+      "#315eea",
+      "#666",
+      "#151515",
+      "#ffffffed",
+      "#f3f4f8",
+      "#74747b"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "31 explicit font-size rules; samples: 23px, 12px, clamp(52px,6.5vw,88px), 17px."
+    },
+    "composition": "The page contains 5 semantic sections and 8 headings; its stylesheet uses grid and flex layout patterns with width constraints 440px, 190px, 420px, 480px, 700px.",
+    "responsive": "Responsive media-query breakpoints: 700px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

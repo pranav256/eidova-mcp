@@ -1,0 +1,1 @@
+const coins=document.querySelector('.coins');document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{coins.className='coins '+b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});document.querySelectorAll('.coin-button').forEach((b,i)=>b.onclick=()=>coins.classList.toggle(i?'edge':'flat'));

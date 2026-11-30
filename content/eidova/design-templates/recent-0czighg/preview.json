@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/0czighg-stripe-press-shelf",
+  "scope": "Editorial bookstore with an oversized moving 3D book cover above a moody painterly landscape, headline ticker and in-page reading spread.",
+  "interactions": [
+    "Use the previous/next catalog controls or arrow keys to rotate through book covers.",
+    "Open Book or select the cover to read a two-page local excerpt; Escape closes it."
+  ],
+  "deviations": [
+    "Independent local recreation based on the supplied recording; landscape, cover illustrations, carousel easing and original Stripe Press copy are approximated.",
+    "The local sample reader contains demonstration prose and does not load, sell or deliver the referenced books."
+  ],
+  "verification": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "primaryInteractions": true,
+    "localRuntime": true,
+    "pageErrors": 0,
+    "horizontalOverflow": false
+  },
+  "designAnalysis": {
+    "visualIdentity": "Editorial bookstore with an oversized moving 3D book cover above a moody painterly landscape, headline ticker and in-page reading spread.",
+    "palette": [
+      "#eee9dcdd",
+      "#e9e8dc",
+      "#191a16",
+      "#f7eed6",
+      "#151510",
+      "#131510dd",
+      "#eeeadd",
+      "#f8f4e9"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "5 explicit font-size rules; samples: 16px, clamp(32px,5vw,67px), clamp(25px,4vw,42px), 4em."
+    },
+    "composition": "The page contains 2 semantic sections and 0 headings; its stylesheet uses grid and flex layout patterns with width constraints 720px, 600px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, conic gradients, layered shadows, CSS filters. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 0 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Use the previous/next catalog controls or arrow keys to rotate through book covers.",
+      "Open Book or select the cover to read a two-page local excerpt; Escape closes it."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

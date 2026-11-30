@@ -1,0 +1,45 @@
+{
+  "id": "t865vsj",
+  "title": "Krea Agent Onboarding",
+  "status": "reconstructed",
+  "original": "Source-inspired creative assistant workspace with a four-step local onboarding overlay and a prompt area.",
+  "interactions": [
+    "Advance, return, skip and close the setup steps",
+    "Select illustrative tool toggles without contacting accounts",
+    "Choose local files and display their names without uploading them",
+    "Edit the sample brief and options",
+    "Create a local sample plan"
+  ],
+  "deviations": "This is a client-only interaction demo: tool choices are local and file names stay in the browser. The final plan is sample content, not an AI response or a call to a remote service.",
+  "assetNote": "The app background and onboarding art are recreated with local CSS. The original logo, assets and integrations are not bundled.",
+  "verification": "Visually checked at 1440px and 390px. Walked through all four steps and completed the local sample plan; the page has no horizontal overflow.",
+  "designAnalysis": {
+    "visualIdentity": "Krea Agent's onboarding modal walks through connecting tools like Notion and Slack, uploading brand assets, and prompting the AI to plan and execute creative work end to end.",
+    "palette": [
+      "#777",
+      "#fff",
+      "#222",
+      "#eee",
+      "#f6f6f5",
+      "#20211f",
+      "#fbfbfa",
+      "#232323"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "14 explicit font-size rules; samples: 34px, 12px, 20px, 15px."
+    },
+    "composition": "The page contains 3 semantic sections and 4 headings; its stylesheet uses grid and flex layout patterns with width constraints 33px, 40px, 660px, 34px, 290px.",
+    "responsive": "Responsive media-query breakpoints: 760px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": [
+      "Advance, return, skip and close the setup steps",
+      "Select illustrative tool toggles without contacting accounts",
+      "Choose local files and display their names without uploading them",
+      "Edit the sample brief and options",
+      "Create a local sample plan"
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

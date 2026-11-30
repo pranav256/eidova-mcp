@@ -1,0 +1,49 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/vfgog12-magnetic-ui-web-interaction",
+  "scope": "Dark Libraries.dev mobile article layout showing how a sensed magnetic field drives nearby navigation tags.",
+  "interactions": [
+    "Move or touch the tag row; the tags shift away from the pointer and nearby tags highlight.",
+    "Select a tag to keep it as the chosen library item."
+  ],
+  "deviations": [
+    "The gallery recording relies on a physical iPhone magnetometer; the standalone recreation simulates that local field from pointer/touch position instead of reading device sensors.",
+    "The example phone view is an original CSS illustration. The reference uses the actual Libraries.dev article composition."
+  ],
+  "verification": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "primaryInteractions": true,
+    "localRuntime": true,
+    "pageErrors": 0,
+    "horizontalOverflow": false
+  },
+  "designAnalysis": {
+    "visualIdentity": "Dark Libraries.dev mobile article layout showing how a sensed magnetic field drives nearby navigation tags.",
+    "palette": [
+      "#090a0c",
+      "#f1f1f2",
+      "#121821",
+      "#a9c9ff",
+      "#151619",
+      "#ccc",
+      "#e7e8eb",
+      "#121316"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "14 explicit font-size rules; samples: 21px, 17px, 25px, clamp(44px,7vw,74px)."
+    },
+    "composition": "The page contains 1 semantic section and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 980px, 38px, 700px, 48px, 405px.",
+    "responsive": "Responsive media-query breakpoints: 650px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Move or touch the tag row; the tags shift away from the pointer and nearby tags highlight.",
+      "Select a tag to keep it as the chosen library item."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

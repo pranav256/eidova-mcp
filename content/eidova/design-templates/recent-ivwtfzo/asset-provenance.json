@@ -1,0 +1,518 @@
+{
+  "liveUrl": "https://tinycomputer.co",
+  "retrievedAt": "2026-11-30T05:16:15.618Z",
+  "assets": [
+    {
+      "url": "https://tinycomputer.co/g/e25fbf4798-320.avif",
+      "file": "./assets/original-1.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/f62af1e3ce-320.avif",
+      "file": "./assets/original-2.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/5ad32dadcb-320.avif",
+      "file": "./assets/original-3.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/7b42a34941-320.avif",
+      "file": "./assets/original-4.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/e6abbb6122-600.webp",
+      "file": "./assets/original-5.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/0f9100181f-640.webp",
+      "file": "./assets/original-6.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/v/63f955fa84-320.webp",
+      "file": "./assets/original-7.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/dba2edb849-640.webp",
+      "file": "./assets/original-8.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c040f49f09-640.webp",
+      "file": "./assets/original-9.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ac888a0209-640.webp",
+      "file": "./assets/original-10.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/6a27b45f76-640.webp",
+      "file": "./assets/original-11.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/b1c87b56fd-640.webp",
+      "file": "./assets/original-12.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c0594372ab-640.webp",
+      "file": "./assets/original-13.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/7617db67c9-640.webp",
+      "file": "./assets/original-14.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/483461ef3e-640.webp",
+      "file": "./assets/original-15.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/0ce1c05189-500.webp",
+      "file": "./assets/original-16.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/7af5b545a0-640.webp",
+      "file": "./assets/original-17.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/6983ab4b36-640.webp",
+      "file": "./assets/original-18.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/2f6e20905a-640.webp",
+      "file": "./assets/original-19.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/4235ccb4ff-640.webp",
+      "file": "./assets/original-20.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/cc71f08375-640.webp",
+      "file": "./assets/original-21.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/740bad55fb-640.webp",
+      "file": "./assets/original-22.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/36eb5c41a9-640.webp",
+      "file": "./assets/original-23.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d70f475062-420.webp",
+      "file": "./assets/original-24.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/cd6335ee87-640.webp",
+      "file": "./assets/original-25.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/v/3057bfa451-320.webp",
+      "file": "./assets/original-26.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/586dfb916b-640.webp",
+      "file": "./assets/original-27.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/7de5b28554-640.webp",
+      "file": "./assets/original-28.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/afed432a01-640.webp",
+      "file": "./assets/original-29.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/9fbb23517c-400.webp",
+      "file": "./assets/original-30.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/7e23c2dc1e-640.webp",
+      "file": "./assets/original-31.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/26c786478c-640.webp",
+      "file": "./assets/original-32.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/e7a5ba49b1-640.webp",
+      "file": "./assets/original-33.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/v/fab28ec978-320.webp",
+      "file": "./assets/original-34.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c4792ea17c-640.webp",
+      "file": "./assets/original-35.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c7e2d4f81b-320.avif",
+      "file": "./assets/original-36.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/06d926dcd5-320.avif",
+      "file": "./assets/original-37.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/30e8744798-320.avif",
+      "file": "./assets/original-38.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/4652ab6f7b-640.webp",
+      "file": "./assets/original-39.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/08bd74b06e-640.webp",
+      "file": "./assets/original-40.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/a2e7224b2f-640.webp",
+      "file": "./assets/original-41.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ed13c06d13-640.webp",
+      "file": "./assets/original-42.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/bb4bca37e0-450.webp",
+      "file": "./assets/original-43.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/6eedec3b6d-640.webp",
+      "file": "./assets/original-44.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/1152fed29b-640.webp",
+      "file": "./assets/original-45.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c55d4f551e-640.webp",
+      "file": "./assets/original-46.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/6975dadb39-640.webp",
+      "file": "./assets/original-47.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/8346ce0d7d-640.webp",
+      "file": "./assets/original-48.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/1366a1f1ab-640.webp",
+      "file": "./assets/original-49.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/f3dff8971a-640.webp",
+      "file": "./assets/original-50.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/01a38853d3-640.webp",
+      "file": "./assets/original-51.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/4086dff5dd-640.webp",
+      "file": "./assets/original-52.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ff40ddccd8-640.webp",
+      "file": "./assets/original-53.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/566a2e1452-640.webp",
+      "file": "./assets/original-54.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c3c8c518da-640.webp",
+      "file": "./assets/original-55.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/5d64c68c54-640.webp",
+      "file": "./assets/original-56.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d0602ed949-640.webp",
+      "file": "./assets/original-57.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/e7260c8f45-640.webp",
+      "file": "./assets/original-58.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/0496af641f-640.webp",
+      "file": "./assets/original-59.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/0b3c5be612-640.webp",
+      "file": "./assets/original-60.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/c18c5d5731-640.webp",
+      "file": "./assets/original-61.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/1c54f3e4a8-640.webp",
+      "file": "./assets/original-62.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/v/2018771716-320.webp",
+      "file": "./assets/original-63.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/41f9ba0ae8-640.webp",
+      "file": "./assets/original-64.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/b71f9390b9-640.webp",
+      "file": "./assets/original-65.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/954154a2aa-320.avif",
+      "file": "./assets/original-66.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d5c294456d-320.avif",
+      "file": "./assets/original-67.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/2d27d9d64f-320.avif",
+      "file": "./assets/original-68.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/aca3dac953-320.avif",
+      "file": "./assets/original-69.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/da05efa06e-640.webp",
+      "file": "./assets/original-70.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/e1248b91e3-640.webp",
+      "file": "./assets/original-71.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/e4c6178fd4-564.webp",
+      "file": "./assets/original-72.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/643b54ea88-640.webp",
+      "file": "./assets/original-73.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/337f1f3c79-450.webp",
+      "file": "./assets/original-74.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/3966c5b49a-640.webp",
+      "file": "./assets/original-75.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/5310e121b1-640.webp",
+      "file": "./assets/original-76.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/8b32a60727-640.webp",
+      "file": "./assets/original-77.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/74b8be8397-640.webp",
+      "file": "./assets/original-78.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/6ec5c0f218-640.webp",
+      "file": "./assets/original-79.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/59ccac83fc-640.webp",
+      "file": "./assets/original-80.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/14ce530c33-640.webp",
+      "file": "./assets/original-81.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ff4bea9b01-640.webp",
+      "file": "./assets/original-82.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/58e400f135-640.webp",
+      "file": "./assets/original-83.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/045576a632-640.webp",
+      "file": "./assets/original-84.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/968330fe5e-600.webp",
+      "file": "./assets/original-85.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/a1ae835283-640.webp",
+      "file": "./assets/original-86.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d552b1728c-640.webp",
+      "file": "./assets/original-87.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/9f1e9e168f-640.webp",
+      "file": "./assets/original-88.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/13b0187244-640.webp",
+      "file": "./assets/original-89.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/bd1645cdec-640.webp",
+      "file": "./assets/original-90.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/9c3add64c9-640.webp",
+      "file": "./assets/original-91.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/69c87ebbf3-640.webp",
+      "file": "./assets/original-92.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/0a66888f70-640.webp",
+      "file": "./assets/original-93.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/50052c9bfa-640.webp",
+      "file": "./assets/original-94.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/962bdd83ca-480.webp",
+      "file": "./assets/original-95.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/1e6419b60e-420.webp",
+      "file": "./assets/original-96.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d6a8c0198e-500.webp",
+      "file": "./assets/original-97.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/402f801fd0-320.avif",
+      "file": "./assets/original-98.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/70d35ad004-320.avif",
+      "file": "./assets/original-99.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/4ac189f2db-320.avif",
+      "file": "./assets/original-100.avif"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ff8096e7f5-640.webp",
+      "file": "./assets/original-101.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/a897aaff84-640.webp",
+      "file": "./assets/original-102.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/dac460b7ca-640.webp",
+      "file": "./assets/original-103.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/dbdbf38d06-640.webp",
+      "file": "./assets/original-104.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/f9515d096a-640.webp",
+      "file": "./assets/original-105.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/v/543c8e3461-320.webp",
+      "file": "./assets/original-106.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d038d9aa47-640.webp",
+      "file": "./assets/original-107.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/30c9dca114-640.webp",
+      "file": "./assets/original-108.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/be37eded95-640.webp",
+      "file": "./assets/original-109.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/4e570c3720-640.webp",
+      "file": "./assets/original-110.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/a9159f3708-640.webp",
+      "file": "./assets/original-111.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/de33abb28a-640.webp",
+      "file": "./assets/original-112.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/63c75c1e37-640.webp",
+      "file": "./assets/original-113.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/1b2b5f75c3-640.webp",
+      "file": "./assets/original-114.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/d2686a51a6-640.webp",
+      "file": "./assets/original-115.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/fef086c702-640.webp",
+      "file": "./assets/original-116.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/70682c38cf-640.webp",
+      "file": "./assets/original-117.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/2545779cae-640.webp",
+      "file": "./assets/original-118.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/3b51535cc7-640.webp",
+      "file": "./assets/original-119.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/355f52b691-640.webp",
+      "file": "./assets/original-120.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/bc22eec65e-640.webp",
+      "file": "./assets/original-121.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/ad2ad1815b-640.webp",
+      "file": "./assets/original-122.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/9aef96d412-640.webp",
+      "file": "./assets/original-123.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/b4e5c2a8ee-640.webp",
+      "file": "./assets/original-124.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/16e512ce96-450.webp",
+      "file": "./assets/original-125.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/a5fafd0e93-640.webp",
+      "file": "./assets/original-126.webp"
+    },
+    {
+      "url": "https://tinycomputer.co/g/084ff17fd9-640.webp",
+      "file": "./assets/original-127.webp"
+    }
+  ],
+  "stylesheetUrls": [
+    "https://tinycomputer.co/_next/static/chunks/1g-ahz7ynhl9g.css?dpl=dpl_2RRpxqa8Uz3rACQfDWL2Da2yqdj8",
+    "https://tinycomputer.co/_next/static/chunks/3c36hzzhi3f_8.css?dpl=dpl_2RRpxqa8Uz3rACQfDWL2Da2yqdj8"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/33m0b2z-aave-cards",
+  "sourceUrl": "https://x.com/",
+  "licenseStatus": "Public reference is for review only. Original source code, fonts, brand artwork, and redistribution rights are not claimed.",
+  "scope": "Pastel careers value cards with soft gradient surfaces and ghost-like mascots.",
+  "interactions": [
+    "Select a value card to emphasize it.",
+    "Open positions link scrolls into the next section."
+  ],
+  "deviations": [
+    "Mascots are original abstract CSS shapes, not brand artwork or source 3D models."
+  ],
+  "designAnalysis": {
+    "sourceBasis": "Supplied Recent.design description and local poster frame.",
+    "composition": "Open intro column above a row of five softly overlapping value cards, followed by a quiet news section.",
+    "typography": "Rounded modern sans with a medium-weight headline and calm supporting text.",
+    "spacing": "Large white margins frame compact copy; card spacing tightens on mobile.",
+    "motion": "Cards lift subtly on hover/focus and expand for longer values.",
+    "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
+    "implementation": "Independent reconstruction with original CSS-generated visual elements."
+  }
+}

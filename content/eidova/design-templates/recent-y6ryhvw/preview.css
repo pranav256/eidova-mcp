@@ -1,0 +1,18 @@
+@theme { --font-sans: Arial, Helvetica, sans-serif; --font-mono: "Courier New", monospace; }
+html,body { min-width: 320px; margin: 0; background: black; color: #fff; font-family: Arial, Helvetica, sans-serif; }
+body { overflow-x: hidden; }
+.preview-note { position: relative; z-index: 100; height: 28px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #191919; color: #eee; font: 11px Arial, sans-serif; }
+.preview-note strong { font-weight: 500; }
+.preview-note span { color: #bbb; }
+.preview-nav { position: relative; height: 64px; z-index: 20; display: flex; align-items: center; padding: 0 24px; gap: 26px; font-size: 14px; }
+.preview-nav > span { font-size: 20px; white-space: nowrap; }
+.preview-nav i { font-style: normal; margin: 0 10px; color: #777; }
+.preview-nav div { display: flex; gap: 24px; }
+.preview-nav a { color: #ccc; text-decoration: none; }
+.preview-nav a:hover { color: #fff; }
+.preview-nav .github { margin-left: auto; }
+[data-hero-theme] { background: #000; }
+[data-hero-tabs-rule] { background: linear-gradient(to right, transparent, #fff 50%, transparent); opacity: .6; }
+[data-hero-tabs-list] button,[data-hero-tabs-copy] { cursor: pointer; }
+.gpu-fallback { position: absolute; left: 55%; right: 24px; top: 50%; font-size: 13px; color: #939393; text-align: center; }
+@media(max-width:767px) { .preview-note span { display: none; } .preview-nav { padding: 0 16px; gap: 20px; } .preview-nav div { gap: 16px; } .preview-nav .github { display: none; } .gpu-fallback { left: 24px; top: 20%; } }

@@ -1,0 +1,25 @@
+{
+  "status": "reconstructed",
+  "sourceId": "xdwftai",
+  "reference": "https://recent.design/i/xdwftai-vercel-open-source-hero",
+  "liveReference": "https://vercel.com/oss",
+  "scope": "Generic open-source ecosystem landing page with animated technology badges, project category filters and community calls to action.",
+  "interactions": [
+    "Selecting a badge updates the featured project context.",
+    "Project chips filter framework and tooling cards.",
+    "Account/workspace calls show local preview feedback."
+  ],
+  "deviations": [
+    "This is an independent open-source concept and does not use Vercel marks or source implementation.",
+    "Project cards are illustrative rather than live repository links."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Minimal open-source landing hero with soft gray card, black headline, floating colorful tool badges and clean project index.",
+    "paletteTokens": "bg #fafafa; ink #111; muted #707070; line #e8e8e8; blue #3e53dd; colorful badge accents.",
+    "typeAndScale": "Inter/system sans; 40–68px heading, 8–12px navigation and labels.",
+    "spacingAndLayout": "Centered 960×455 hero panel with badges orbiting inside; copy overlays lower panel; projects form 3-column cards.",
+    "signatureArt": "Original HTML/CSS badge stickers and geometric triangle; no Vercel logo/artwork.",
+    "responsiveBehavior": "Sticker layout recrops to panel and cards collapse to one column below 700px; entrance motion is removed for reduced motion.",
+    "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
+  }
+}

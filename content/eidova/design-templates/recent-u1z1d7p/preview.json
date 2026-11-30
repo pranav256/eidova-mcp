@@ -1,0 +1,51 @@
+{
+  "status": "reconstructed",
+  "sourceId": "u1z1d7p",
+  "reference": "https://recent.design/i/u1z1d7p-interfere-website-explorations",
+  "state": "four interactive visual directions",
+  "changes": [
+    "Created four distinct page compositions for the bug-response concept: quiet minimal, city skyline, dark workspace-first, and technical terminal.",
+    "Built a responsive illustrative incident dashboard with working All, Critical, and Needs review filters.",
+    "Added local demo/incident messages; sample data is explicitly labeled and no request is sent."
+  ],
+  "rights": "Independent local reconstruction only. Original CSS skyline and dashboard UI; no upstream code or imagery bundled. Sample event data is illustrative.",
+  "checks": {
+    "widths": [
+      1440,
+      390
+    ],
+    "pageErrors": 0,
+    "mobileOverflow": false,
+    "primaryInteractions": [
+      "four visual direction selector",
+      "incident list filters",
+      "local demo notice",
+      "scroll to dashboard"
+    ]
+  },
+  "designAnalysis": {
+    "visualIdentity": "A collection of landing page design directions for Interfere, a bug-detection SaaS, exploring light, dark, editorial, and gradient visual styles.",
+    "palette": [
+      "#fff",
+      "#79827f",
+      "#15201e",
+      "#090c0d",
+      "#303835",
+      "#d9f0e5",
+      "#0b1110",
+      "#f6f7f6"
+    ],
+    "typography": {
+      "families": [
+        "ui-monospace,Consolas,monospace"
+      ],
+      "scale": "38 explicit font-size rules; samples: 14px, 21px, 10px, clamp(43px,6vw,78px)."
+    },
+    "composition": "The page contains 3 semantic sections and 5 headings; its stylesheet uses grid and flex layout patterns with width constraints 300px, 860px, 530px, 1100px, 460px.",
+    "responsive": "Responsive media-query breakpoints: 800px, 560px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

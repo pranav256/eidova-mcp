@@ -1,0 +1,31 @@
+{
+  "title": "Henry Labs",
+  "interactions": [
+    "Primary action opens a bounded local dialog.",
+    "Range and tint controls update the material preview.",
+    "Responsive layout preserves the hero and cards on mobile."
+  ],
+  "license": "MIT",
+  "designAnalysis": {
+    "motion": "Controls and dialogs provide local interaction; reduced motion is respected.",
+    "responsive": "Two-column hero and three-card grid collapse below 740px.",
+    "palette": {
+      "bg": "#0b0a0f",
+      "accent": "#b78cff",
+      "panel": "#171321"
+    },
+    "visualIdentity": "A focused operating layer for teams making complex work feel simple.",
+    "spacing": "5vw chrome, 10vw section gutters, 17px card gaps and 84–110px section rhythm.",
+    "typeStack": "Inter, Arial, sans-serif with Courier New metadata and Georgia italic emphasis.",
+    "artTreatment": "Original layered CSS material treatment adapted to the reference direction."
+  },
+  "deviations": [
+    "Original CSS reconstruction; supplied media is not bundled.",
+    "Copy and art are illustrative placeholders."
+  ],
+  "reference": "https://recent.design/i/d1hsofz",
+  "scope": "A focused operating layer for teams making complex work feel simple.",
+  "status": "reconstructed",
+  "sourcePost": "",
+  "id": "d1hsofz"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ld870xq",
+  "title": "Ice Fracture Hero",
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/ld870xq-ice-fracture-hero-animation",
+  "sourcePost": "https://x.com/kaolti/status/2095645001262764278",
+  "license": "MIT",
+  "scope": "Complete Frostbreak studio landing page with a monochrome fracture-inspired hero, manifesto, three project cards and contact form.",
+  "interactions": [
+    "Break/reform button animates the original CSS shard mark and exposes pressed state.",
+    "Contact buttons open an accessible dialog with email and project fields.",
+    "Mobile navigation expands and closes after anchor selection."
+  ],
+  "deviations": [
+    "Ice monogram and shards are original CSS shapes rather than a Fable/WebGPU effect.",
+    "Project art and copy are original placeholders; no reference images, videos, logos or fonts are bundled."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Monochrome cinematic studio page with quiet navigation, oversized centered type and a fractured ice monogram.",
+    "palette": {
+      "bg": "#08090a",
+      "surface": "#111416",
+      "text": "#f1f2f2",
+      "muted": "#919596",
+      "line": "#303335",
+      "accent": "#dce4e8"
+    },
+    "typeStack": "Inter, Arial, sans-serif; Courier New labels; Georgia italic emphasis; hero clamp(48px, 8.2vw, 116px).",
+    "spacing": "4.2vw navigation, 10vw editorial gutters, 22px card gaps; 4/8/12/16/24/32 scale approximation.",
+    "artTreatment": "CSS gradient ice letter with shard lines, radial night field, and three abstract project panels.",
+    "motion": "Break/reform button rotates and separates shard lines; small hover lifts; reduced-motion disables transitions.",
+    "responsive": "Single-column manifesto/work/closing below 700px; mobile navigation expands; coordinates are removed."
+  }
+}

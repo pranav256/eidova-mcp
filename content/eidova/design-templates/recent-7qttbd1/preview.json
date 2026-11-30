@@ -1,0 +1,51 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/7qttbd1-x-com",
+  "scope": "AccessGrid homepage hero and compact floating navigation with a two-column illustrated developer dropdown.",
+  "interactions": [
+    "Open Developers or Pricing with hover, click or keyboard focus and activation; Escape and outside click dismiss the dropdown.",
+    "Developer tiles contain live rotating linework, scrolling binary digits and a drawing chart.",
+    "Navigation items show explicit local-preview feedback; the wallet demo toggles access feedback."
+  ],
+  "deviations": [
+    "Original exact fonts, logos, NFC artwork and SVG illustrations are approximated with system fonts and original CSS/SVG drawings.",
+    "Destination pages and real account, access-control and sales services are not included."
+  ],
+  "verification": {
+    "viewports": [
+      1440,
+      390
+    ],
+    "primaryInteractions": true,
+    "localRuntime": true,
+    "pageErrors": 0,
+    "horizontalOverflow": false
+  },
+  "designAnalysis": {
+    "visualIdentity": "AccessGrid homepage hero and compact floating navigation with a two-column illustrated developer dropdown.",
+    "palette": [
+      "#fff",
+      "#777",
+      "#f7f7f9",
+      "#17181b",
+      "#fffffffa",
+      "#315fff",
+      "#f0f0f4",
+      "#315bff"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "21 explicit font-size rules; samples: 25px, 12px, 11px, 10px."
+    },
+    "composition": "The page contains 3 semantic sections and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 1200px, 570px, 43px, 180px, 32px.",
+    "responsive": "Responsive media-query breakpoints: 650px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, rounded surfaces, 4 keyframe animations. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. 4 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
+    "interactions": [
+      "Open Developers or Pricing with hover, click or keyboard focus and activation; Escape and outside click dismiss the dropdown.",
+      "Developer tiles contain live rotating linework, scrolling binary digits and a drawing chart.",
+      "Navigation items show explicit local-preview feedback; the wallet demo toggles access feedback."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

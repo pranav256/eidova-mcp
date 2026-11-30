@@ -1,0 +1,39 @@
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/olso2y8-quartr-poster-web-experience",
+  "scope": "Immersive, company-specific editorial poster with dramatic central portrait silhouette, glowy blue halo, date line, bespoke headline and pager.",
+  "interactions": [
+    "Use arrows, keyboard or dot indicators to switch among four distinct poster palettes and stories.",
+    "Select the artwork to open the local company story overlay; Escape closes it."
+  ],
+  "deviations": [
+    "Posters use entirely original company names and CSS-rendered silhouettes rather than copied company posters, logos, source artwork or trademarks.",
+    "Cinematic imagery uses layered CSS lighting and an original silhouette with locally written editorial copy."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Immersive, company-specific editorial poster with dramatic central portrait silhouette, glowy blue halo, date line, bespoke headline and pager.",
+    "palette": [
+      "#10151e",
+      "#edf1f7",
+      "#b9c0ce",
+      "#cbd7e6",
+      "#10172288",
+      "#8797aa",
+      "#06090ff0",
+      "#adb4c2"
+    ],
+    "typography": {
+      "families": "System/browser defaults; no local font files are required.",
+      "scale": "2 explicit font-size rules; samples: 12px, 20px."
+    },
+    "composition": "The page contains 1 semantic section and 1 heading; its stylesheet uses grid and flex layout patterns with width constraints 260px, 40px, 560px, 600px, 175px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains linear gradients, radial gradients, layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "CSS transitions are present. No CSS animation declaration was detected. Reduced-motion overrides are present.",
+    "interactions": [
+      "Use arrows, keyboard or dot indicators to switch among four distinct poster palettes and stories.",
+      "Select the artwork to open the local company story overlay; Escape closes it."
+    ],
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}

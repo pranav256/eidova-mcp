@@ -1,0 +1,42 @@
+{
+  "status": "source-adapted",
+  "sourceId": "lzxaebw",
+  "originalUrl": "https://polar.sh/field-guide",
+  "revision": "5ec861a74459341fed7574a89eae4552f9b4e15a",
+  "license": "Apache-2.0",
+  "changes": [
+    "Actual FieldGuide React components, SVG drawings, chapter navigation, simulations and animations are bundled unchanged.",
+    "Arial and Courier New system fonts replace the upstream fonts; header mark is a local placeholder.",
+    "Next.js Link uses a local anchor adapter; sandbox-incompatible history updates are ignored.",
+    "Live signup integration is replaced by a local form with the same compact fields and explicit no-send feedback.",
+    "A 28px review notice is added above the original viewport."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Polar's landing page for its agent-first metering and billing engine, featuring an animated geometric logo assembling on a dark background above a ten-feature grid.",
+    "palette": [
+      "#141414",
+      "#d8d8d8",
+      "#aaa",
+      "#1b1b1b",
+      "#ddd",
+      "#1f1f1f",
+      "#b8b8b8",
+      "#fff"
+    ],
+    "typography": {
+      "families": [
+        "var(--font-sans)",
+        "var(--font-mono)",
+        "var(--default-font-family, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\")",
+        "var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace)"
+      ],
+      "scale": "15 explicit font-size rules; samples: 9px, 1em, 11px, 13px."
+    },
+    "composition": "The page contains 0 semantic sections and 0 headings; its stylesheet uses grid and flex layout patterns with width constraints 600px, 520px, 560px, 340px.",
+    "responsive": "Responsive media-query breakpoints: 600px. Narrow view behavior is defined in the preview CSS.",
+    "artTreatment": "The CSS contains layered shadows, CSS filters, rounded surfaces. No screenshot or review image is needed to render this page.",
+    "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
+    "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
+    "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
+  }
+}
