@@ -36,5 +36,7 @@
       "Keyboard targets and reduced motion are supported."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Cloud Threads",
+  "referenceTitle": "Cloudflare Workers Animation"
 }

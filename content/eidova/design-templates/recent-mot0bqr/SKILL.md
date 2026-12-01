@@ -1,6 +1,6 @@
 ---
 name: recent-mot0bqr
-description: "Adapt this runnable website reconstruction: Enter the Spectrum."
+description: "Adapt this runnable Eidova website theme: Eidova Chromatic Drift"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Enter the Spectrum
+# Eidova Chromatic Drift
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

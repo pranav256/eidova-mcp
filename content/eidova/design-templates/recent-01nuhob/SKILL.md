@@ -1,6 +1,6 @@
 ---
 name: recent-01nuhob
-description: "Adapt this runnable website reconstruction: Prefer Taste Quiz."
+description: "Adapt this runnable Eidova website theme: Eidova Taste Atlas"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Prefer Taste Quiz
+# Eidova Taste Atlas
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

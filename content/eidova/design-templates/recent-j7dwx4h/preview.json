@@ -19,5 +19,7 @@
     "signatureArt": "Original inline SVG parrot and CSS cards/ground.",
     "responsiveBehavior": "Hero stacks copy over mascot on phone; floating elements remain decoratively placed; reduced motion disables animation.",
     "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
-  }
+  },
+  "name": "Eidova Daily Words",
+  "referenceTitle": "Spanish Learning App Website"
 }

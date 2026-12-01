@@ -20,5 +20,7 @@
     "signatureArt": "CSS grid plus original HTML document and SVG trendline.",
     "responsiveBehavior": "At 760px sections stack and nav collapses.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Information Weave",
+  "referenceTitle": "Tensorlake Brand & Website"
 }

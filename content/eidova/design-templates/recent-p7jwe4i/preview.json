@@ -45,5 +45,7 @@
     "motion": "CSS transitions are present. No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Pocket Pass",
+  "referenceTitle": "Mobile Wallet"
 }

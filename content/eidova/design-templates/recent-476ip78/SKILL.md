@@ -1,6 +1,6 @@
 ---
 name: recent-476ip78
-description: "Adapt this runnable website reconstruction: Mike Barton portfolio boarding pass intro."
+description: "Adapt this runnable Eidova website theme: Eidova Boarding Folio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Mike Barton portfolio boarding pass intro
+# Eidova Boarding Folio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -30,5 +30,7 @@
     "artTreatment": "Layered CSS glass panes with translucent borders, blur, gradients and skewed panel grid.",
     "motion": "Live range controls update dispersion/transmission and tint; panel transitions are short and reduced-motion safe.",
     "responsive": "Hero glass grid changes to two columns; playground and material cards stack under 720px."
-  }
+  },
+  "name": "Eidova Prism Lab",
+  "referenceTitle": "Glass Website"
 }

@@ -20,5 +20,7 @@
     "motion": "Tabs change active state and scroll to content; central art responds to palette selection.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Practice Notes",
+  "referenceTitle": "About Page Design"
 }

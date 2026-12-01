@@ -1,6 +1,6 @@
 ---
 name: recent-0flzv7d
-description: "Adapt this independently authored security website theme: Beacon Security."
+description: "Adapt this runnable Eidova website theme: Eidova Beacon Security"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Beacon Security
+# Eidova Beacon Security
 
 Read DESIGN.md before adapting the full-page HTML, CSS radar artwork and local interaction. CSS, JavaScript and all art in this package were authored for this theme under the included MIT license. The page uses no third-party assets or external services.
 

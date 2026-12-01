@@ -1,6 +1,6 @@
 ---
 name: recent-giax8gr
-description: "Independent developer-platform website theme with a light/dark switch, typographic reveal and terminal preview."
+description: "Adapt this runnable Eidova website theme: Eidova Switchyard"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Switchyard — Make the work visible
+# Eidova Switchyard
 
 Read `DESIGN.md` before adapting. `index.html`, `styles.css` and `app.js` are a complete, runnable theme with no remote dependencies.
 

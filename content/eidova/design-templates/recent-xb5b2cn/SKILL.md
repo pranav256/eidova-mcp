@@ -1,6 +1,6 @@
 ---
 name: recent-xb5b2cn
-description: "Adapt this runnable website reconstruction: Homemade Birthday Invite."
+description: "Adapt this runnable Eidova website theme: Eidova Homemade Gathering"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Homemade Birthday Invite
+# Eidova Homemade Gathering
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

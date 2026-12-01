@@ -20,5 +20,7 @@
     "motion": "Pointer position steers two laser beams; a toggle disables them. Reduced motion freezes the creature.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Beamline",
+  "referenceTitle": "404 Laser Beams"
 }

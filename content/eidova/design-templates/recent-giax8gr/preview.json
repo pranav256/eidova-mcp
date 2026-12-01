@@ -31,5 +31,6 @@
     ],
     "reuse": "Replace demo identity and command output; retain the semantic source headline, working theme control and reduced-motion support."
   },
-  "referenceTitle": "OpenCode Reloaded"
+  "referenceTitle": "OpenCode Reloaded",
+  "name": "Eidova Switchyard"
 }

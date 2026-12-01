@@ -1,6 +1,6 @@
 ---
 name: recent-7eq5d9w
-description: "Adapt this runnable website reconstruction: Koi Fish Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Stillwater"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Koi Fish Hero
+# Eidova Stillwater
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

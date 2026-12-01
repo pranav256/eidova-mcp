@@ -1,6 +1,6 @@
 ---
 name: recent-s9khfmu
-description: "Adapt this runnable website reconstruction: Calendly Pinned Scroll."
+description: "Adapt this runnable Eidova website theme: Eidova Meeting Flow"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Calendly Pinned Scroll
+# Eidova Meeting Flow
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

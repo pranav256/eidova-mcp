@@ -1,6 +1,6 @@
-# Krea Agent Onboarding
+# Eidova First Creation
 
-Krea Agent's onboarding modal walks through connecting tools like Notion and Slack, uploading brand assets, and prompting the AI to plan and execute creative work end to end.
+A creative-tool onboarding flow with connection choices, brand-asset upload and a prompt-led introduction.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ Krea Agent's onboarding modal walks through connecting tools like Notion and Sla
 
 Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

@@ -32,5 +32,7 @@
     "signatureArt": "Six CSS art frames assembled into an asymmetric collage with portrait, screen and color studies.",
     "motion": "IntersectionObserver reveals collage; explicit light/dark toggle; reduced-motion-safe transition.",
     "responsive": "Navigation moves into top row; collage cards reposition and shrink; copy measure stays constrained."
-  }
+  },
+  "name": "Eidova Outline Studio",
+  "referenceTitle": "Wireframe Studio About Page"
 }

@@ -45,5 +45,7 @@
       "Shop, navigation and account actions show explicit local-preview feedback."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Material Store",
+  "referenceTitle": "Vercel Store Shader Effect"
 }

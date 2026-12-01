@@ -1,6 +1,6 @@
 ---
 name: recent-ymo5lai
-description: "Adapt this runnable website reconstruction: Lightspark Website."
+description: "Adapt this runnable Eidova website theme: Eidova Lightpath"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Lightspark Website
+# Eidova Lightpath
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

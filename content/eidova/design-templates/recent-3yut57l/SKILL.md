@@ -1,6 +1,6 @@
 ---
 name: recent-3yut57l
-description: "Adapt this runnable website reconstruction: Design Agency Website."
+description: "Adapt this runnable Eidova website theme: Eidova Northline"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Design Agency Website
+# Eidova Northline
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -8,8 +8,7 @@
     "Actual FieldGuide React components, SVG drawings, chapter navigation, simulations and animations are bundled unchanged.",
     "Arial and Courier New system fonts replace the upstream fonts; header mark is a local placeholder.",
     "Next.js Link uses a local anchor adapter; sandbox-incompatible history updates are ignored.",
-    "Live signup integration is replaced by a local form with the same compact fields and explicit no-send feedback.",
-    "A 28px review notice is added above the original viewport."
+    "Live signup integration is replaced by a local form with the same compact fields and explicit no-send feedback."
   ],
   "designAnalysis": {
     "visualIdentity": "Polar's landing page for its agent-first metering and billing engine, featuring an animated geometric logo assembling on a dark background above a ten-feature grid.",
@@ -38,5 +37,7 @@
     "motion": "No CSS animation declaration was detected. Check motion against the browser preference before adapting.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Meterbook",
+  "referenceTitle": "Agent-first Billing"
 }

@@ -20,5 +20,7 @@
     "signatureArt": "Radial-gradient CSS glass orbs with layered highlights.",
     "responsiveBehavior": "Phone mockups stack and project list becomes one column.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Pocket Gallery",
+  "referenceTitle": "WebGL Mobile Gallery"
 }

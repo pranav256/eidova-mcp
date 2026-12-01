@@ -1,6 +1,6 @@
 ---
 name: recent-2ssskgs
-description: "Adapt this runnable website reconstruction: Softie Interactive Toy."
+description: "Adapt this runnable Eidova website theme: Eidova Plushform"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Softie Interactive Toy
+# Eidova Plushform
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

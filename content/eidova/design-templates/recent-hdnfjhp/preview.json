@@ -34,5 +34,7 @@
       "The view controls and coin buttons also work on touch."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Mint Motion",
+  "referenceTitle": "CSS Coin Hover Effects"
 }

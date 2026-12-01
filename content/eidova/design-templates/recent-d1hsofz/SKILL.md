@@ -1,6 +1,6 @@
 ---
 name: recent-d1hsofz
-description: "Adapt this runnable website reconstruction: Henry Labs."
+description: "Adapt this runnable Eidova website theme: Eidova Matter Lab"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Henry Labs
+# Eidova Matter Lab
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

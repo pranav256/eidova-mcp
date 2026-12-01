@@ -1,6 +1,6 @@
 ---
 name: recent-94slfma
-description: "Adapt this runnable website reconstruction: Claimed Waitlist Landing Page."
+description: "Adapt this runnable Eidova website theme: Eidova Memory Map"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Claimed Waitlist Landing Page
+# Eidova Memory Map
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

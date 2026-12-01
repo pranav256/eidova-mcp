@@ -36,5 +36,7 @@
       "The process navigation reflows into two columns on mobile."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Pixel Curtain",
+  "referenceTitle": "Pixellated Section"
 }

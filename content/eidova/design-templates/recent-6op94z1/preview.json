@@ -19,5 +19,7 @@
     "motion": "Theme switch changes the full canvas; collage artifacts can be dragged or nudged with Alt+Arrow keys.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Meadow Folio",
+  "referenceTitle": "Juliette K Portfolio Site"
 }

@@ -1,6 +1,6 @@
 ---
 name: recent-z0eie9v
-description: "Adapt this runnable website reconstruction: Trestle Inc.."
+description: "Adapt this runnable Eidova website theme: Eidova Trestle Works"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Trestle Inc.
+# Eidova Trestle Works
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

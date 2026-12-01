@@ -47,5 +47,7 @@
       "Navigation items show explicit local-preview feedback; the wallet demo toggles access feedback."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Passage Menu",
+  "referenceTitle": "AccessGrid Nav Dropdown"
 }

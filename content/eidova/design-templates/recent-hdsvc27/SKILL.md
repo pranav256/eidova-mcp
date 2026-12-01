@@ -1,6 +1,6 @@
 ---
 name: recent-hdsvc27
-description: "Adapt this runnable website reconstruction: Interactive Image Explorer."
+description: "Adapt this runnable Eidova website theme: Eidova Image Field"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Interactive Image Explorer
+# Eidova Image Field
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-y6ryhvw
-description: "Adapt this runnable website reconstruction: vgpu."
+description: "Adapt this runnable Eidova website theme: Eidova Render Lab"
 od:
   mode: prototype
   surface: web
@@ -9,8 +9,8 @@ od:
     entry: index.html
 ---
 
-# vgpu
+# Eidova Render Lab
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 
-This is an independent reconstruction of the public reference, not its original source. Replace sample content and brand identifiers before reuse. See `preview.json` for attribution, implementation scope and known differences.
+This theme adapts licensed upstream source. Keep its included license and copyright notices when redistributing the code. See `preview.json` for source provenance and the changes made for Eidova.

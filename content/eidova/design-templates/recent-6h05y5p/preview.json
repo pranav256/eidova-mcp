@@ -41,5 +41,7 @@
       "Hero artwork advances with scroll; keyboard activation and project/catalog view toggles"
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Index Office",
+  "referenceTitle": "The Design Office"
 }

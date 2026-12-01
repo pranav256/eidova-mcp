@@ -1,6 +1,6 @@
 ---
 name: recent-5zugeyb
-description: "Adapt this runnable website reconstruction: WebGL Mobile Gallery."
+description: "Adapt this runnable Eidova website theme: Eidova Pocket Gallery"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# WebGL Mobile Gallery
+# Eidova Pocket Gallery
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

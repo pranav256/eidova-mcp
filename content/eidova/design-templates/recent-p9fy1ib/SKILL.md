@@ -1,6 +1,6 @@
 ---
 name: recent-p9fy1ib
-description: "Adapt this runnable website reconstruction: Animated 404 Page."
+description: "Adapt this runnable Eidova website theme: Eidova Missing Motion"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Animated 404 Page
+# Eidova Missing Motion
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

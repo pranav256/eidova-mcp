@@ -45,5 +45,7 @@
       "Select a tag to keep it as the chosen library item."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Magnetic Field",
+  "referenceTitle": "Magnetic UI"
 }

@@ -34,5 +34,7 @@
     "visualIdentity": "Cinematic dark creative tool with a star field, clear central headline and glowing prompt surface.",
     "layout": "5vw header; centered hero; composer capped at 860px; three-card prompt grid; two-column about block.",
     "responsive": "Composer controls reflow into two compact rows below 500px; examples stack; about becomes one column."
-  }
+  },
+  "name": "Eidova Makefield",
+  "referenceTitle": "Krea Agent"
 }

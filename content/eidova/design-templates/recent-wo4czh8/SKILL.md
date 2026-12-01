@@ -1,6 +1,6 @@
 ---
 name: recent-wo4czh8
-description: "Adapt this runnable website reconstruction: Mobile Wallet Landing Page."
+description: "Adapt this runnable Eidova website theme: Eidova Wallet Passage"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Mobile Wallet Landing Page
+# Eidova Wallet Passage
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

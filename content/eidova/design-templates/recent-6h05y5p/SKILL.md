@@ -1,6 +1,6 @@
 ---
 name: recent-6h05y5p
-description: "Adapt this runnable website reconstruction: The Design Office."
+description: "Adapt this runnable Eidova website theme: Eidova Index Office"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# The Design Office
+# Eidova Index Office
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

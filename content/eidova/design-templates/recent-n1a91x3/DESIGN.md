@@ -1,6 +1,6 @@
-# NEWYORKOVER
+# Eidova City Afterhours
 
-COVERS / 1925—2026 / A century, stacked.
+A stacked editorial cover archive that uses a century-scale timeline to organize its visual index.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ COVERS / 1925—2026 / A century, stacked.
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

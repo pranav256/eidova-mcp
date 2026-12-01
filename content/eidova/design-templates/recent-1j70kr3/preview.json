@@ -19,5 +19,7 @@
     "signatureArt": "Original CSS-created page thumbnails and orbit geometry.",
     "responsiveBehavior": "Orbit scales and repositions at <=780px; cards retain selection and detail interaction.",
     "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
-  }
+  },
+  "name": "Eidova Object Suite",
+  "referenceTitle": "S26 Framer Template Suite"
 }

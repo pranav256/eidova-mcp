@@ -45,5 +45,7 @@
       "Go back to change a choice, review a generated preference profile, or start over."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Taste Atlas",
+  "referenceTitle": "Prefer Taste Quiz"
 }

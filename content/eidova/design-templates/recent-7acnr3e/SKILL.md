@@ -1,6 +1,6 @@
 ---
 name: recent-7acnr3e
-description: "Adapt this runnable website reconstruction: Morphing 404 Page."
+description: "Adapt this runnable Eidova website theme: Eidova Lost Shape"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Morphing 404 Page
+# Eidova Lost Shape
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

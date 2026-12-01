@@ -81,22 +81,28 @@ test('Recent theme import excludes unlicensed source adaptations and commercial 
     await mkdir(scriptDir, { recursive: true });
     await mkdir(path.join(content, 'design-templates'), { recursive: true });
     await mkdir(path.join(content, 'design-templates/recent-independent'), { recursive: true });
+    await mkdir(path.join(content, 'design-templates/recent-curated'), { recursive: true });
     await mkdir(path.join(source, 'previews/allowed'), { recursive: true });
     await mkdir(path.join(source, 'previews/commercial'), { recursive: true });
     await mkdir(path.join(source, 'previews/no-redistribution'), { recursive: true });
     await mkdir(path.join(source, 'previews/apache'), { recursive: true });
     await copyFile(new URL('../scripts/import-recent-themes.mjs', import.meta.url), path.join(scriptDir, 'import-recent-themes.mjs'));
     await writeFile(path.join(content, 'design-templates/recent-independent/index.html'), '<!doctype html><title>Independent</title>');
+    const curatedHtml = '<!doctype html><title>Eidova curated theme</title>';
+    const curated = { kind: 'design-templates', id: 'recent-curated', curated: true,
+      sourcePath: 'design-templates/recent-curated', name: 'Eidova curated theme', files: [] };
+    await writeFile(path.join(content, curated.sourcePath, 'index.html'), curatedHtml);
     await writeFile(path.join(content, 'index.json'), JSON.stringify({ entries: [{
       kind: 'design-templates', id: 'recent-independent', origin: 'independent-rebuild',
       sourcePath: 'design-templates/recent-independent', name: 'Independent theme', files: [],
-    }] }));
+    }, curated] }));
     await writeFile(path.join(source, 'catalog.json'), JSON.stringify({ entries: [
       { id: 'allowed', title: 'Allowed', description: 'Independent reconstruction.', source: { status: 'reference-only' }, collection: 'recent' },
       { id: 'commercial', title: 'Commercial', description: 'Paid template.', source: { status: 'license-required' }, collection: 'recent' },
       { id: 'no-redistribution', title: 'Restricted', description: 'Public capture.', source: { status: 'reference-only' }, collection: 'recent' },
       { id: 'apache', title: 'Apache', description: 'Licensed source adaptation.', source: { status: 'partial-source' }, collection: 'recent' },
-      ...Array.from({ length: 161 }, (_, index) => ({ id: `unused-${index}`, title: `Unused ${index}`, description: 'Unused.', source: { status: 'reference-only' }, collection: 'recent' })),
+      { id: 'curated', title: 'Old reference', source: { status: 'license-required' }, collection: 'recent' },
+      ...Array.from({ length: 160 }, (_, index) => ({ id: `unused-${index}`, title: `Unused ${index}`, description: 'Unused.', source: { status: 'reference-only' }, collection: 'recent' })),
     ] }));
     await writeFile(path.join(source, 'choices.json'), JSON.stringify({ decisions: { allowed: 'reject', commercial: 'accept', 'no-redistribution': 'accept' } }));
     for (const id of ['allowed', 'commercial', 'no-redistribution', 'apache']) {
@@ -113,7 +119,9 @@ test('Recent theme import excludes unlicensed source adaptations and commercial 
     const run = spawnSync(process.execPath, [path.join(scriptDir, 'import-recent-themes.mjs'), source], { encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     const index = JSON.parse(await readFile(path.join(content, 'index.json'), 'utf8'));
-    assert.deepEqual(index.entries.map(entry => entry.id), ['recent-allowed', 'recent-apache', 'recent-independent']);
+    assert.deepEqual(index.entries.map(entry => entry.id), ['recent-allowed', 'recent-apache', 'recent-curated', 'recent-independent']);
+    assert.deepEqual(index.entries.find(entry => entry.id === 'recent-curated'), curated);
+    assert.equal(await readFile(path.join(content, curated.sourcePath, 'index.html'), 'utf8'), curatedHtml);
     assert.equal(index.entries.find(entry => entry.id === 'recent-independent').origin, 'independent-rebuild');
     assert.equal(await readFile(path.join(content, 'design-templates/recent-independent/index.html'), 'utf8'), '<!doctype html><title>Independent</title>');
     assert.equal(index.entries[1].license, 'Apache-2.0');

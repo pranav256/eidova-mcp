@@ -1,6 +1,6 @@
 ---
 name: recent-94h2ciu
-description: "Adapt this runnable website reconstruction: Crumple Changelog."
+description: "Adapt this runnable Eidova website theme: Eidova Release Paper"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Crumple Changelog
+# Eidova Release Paper
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

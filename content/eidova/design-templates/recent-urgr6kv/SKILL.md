@@ -1,6 +1,6 @@
 ---
 name: recent-urgr6kv
-description: "Adapt this runnable website reconstruction: Crumpled Paper Unfold."
+description: "Adapt this runnable Eidova website theme: Eidova Unfold"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Crumpled Paper Unfold
+# Eidova Unfold
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-6op94z1
-description: "Adapt this runnable website reconstruction: Juliette K Portfolio Site."
+description: "Adapt this runnable Eidova website theme: Eidova Meadow Folio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Juliette K Portfolio Site
+# Eidova Meadow Folio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

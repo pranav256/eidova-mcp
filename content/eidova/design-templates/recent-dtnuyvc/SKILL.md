@@ -1,6 +1,6 @@
 ---
 name: recent-dtnuyvc
-description: "Adapt this runnable website reconstruction: Casino Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Midnight Club"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Casino Hero
+# Eidova Midnight Club
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

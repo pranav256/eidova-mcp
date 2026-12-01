@@ -1,6 +1,6 @@
 ---
 name: recent-qyj74f8
-description: "Adapt this runnable website reconstruction: Personal Site Easter Egg."
+description: "Adapt this runnable Eidova website theme: Eidova Hidden Room"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Personal Site Easter Egg
+# Eidova Hidden Room
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

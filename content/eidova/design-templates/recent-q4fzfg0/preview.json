@@ -20,5 +20,7 @@
     "signatureArt": "Hand-authored HTML dashboard and SVG chart.",
     "responsiveBehavior": "Mobile nav and insight panel reflow; dashboard rail hides on phones.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Clear Signal",
+  "referenceTitle": "Profound Website"
 }

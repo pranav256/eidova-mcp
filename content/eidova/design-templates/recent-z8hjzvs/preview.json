@@ -8,9 +8,9 @@
     "Recreated the isometric room navigation as an independently drawn interactive SVG mancave with six color-coded rooms, selectable furniture, drag-to-look, keyboard rotation, zoom, theme and optional generated tone.",
     "The small lower-left mancave opens a fullscreen room explorer; project cards open local previews. Search, map, calendar and color tiles contain usable local demo controls.",
     "The source footage shows a custom three-dimensional room; this reconstruction uses authored isometric line art. The current live portfolio has a different project grid than the referenced scene.",
-    "Fourteen publicly served portfolio images were saved in this local review preview. Their reuse rights were not verified."
+    "The 14 captured portfolio image files were removed and replaced with authored SVG interface studies."
   ],
-  "assetNotice": "assets/work-*.webp are third-party portfolio artwork retained solely inside the local review preview for visual comparison. No license or redistribution permission was verified. Remove these files before any public package or deployment unless separately cleared.",
+  "assetNotice": "Captured third-party portfolio images were removed. The included interface illustrations are authored SVG studies.",
   "checks": {
     "widths": [
       1440,
@@ -50,5 +50,7 @@
     "motion": "CSS transitions are present. 0 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Personal Ledger",
+  "referenceTitle": "Personal Portfolio Site"
 }

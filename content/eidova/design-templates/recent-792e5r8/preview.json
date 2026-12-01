@@ -35,5 +35,7 @@
       "Story actions open local reading dialogs that close with Escape or the close control."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Evening Edition",
+  "referenceTitle": "The Blue Hour Newspaper"
 }

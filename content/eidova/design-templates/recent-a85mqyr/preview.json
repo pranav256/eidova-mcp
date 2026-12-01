@@ -19,5 +19,7 @@
     "signatureArt": "CSS chamfered cartridge shells with simple abstract labels.",
     "responsiveBehavior": "Cards form 2 columns; chapter details stack below 520px.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Cartridge Archive",
+  "referenceTitle": "Cartridge Timeline"
 }

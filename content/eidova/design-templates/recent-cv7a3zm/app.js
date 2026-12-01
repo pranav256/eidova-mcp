@@ -1,25 +1,151 @@
 const projects = [
-  { title:'Poolside identity', category:'Brand & Motion', file:'poolside-logo-ident-poster.webp', kind:'monitor', description:'A study in motion and identity for Poolside, shown as a floating CRT display.' },
-  { title:'Sketch, but make it smile', category:'Icon Craft', file:'sketch-emoji-laughing.webp', kind:'sticker', description:'A faceted diamond, reimagined with a playful expression.' },
-  { title:'The Trailblazer', category:'Merch & Illustration', file:'the-trailblazer-patch.webp', kind:'sticker', description:'An embroidered patch with a bold, tactile character.' },
-  { title:'Vibe Coding', category:'Lettering & Merch', file:'sticker-vibe-coding.webp', kind:'sticker', description:'Expressive lettering that borrows the energy of a vintage sticker.' },
-  { title:'Documents', category:'Product & Icon Design', file:'documents.webp', kind:'sticker', description:'A dimensional icon exploration for the digital things we work with.' },
-  { title:'Poolside topography', category:'Generative Motion', file:'poolside-topography-poster.webp', kind:'poster', description:'Contours, fields and motion studies for a new visual language.' },
-  { title:'A deeper dive', category:'Illustration & Brand', file:'a-deeper-dive.webp', kind:'poster', description:'A geometric exploration of depth, space and discovery.' },
-  { title:'Poolside Labs', category:'Brand & Illustration', file:'poolside-labs.webp', kind:'poster', description:'A visual system built from geometric experiments and playful objects.' },
-  { title:'Core', category:'Illustration', file:'core.webp', kind:'poster', description:'A compact visual exploration of form and structure.' },
-  { title:'Poolside app icon', category:'Motion & Product', file:'poolside-app-icon-reveal-poster.webp', kind:'monitor', description:'An app icon reveal framed as a small object with its own personality.' },
-  { title:'Build in motion', category:'Motion Design', file:'pic-build-poster.webp', kind:'monitor', description:'A kinetic project display, reconstructed inside an interactive CRT object.' },
-  { title:'DX Platform', category:'Merch & Identity', file:'dx-platform-patch.webp', kind:'sticker', description:'A textured badge designed to travel beyond the screen.' },
-  { title:'v0 Matrix', category:'Brand & Motion', file:'v0-matrix.webp', kind:'poster', description:'A pattern study built around a recognizable technology identity.' },
-  { title:'Atlas', category:'Illustration & Merch', file:'atlas-sticker.webp', kind:'sticker', description:'A small graphic object with a bold, dimensional silhouette.' },
-  { title:'Real life to the limit', category:'Lettering & Merch', file:'rl2l-sticker.webp', kind:'sticker', description:'Lettering and a graphic treatment made for a sticker.' },
-  { title:'Next.js', category:'Brand & Merch', file:'nextjs-patch.webp', kind:'sticker', description:'A compact badge for a familiar developer tool.' },
-  { title:'GameTrack', category:'Product & Icon Craft', file:'gametrack-ps.webp', kind:'icon-tile', description:'A playful object at the intersection of product design and icon craft.' },
-  { title:'Daybridge', category:'Icon Craft', file:'daybridge-blueprint-icon.webp', kind:'sticker', description:'A blueprint-like app icon with careful linework and dimension.' },
-  { title:'Etch-a-Sketch', category:'3D & Icon Craft', file:'etch-a-sketch.webp', kind:'sticker', description:'A familiar analog object translated into a playful digital icon.' },
-  { title:'The Splash', category:'Illustration', file:'the-splash-2.webp', kind:'sticker', description:'An expressive graphic study that keeps the object at the center.' },
-  { title:'Kawaii diamond', category:'Icon Craft', file:'kawaii-diamond.webp', kind:'sticker', description:'A small, expressive diamond character.' }
+  {
+    "title": "Tidal Signal",
+    "category": "Identity & Motion",
+    "file": "object-study-01.svg",
+    "kind": "monitor",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Small Joy",
+    "category": "Icon & Object",
+    "file": "object-study-02.svg",
+    "kind": "sticker",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Ridge Club",
+    "category": "Illustration",
+    "file": "object-study-03.svg",
+    "kind": "sticker",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Make Something",
+    "category": "Lettering",
+    "file": "object-study-04.svg",
+    "kind": "sticker",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Paper Stack",
+    "category": "Identity & Motion",
+    "file": "object-study-05.svg",
+    "kind": "sticker",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Contour Field",
+    "category": "Icon & Object",
+    "file": "object-study-06.svg",
+    "kind": "poster",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Into the Blue",
+    "category": "Illustration",
+    "file": "object-study-07.svg",
+    "kind": "poster",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Object Garden",
+    "category": "Lettering",
+    "file": "object-study-08.svg",
+    "kind": "poster",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Inner Form",
+    "category": "Identity & Motion",
+    "file": "object-study-09.svg",
+    "kind": "poster",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Pocket Signal",
+    "category": "Icon & Object",
+    "file": "object-study-10.svg",
+    "kind": "monitor",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Building Blocks",
+    "category": "Illustration",
+    "file": "object-study-11.svg",
+    "kind": "monitor",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "After Hours",
+    "category": "Lettering",
+    "file": "object-study-12.svg",
+    "kind": "sticker",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Signal Weave",
+    "category": "Identity & Motion",
+    "file": "object-study-13.svg",
+    "kind": "poster",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Wander Club",
+    "category": "Icon & Object",
+    "file": "object-study-14.svg",
+    "kind": "sticker",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Stay Curious",
+    "category": "Illustration",
+    "file": "object-study-15.svg",
+    "kind": "sticker",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Next Chapter",
+    "category": "Lettering",
+    "file": "object-study-16.svg",
+    "kind": "sticker",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Pocket Arcade",
+    "category": "Identity & Motion",
+    "file": "object-study-17.svg",
+    "kind": "icon-tile",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Daybreak",
+    "category": "Icon & Object",
+    "file": "object-study-18.svg",
+    "kind": "sticker",
+    "description": "A playful graphic study made for this collection."
+  },
+  {
+    "title": "Drawing Machine",
+    "category": "Illustration",
+    "file": "object-study-19.svg",
+    "kind": "sticker",
+    "description": "A self-directed visual study in rhythm, shape and a clear point of view."
+  },
+  {
+    "title": "Ripple Study",
+    "category": "Lettering",
+    "file": "object-study-20.svg",
+    "kind": "sticker",
+    "description": "An original object illustration built from simple volumes and bright color."
+  },
+  {
+    "title": "Bright Spark",
+    "category": "Identity & Motion",
+    "file": "object-study-21.svg",
+    "kind": "sticker",
+    "description": "A playful graphic study made for this collection."
+  }
 ];
 const roles = ['Motion designer','Icon crafter','Product designer','Procedural tinkerer','Illustrator','Brand architect','Merch maker','3D generalist'];
 const layouts = [

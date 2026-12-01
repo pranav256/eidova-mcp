@@ -1,6 +1,6 @@
 ---
 name: recent-4cbs9fj
-description: "Adapt this runnable website reconstruction: DesignCode 5 Website."
+description: "Adapt this runnable Eidova website theme: Eidova Learnframe"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# DesignCode 5 Website
+# Eidova Learnframe
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

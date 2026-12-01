@@ -1,6 +1,6 @@
 ---
 name: recent-unmc43o
-description: "Adapt this runnable website reconstruction: Skale Website Footer."
+description: "Adapt this runnable Eidova website theme: Eidova Scale Studio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Skale Website Footer
+# Eidova Scale Studio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-qq65w0x
-description: "Adapt this runnable website reconstruction: Paper Airplanes Footer."
+description: "Adapt this runnable Eidova website theme: Eidova Paperflight"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Paper Airplanes Footer
+# Eidova Paperflight
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

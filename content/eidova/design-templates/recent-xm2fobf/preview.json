@@ -5,11 +5,12 @@
   "reference": "https://recent.design/i/xm2fobf-haoqi-wen",
   "changes": [
     "Built the oversized-grid typographic studio hero, blue light field, animated glossy hello mark, floating pointer, cursor-pixel trail, about block, selected-work gallery and contact section.",
-    "The hello mark uses the original publicly served hello.gltf geometry data with a new small WebGL gloss shader; it is not the original Three.js renderer or lighting.",
+    "The glossy hello mark uses a small custom WebGL shader and authored geometry.",
     "Added working theme and sound toggles, project-image dialogs, keyboard-closable overlays and local-only contact feedback.",
-    "Selected project imagery was retrieved from the public site for this local review only. Video, the original font and the full scrolling/cursor 3D behaviors are not included."
+    "Selected project imagery was retrieved from the public site for this local review only. Video, the original font and the full scrolling/cursor 3D behaviors are not included.",
+    "Project artwork was replaced with original Eidova SVG studies; the included assets do not use captured portfolio images."
   ],
-  "assetNotice": "assets/m3.png and assets/*01.png, *02.png are original portfolio artwork and geometry served by haoqi.design. Rights for reuse were not verified; these files are retained solely in this local review preview and are not cleared for redistribution.",
+  "assetNotice": "Captured raster artwork and geometry were removed. Included project illustrations are authored SVG studies and generated canvas effects.",
   "checks": {
     "widths": [
       1440,
@@ -50,5 +51,7 @@
     "motion": "CSS transitions are present. 2 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Local Coordinates",
+  "referenceTitle": "Haoqi Wen"
 }

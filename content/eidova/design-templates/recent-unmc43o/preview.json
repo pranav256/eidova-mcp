@@ -32,5 +32,7 @@
     "visualIdentity": "Graphic moving-image studio identity on warm white, interrupted by a saturated red field and oversized wordmark.",
     "layout": "5vw page gutter; centered masthead; full-bleed red scene; three-up work grid; horizontal studio statement; full-width red close.",
     "responsive": "Project tiles stack below 520px; studio statement becomes one column; large type scales with viewport."
-  }
+  },
+  "name": "Eidova Scale Studio",
+  "referenceTitle": "Skale Website Footer"
 }

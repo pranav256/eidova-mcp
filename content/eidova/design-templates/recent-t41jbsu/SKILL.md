@@ -1,6 +1,6 @@
 ---
 name: recent-t41jbsu
-description: "Adapt this runnable website reconstruction: Cloudflare Workers Animation."
+description: "Adapt this runnable Eidova website theme: Eidova Cloud Threads"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Cloudflare Workers Animation
+# Eidova Cloud Threads
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

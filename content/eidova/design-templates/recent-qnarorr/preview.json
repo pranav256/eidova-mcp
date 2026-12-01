@@ -1,1 +1,30 @@
-{"status":"reconstructed","reference":"https://recent.design/i/qnarorr-turboclaim","sourceUrl":"https://x.com/moguzbulbul/status/2068690995601121386","licenseStatus":"Reference is for local design study. Source code, product marks, service access, and redistribution rights are not claimed.","scope":"Clean light claims landing page with benefit rail and interactive sample claims workflow.","interactions":["Select workflow steps from the rail or navigate with Back and Continue.","Choose a local file to show its name without uploading it.","Finish preview confirms locally without submitting a claim."],"deviations":["All claim text and data are samples. No claim service or file upload is connected."],"designAnalysis":{"composition":"Wide hero divides into large claim headline, narrow benefits column, and a framed soft-blue workflow mockup.","typography":"Modern sans with a prominent headline and compact form labels.","palette":{"background":"#eff1f2","ink":"#202326","blue":"#e0eaf1","green":"#3a9b70"},"spacing":"Three-column desktop structure becomes stacked intro, benefits, and form on smaller screens.","motion":"Workflow progress changes are local and do not animate submission.","responsive":"At tablet width the form moves below the intro; at mobile, form fields become a single column."}}
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/qnarorr-turboclaim",
+  "sourceUrl": "https://x.com/moguzbulbul/status/2068690995601121386",
+  "licenseStatus": "Reference is for local design study. Source code, product marks, service access, and redistribution rights are not claimed.",
+  "scope": "Clean light claims landing page with benefit rail and interactive sample claims workflow.",
+  "interactions": [
+    "Select workflow steps from the rail or navigate with Back and Continue.",
+    "Choose a local file to show its name without uploading it.",
+    "Finish preview confirms locally without submitting a claim."
+  ],
+  "deviations": [
+    "All claim text and data are samples. No claim service or file upload is connected."
+  ],
+  "designAnalysis": {
+    "composition": "Wide hero divides into large claim headline, narrow benefits column, and a framed soft-blue workflow mockup.",
+    "typography": "Modern sans with a prominent headline and compact form labels.",
+    "palette": {
+      "background": "#eff1f2",
+      "ink": "#202326",
+      "blue": "#e0eaf1",
+      "green": "#3a9b70"
+    },
+    "spacing": "Three-column desktop structure becomes stacked intro, benefits, and form on smaller screens.",
+    "motion": "Workflow progress changes are local and do not animate submission.",
+    "responsive": "At tablet width the form moves below the intro; at mobile, form fields become a single column."
+  },
+  "name": "Eidova Claimdesk",
+  "referenceTitle": "TurboClaim"
+}

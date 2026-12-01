@@ -1,5 +1,5 @@
-@font-face{font-family:GeistMono;src:url("assets/geist-mono.woff2");font-display:swap;font-weight:100 900}
-:root{font-family:GeistMono,ui-monospace,"SFMono-Regular",Menlo,monospace;color:#e8f1ee;background:#07151f;font-synthesis:none;text-rendering:optimizeLegibility}
+@font-face{font-family:"Geist Mono";src:url("assets/geist-mono.woff2");font-display:swap;font-weight:100 900}
+:root{font-family:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;color:#e8f1ee;background:#07151f;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:#07151f}

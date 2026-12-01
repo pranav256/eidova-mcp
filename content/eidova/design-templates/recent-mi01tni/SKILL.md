@@ -1,6 +1,6 @@
 ---
 name: recent-mi01tni
-description: "Adapt this runnable website reconstruction: Paper Mono Font Site."
+description: "Adapt this runnable Eidova website theme: Eidova Glyphdesk"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Paper Mono Font Site
+# Eidova Glyphdesk
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

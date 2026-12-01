@@ -1,6 +1,6 @@
 ---
 name: recent-hl5zmuz
-description: "Adapt this runnable website reconstruction: Personal Site Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Personal Canvas"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Personal Site Hero
+# Eidova Personal Canvas
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

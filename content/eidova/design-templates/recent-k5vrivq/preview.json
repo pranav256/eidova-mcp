@@ -45,5 +45,7 @@
       "Reserve and header links show clear local-only feedback without creating an order."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Signal Core",
+  "referenceTitle": "Ghost AI Core Website"
 }

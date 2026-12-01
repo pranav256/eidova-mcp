@@ -1,6 +1,6 @@
 ---
 name: recent-hwutqbh
-description: "Adapt this runnable website reconstruction: 404 Laser Beams."
+description: "Adapt this runnable Eidova website theme: Eidova Beamline"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# 404 Laser Beams
+# Eidova Beamline
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

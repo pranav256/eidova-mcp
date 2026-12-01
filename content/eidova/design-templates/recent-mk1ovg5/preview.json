@@ -32,5 +32,7 @@
     "signatureArt": "Text-only framework chips orbiting a shadowed triangular mark; intentionally avoids copied brand logos.",
     "motion": "Drag/arrow horizontal shelf with scroll snap; reduced-motion-safe transitions.",
     "responsive": "Project shelf cards adapt to 69vw; heading and about section reflow to single column."
-  }
+  },
+  "name": "Eidova Openwork",
+  "referenceTitle": "Vercel Open Source Page"
 }

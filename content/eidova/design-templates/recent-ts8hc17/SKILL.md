@@ -1,6 +1,6 @@
 ---
 name: recent-ts8hc17
-description: "Adapt this runnable website reconstruction: Testimonials Puzzle."
+description: "Adapt this runnable Eidova website theme: Eidova Shared Pieces"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Testimonials Puzzle
+# Eidova Shared Pieces
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

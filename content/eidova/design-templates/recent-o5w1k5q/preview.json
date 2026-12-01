@@ -37,5 +37,7 @@
       "Lens button or L key toggles the effect."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Tactile Web",
+  "referenceTitle": "Physical Texture Web"
 }

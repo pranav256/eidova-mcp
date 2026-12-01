@@ -1,4 +1,4 @@
-# Fieldnotes Portfolio
+# Eidova Fieldnotes
 
 A quiet, monochrome portfolio for a designer-developer. The page starts with a compact index and an editorial headline, then gives three pieces of sample work enough room to feel distinct. A short timeline and contact section finish the story.
 

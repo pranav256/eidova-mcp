@@ -1,6 +1,6 @@
 ---
 name: recent-f2t9vki
-description: "Adapt this runnable website reconstruction: String Physics Watch Face."
+description: "Adapt this runnable Eidova website theme: Eidova Threadtime"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# String Physics Watch Face
+# Eidova Threadtime
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

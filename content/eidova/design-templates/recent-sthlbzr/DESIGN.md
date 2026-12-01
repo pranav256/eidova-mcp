@@ -1,6 +1,6 @@
-# Frozen Card Concept
+# Eidova Coldframe
 
-A glowing purple card presentation for Solcard with a sleek frozen-card concept and premium fintech styling.
+A premium fintech card presentation with a frozen-glass treatment and a glowing purple atmosphere.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ A glowing purple card presentation for Solcard with a sleek frozen-card concept 
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

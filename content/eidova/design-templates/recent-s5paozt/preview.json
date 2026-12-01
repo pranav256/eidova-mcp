@@ -20,5 +20,7 @@
     "motion": "Metal form responds subtly to pointer position; chapter links navigate the page.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Selected Practice",
+  "referenceTitle": "Designer Portfolio Website"
 }

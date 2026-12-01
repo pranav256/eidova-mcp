@@ -1,6 +1,6 @@
 ---
 name: recent-7qttbd1
-description: "Adapt this runnable website reconstruction: AccessGrid Nav Dropdown."
+description: "Adapt this runnable Eidova website theme: Eidova Passage Menu"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# AccessGrid Nav Dropdown
+# Eidova Passage Menu
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -20,5 +20,7 @@
     "motion": "Cards drag and reorder; Focus/Grid controls reshape the same project content. Reduced-motion is supported.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Flowstate",
+  "referenceTitle": "Portfolio in Flow State"
 }

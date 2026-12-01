@@ -1,6 +1,6 @@
 ---
 name: recent-npgxz8v
-description: "Adapt this runnable website reconstruction: Studio Seven Agency Archive."
+description: "Adapt this runnable Eidova website theme: Eidova Studio Archive"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Studio Seven Agency Archive
+# Eidova Studio Archive
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

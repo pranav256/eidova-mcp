@@ -1,6 +1,6 @@
 ---
 name: recent-sibo8nl
-description: "Adapt this runnable website reconstruction: Portfolio Work Transition."
+description: "Adapt this runnable Eidova website theme: Eidova Considered Work"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Portfolio Work Transition
+# Eidova Considered Work
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

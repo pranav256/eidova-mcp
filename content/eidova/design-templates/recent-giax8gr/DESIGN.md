@@ -1,4 +1,4 @@
-# Switchyard — Make the work visible
+# Eidova Switchyard
 
 An original full-page website theme for a developer workspace. The visual system shifts between a near-black canvas and warm ivory, with oversized tracked typography, a single “signal” reveal and a compact terminal/workspace preview.
 

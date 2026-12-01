@@ -1,6 +1,6 @@
 ---
 name: recent-c6deg41
-description: "Adapt this runnable website reconstruction: Liquid Glass Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Surface Studies"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Liquid Glass Hero
+# Eidova Surface Studies
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -44,5 +44,7 @@
       "Click the flat print to crumple it again; Reset paper restores the starting scene."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Unfold",
+  "referenceTitle": "Crumpled Paper Unfold"
 }

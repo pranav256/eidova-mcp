@@ -1,6 +1,6 @@
-# Portfolio in Flow State
+# Eidova Flowstate
 
-A personal portfolio website by Marvin Schwaibold showcasing draggable project cards, switchable between focused and grid view layouts.
+A portfolio with draggable project cards and a switch between focused and grid layouts.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ A personal portfolio website by Marvin Schwaibold showcasing draggable project c
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

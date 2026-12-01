@@ -34,5 +34,7 @@
       "Filter the board by images, notes or books, or reset all card positions."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Pinboard Studio",
+  "referenceTitle": "Portfolio with Drag Moodboard"
 }

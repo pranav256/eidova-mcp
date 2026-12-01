@@ -32,5 +32,7 @@
     "visualIdentity": "Near-black, precise product page whose contrast between large slow form and small fast cursors explains the motion principle.",
     "layout": "8vw hero gutters; centered 1180px motion stage; 1:1 detail split with 10vw gap; controls align to a narrow explanatory column.",
     "responsive": "Navigation pares back at 760px; stage rebalances below 500px; detail becomes a single column."
-  }
+  },
+  "name": "Eidova Motion Grammar",
+  "referenceTitle": "Linear Animation Principle"
 }

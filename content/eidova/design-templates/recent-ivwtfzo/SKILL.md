@@ -1,6 +1,6 @@
 ---
 name: recent-ivwtfzo
-description: "Adapt this runnable website reconstruction: Tiny Computer Co.."
+description: "Adapt this runnable Eidova website theme: Eidova Tiny Desk"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Tiny Computer Co.
+# Eidova Tiny Desk
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

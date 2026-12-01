@@ -1,1 +1,30 @@
-{"status":"reconstructed","reference":"https://recent.design/i/84iaorg-ring-mac-app","sourceUrl":"https://x.com/jamesm/status/2072364506609795140","licenseStatus":"The public reference is used for local design review only. No app source, Ring device stream, or redistribution rights are claimed.","scope":"Dark Mac-app presentation with feature rail, sample camera window, local view controls, and supporting benefits.","interactions":["Choose live view, smart alerts, or activity log to change the sample description.","Pause or resume the local camera illustration.","Join waitlist displays local preview-only feedback."],"deviations":["Camera feed and application UI are original CSS mockups. No Ring device, stream, network, or live camera is accessed."],"designAnalysis":{"composition":"Product story uses a compact large headline followed by side navigation and broad camera window, then three benefit columns.","typography":"Neutral product sans with measured large display and small feature labels.","palette":{"background":"#090b10","surface":"#12151c","gold":"#cbb56b","blue":"#59708f"},"spacing":"Desktop app mockup centers within a wide content column; control rail shifts above the window on mobile.","motion":"Only explicit local view and pause states are interactive.","responsive":"At mobile width, feature tabs become horizontally scrollable and benefit cards stack."}}
+{
+  "status": "reconstructed",
+  "reference": "https://recent.design/i/84iaorg-ring-mac-app",
+  "sourceUrl": "https://x.com/jamesm/status/2072364506609795140",
+  "licenseStatus": "The public reference is used for local design review only. No app source, Ring device stream, or redistribution rights are claimed.",
+  "scope": "Dark Mac-app presentation with feature rail, sample camera window, local view controls, and supporting benefits.",
+  "interactions": [
+    "Choose live view, smart alerts, or activity log to change the sample description.",
+    "Pause or resume the local camera illustration.",
+    "Join waitlist displays local preview-only feedback."
+  ],
+  "deviations": [
+    "Camera feed and application UI are original CSS mockups. No Ring device, stream, network, or live camera is accessed."
+  ],
+  "designAnalysis": {
+    "composition": "Product story uses a compact large headline followed by side navigation and broad camera window, then three benefit columns.",
+    "typography": "Neutral product sans with measured large display and small feature labels.",
+    "palette": {
+      "background": "#090b10",
+      "surface": "#12151c",
+      "gold": "#cbb56b",
+      "blue": "#59708f"
+    },
+    "spacing": "Desktop app mockup centers within a wide content column; control rail shifts above the window on mobile.",
+    "motion": "Only explicit local view and pause states are interactive.",
+    "responsive": "At mobile width, feature tabs become horizontally scrollable and benefit cards stack."
+  },
+  "name": "Eidova Loopdesk",
+  "referenceTitle": "Ring Mac App"
+}

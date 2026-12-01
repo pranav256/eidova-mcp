@@ -1,6 +1,6 @@
 ---
 name: recent-zgannql
-description: "Adapt this independently authored calm email landing theme: Letterfold."
+description: "Adapt this runnable Eidova website theme: Eidova Letterfold"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Letterfold
+# Eidova Letterfold
 
 Read DESIGN.md before adapting this full-page landing theme. The envelope and stamp artwork, copy, CSS and JavaScript are original and licensed MIT in this package. No third-party imagery or font files are loaded.
 
