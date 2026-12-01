@@ -38445,6 +38445,83 @@
     },
     {
       "kind": "design-templates",
+      "id": "recent-0flzv7d",
+      "sourcePath": "design-templates/recent-0flzv7d",
+      "origin": "independent-rebuild",
+      "name": "Beacon Security",
+      "description": "Independent light cybersecurity landing theme with CSS radar art, vulnerability labels, responsive sections and a pause control.",
+      "category": "Website reconstructions",
+      "license": "MIT",
+      "entrypoint": "SKILL.md",
+      "repository": "https://github.com/pranav256/eidova-mcp",
+      "revision": "main",
+      "sourceUrl": "https://github.com/pranav256/eidova-mcp/tree/main/content/eidova/design-templates/recent-0flzv7d",
+      "preview": {
+        "type": "html",
+        "path": "index.html"
+      },
+      "attributionUris": [
+        "https://recent.design/i/0flzv7d-deepsec-hero-section",
+        "https://x.com/jamesvclements/status/2090847174145769752",
+        "http://deepsec.sh"
+      ],
+      "licensePaths": [
+        "design-templates/recent-0flzv7d/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "DESIGN.md",
+          "bytes": 1199,
+          "sha256": "74c9a20c0630f2cf9daf3933e8648c51570126a8903de5e91b4007ce78b8df75",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "9339862740d8f57e12ce2a68de9a488abb52f2d91af6b7a4bf1f89fbcee2bd37",
+          "binary": false,
+          "mimeType": "text/plain"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 655,
+          "sha256": "e207c3b8157ede62efe3cf2ce1050f4b06f5f8883fa5f7355c5befa8f9de5b9d",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "app.js",
+          "bytes": 506,
+          "sha256": "4e25e1445e2ba6d6a0c168057720698e46e8ae0fae6c5af2d922b8f44d05f679",
+          "binary": false,
+          "mimeType": "text/javascript"
+        },
+        {
+          "path": "index.html",
+          "bytes": 4117,
+          "sha256": "c0c651301d1919f5bbd8108f180226aa52ddaf128280a75627b3ec8de091887f",
+          "binary": false,
+          "mimeType": "text/html"
+        },
+        {
+          "path": "preview.json",
+          "bytes": 1909,
+          "sha256": "db438aee5802fbe9bac2bcf8f3a96cba9c2d3d7323c4c891f682b0a9621467d8",
+          "binary": false,
+          "mimeType": "application/json"
+        },
+        {
+          "path": "styles.css",
+          "bytes": 9101,
+          "sha256": "6fe1094aa5625dac5580b7cfcf47b7aedbf2dc1fdaf58fae33d9fb204df07143",
+          "binary": false,
+          "mimeType": "text/css"
+        }
+      ]
+    },
+    {
+      "kind": "design-templates",
       "id": "recent-0l89gp5",
       "sourcePath": "design-templates/recent-0l89gp5",
       "name": "Shopify Expo Mode reconstruction",
@@ -38668,6 +38745,83 @@
           "sha256": "e431b904b9d0f80a55ac4c7632cfa29635d3e95d9e2c3d4061e80157d8db0a9f",
           "binary": false,
           "mimeType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "kind": "design-templates",
+      "id": "recent-1u0n947",
+      "sourcePath": "design-templates/recent-1u0n947",
+      "origin": "independent-rebuild",
+      "name": "Morrow — Planning for a gentler day",
+      "description": "Independent planning-product landing theme with a CSS phone demonstration, planning, habit and focus sections, and local demo interactions.",
+      "category": "Website reconstructions",
+      "license": "MIT",
+      "entrypoint": "SKILL.md",
+      "repository": "https://github.com/pranav256/eidova-mcp",
+      "revision": "main",
+      "sourceUrl": "https://github.com/pranav256/eidova-mcp/tree/main/content/eidova/design-templates/recent-1u0n947",
+      "preview": {
+        "type": "html",
+        "path": "index.html"
+      },
+      "attributionUris": [
+        "https://recent.design/i/1u0n947-halden-app-website",
+        "https://x.com/Mike_Andreuzza/status/2114698829803200682"
+      ],
+      "licensePaths": [
+        "design-templates/recent-1u0n947/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "DESIGN.md",
+          "bytes": 1697,
+          "sha256": "dc361ebdda8749aa36581737654dd37c18f8654676c5b6610fecf13a95a3ae26",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1076,
+          "sha256": "fca5434e7a4959764e807b3e927d96845f27aa8bd74584b8e83543f91a6df22a",
+          "binary": false,
+          "mimeType": "text/plain",
+          "storagePath": "design-templates/recent-01nuhob/LICENSE"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 860,
+          "sha256": "e459d756c33c54ea8b5bdf1630ce9c015e4ab301969f1eace8d16f086054893a",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "app.js",
+          "bytes": 4340,
+          "sha256": "6af403c8ec1459e262e79c2c93ecda103d430bc19ac69e32fbd2adf915354e51",
+          "binary": false,
+          "mimeType": "text/javascript"
+        },
+        {
+          "path": "index.html",
+          "bytes": 10314,
+          "sha256": "6620923a0b81a4a9a0a72ba3d48fbaaeac9f490724b697fc77d656af19d77434",
+          "binary": false,
+          "mimeType": "text/html"
+        },
+        {
+          "path": "preview.json",
+          "bytes": 2045,
+          "sha256": "367518bafc540cc2b8665f1365708b4ffa07fc5a821cf129c3fb8b1267b8adfb",
+          "binary": false,
+          "mimeType": "application/json"
+        },
+        {
+          "path": "styles.css",
+          "bytes": 14942,
+          "sha256": "01fd8ca82b8583d994503ce5695c705dec602bb58bd09ff57927e9ed9cc45f00",
+          "binary": false,
+          "mimeType": "text/css"
         }
       ]
     },
@@ -43776,6 +43930,84 @@
           "sha256": "64098636615bc8383267b2b79bff160258b6edbcaa68bd98c377b2b11b3c3b91",
           "binary": false,
           "mimeType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "kind": "design-templates",
+      "id": "recent-giax8gr",
+      "sourcePath": "design-templates/recent-giax8gr",
+      "origin": "independent-rebuild",
+      "name": "Switchyard — Make the work visible",
+      "description": "Independent developer-platform landing theme with a semantic headline, decorative signal reveal, local light/dark toggle and responsive terminal preview.",
+      "category": "Website reconstructions",
+      "license": "MIT",
+      "entrypoint": "SKILL.md",
+      "repository": "https://github.com/pranav256/eidova-mcp",
+      "revision": "main",
+      "sourceUrl": "https://github.com/pranav256/eidova-mcp/tree/main/content/eidova/design-templates/recent-giax8gr",
+      "preview": {
+        "type": "html",
+        "path": "index.html"
+      },
+      "attributionUris": [
+        "https://recent.design/i/giax8gr-opencode-reloaded-light-mode",
+        "https://x.com/kitlangton/status/2102282180122841438",
+        "https://anoma.ly/notes/opencode-reloaded/"
+      ],
+      "licensePaths": [
+        "design-templates/recent-giax8gr/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "DESIGN.md",
+          "bytes": 1554,
+          "sha256": "c1a87875f7a86eb0f010802447ba182e466dd12e111d033a4e8bc41103ebe91c",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1076,
+          "sha256": "fca5434e7a4959764e807b3e927d96845f27aa8bd74584b8e83543f91a6df22a",
+          "binary": false,
+          "mimeType": "text/plain",
+          "storagePath": "design-templates/recent-01nuhob/LICENSE"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 865,
+          "sha256": "452b9276b202245366d2be3e65095445952e80b0b667b1d545f715e83e43b638",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "app.js",
+          "bytes": 1293,
+          "sha256": "95b9312db1ba0306ffbb746260e726cf8ef51bc82daa77803df6dbc969768caa",
+          "binary": false,
+          "mimeType": "text/javascript"
+        },
+        {
+          "path": "index.html",
+          "bytes": 5020,
+          "sha256": "069bdf6cc50692ae0be93867174e8a40d8146f596a5542beb839c6c4094ab8d9",
+          "binary": false,
+          "mimeType": "text/html"
+        },
+        {
+          "path": "preview.json",
+          "bytes": 2041,
+          "sha256": "5fb52693caad54656a1c7eeff8f14aaaacbb4e2a4c9807673ad30d225d785f5b",
+          "binary": false,
+          "mimeType": "application/json"
+        },
+        {
+          "path": "styles.css",
+          "bytes": 9248,
+          "sha256": "ca5dbf74f4dd5ced22653689506e046247f94399f951f6099165e344326d5de3",
+          "binary": false,
+          "mimeType": "text/css"
         }
       ]
     },
@@ -50291,6 +50523,84 @@
     },
     {
       "kind": "design-templates",
+      "id": "recent-wvg08yx",
+      "sourcePath": "design-templates/recent-wvg08yx",
+      "origin": "independent-rebuild",
+      "name": "Fieldnotes",
+      "description": "Independent monochrome designer portfolio with an editorial profile, distinct CSS project studies, timeline and responsive contact section.",
+      "category": "Website reconstructions",
+      "license": "MIT",
+      "entrypoint": "SKILL.md",
+      "repository": "https://github.com/pranav256/eidova-mcp",
+      "revision": "main",
+      "sourceUrl": "https://github.com/pranav256/eidova-mcp/tree/main/content/eidova/design-templates/recent-wvg08yx",
+      "preview": {
+        "type": "html",
+        "path": "index.html"
+      },
+      "attributionUris": [
+        "https://recent.design/i/wvg08yx-jb-eudeline-portfolio",
+        "https://x.com/jbedln/status/2079144999187574942",
+        "http://jib.design"
+      ],
+      "licensePaths": [
+        "design-templates/recent-wvg08yx/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "DESIGN.md",
+          "bytes": 906,
+          "sha256": "b39a911c1e933040112cd8de5ffb21e5f51a7b555add82d33705f45519503319",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "9339862740d8f57e12ce2a68de9a488abb52f2d91af6b7a4bf1f89fbcee2bd37",
+          "binary": false,
+          "mimeType": "text/plain",
+          "storagePath": "design-templates/recent-0flzv7d/LICENSE"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 555,
+          "sha256": "d58f7fad69ae385043c15f91bb6406c69173020353276b3367d7cf1b45232f8d",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "app.js",
+          "bytes": 348,
+          "sha256": "2fc0df6139edd00a9ff02c23d359d2a671224c91f9f5acf8d2a858f7a22e18c5",
+          "binary": false,
+          "mimeType": "text/javascript"
+        },
+        {
+          "path": "index.html",
+          "bytes": 5173,
+          "sha256": "fbef28e933f585e28bbe66611fd84d8aabf66c576389f5bb1c1444df5db3073d",
+          "binary": false,
+          "mimeType": "text/html"
+        },
+        {
+          "path": "preview.json",
+          "bytes": 1962,
+          "sha256": "4f692d95fc6595a635d369413b96b7984ab7d832b5c785a6d6fa2c2312d26131",
+          "binary": false,
+          "mimeType": "application/json"
+        },
+        {
+          "path": "styles.css",
+          "bytes": 9354,
+          "sha256": "18d8d73d5a9ca57d569f247ed18aca791c079d3961e2196550d15614d968db68",
+          "binary": false,
+          "mimeType": "text/css"
+        }
+      ]
+    },
+    {
+      "kind": "design-templates",
       "id": "recent-xb5b2cn",
       "sourcePath": "design-templates/recent-xb5b2cn",
       "name": "Homemade Birthday Invite reconstruction",
@@ -51412,6 +51722,84 @@
           "sha256": "e15908e4bb19bc1989a6f2161a11f035bf0f75de1ccbc52200006670a0f6f46c",
           "binary": false,
           "mimeType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "kind": "design-templates",
+      "id": "recent-zgannql",
+      "sourcePath": "design-templates/recent-zgannql",
+      "origin": "independent-rebuild",
+      "name": "Letterfold",
+      "description": "Independent calm email-product landing theme with CSS postage illustration, editorial feature sections and a local signup acknowledgement.",
+      "category": "Website reconstructions",
+      "license": "MIT",
+      "entrypoint": "SKILL.md",
+      "repository": "https://github.com/pranav256/eidova-mcp",
+      "revision": "main",
+      "sourceUrl": "https://github.com/pranav256/eidova-mcp/tree/main/content/eidova/design-templates/recent-zgannql",
+      "preview": {
+        "type": "html",
+        "path": "index.html"
+      },
+      "attributionUris": [
+        "https://recent.design/i/zgannql-omou-stamp-characters",
+        "https://x.com/justin_schueler/status/2033166067904794848",
+        "http://omou.app"
+      ],
+      "licensePaths": [
+        "design-templates/recent-zgannql/LICENSE"
+      ],
+      "files": [
+        {
+          "path": "DESIGN.md",
+          "bytes": 836,
+          "sha256": "2413422b781c54c037affaf040c70ceb697e9055a7881822f243b12880530f46",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "LICENSE",
+          "bytes": 1075,
+          "sha256": "9339862740d8f57e12ce2a68de9a488abb52f2d91af6b7a4bf1f89fbcee2bd37",
+          "binary": false,
+          "mimeType": "text/plain",
+          "storagePath": "design-templates/recent-0flzv7d/LICENSE"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 601,
+          "sha256": "4eeccaed4e611bc90e8fa172269cc56045b47172d976dd223588a5f48d7d6144",
+          "binary": false,
+          "mimeType": "text/markdown"
+        },
+        {
+          "path": "app.js",
+          "bytes": 353,
+          "sha256": "d42a1360595cebec784813ac1e1798257ce133c2d8e6d2142fb2a9c6af877e26",
+          "binary": false,
+          "mimeType": "text/javascript"
+        },
+        {
+          "path": "index.html",
+          "bytes": 4395,
+          "sha256": "581bfca2f5968d80bef5eb4445a93cad2377d564fe9d467b559b356c685a51b6",
+          "binary": false,
+          "mimeType": "text/html"
+        },
+        {
+          "path": "preview.json",
+          "bytes": 1922,
+          "sha256": "16998df69739afa1eb3364eaa6b8a5e6e94d9d7c044df85e4ecf96a37373fef8",
+          "binary": false,
+          "mimeType": "application/json"
+        },
+        {
+          "path": "styles.css",
+          "bytes": 9940,
+          "sha256": "b12f83ba6954c453165d7d0f4121f1f17c7e7f73576c9e7b236bc29ba478a346",
+          "binary": false,
+          "mimeType": "text/css"
         }
       ]
     },

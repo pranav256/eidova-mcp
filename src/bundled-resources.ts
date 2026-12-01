@@ -4,7 +4,7 @@ import { baseUrl } from './public-url.js';
 import { sha256Hex } from './hash.js';
 
 export const bundledKinds = ['design-systems','design-templates','plugins','templates','catalogs','skills'] as const;
-export type BundledEntry = {kind:typeof bundledKinds[number];id:string;sourcePath?:string;repository?:string;revision?:string;name:string;description:string;category:string;license:string;entrypoint:string;sourceUrl:string;preview?:{type:'html';path:string}|{type:'image'|'video';url:string};attributionUris?:string[];licensePaths:string[];files:{path:string;storagePath?:string;bytes:number;sha256:string;binary:boolean;mimeType?:string}[]};
+export type BundledEntry = {kind:typeof bundledKinds[number];id:string;sourcePath?:string;repository?:string;revision?:string;origin?:'independent-rebuild';name:string;description:string;category:string;license:string;entrypoint:string;sourceUrl:string;preview?:{type:'html';path:string}|{type:'image'|'video';url:string};attributionUris?:string[];licensePaths:string[];files:{path:string;storagePath?:string;bytes:number;sha256:string;binary:boolean;mimeType?:string}[]};
 type Bundle = {repository:string;revision:string;entries:BundledEntry[]};
 const bundle = JSON.parse(await readFile(resourcePath('content/eidova/index.json'), 'utf8')) as Bundle;
 if(!bundle||!Array.isArray(bundle.entries))throw new Error('Invalid bundled resource index: expected an entries array.');

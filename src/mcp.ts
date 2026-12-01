@@ -20,6 +20,7 @@ import { designContext } from './design-context.js';
 import { bundledEntries, bundledFile, bundledKinds, bundledManifest, entryUri, findBundledEntry, readBundledResource, resourceNote, searchResources } from './bundled-resources.js';
 import { researchWebReferences } from './web-reference.js';
 import { websiteBlueprint, websiteBlueprintSchema } from './website-blueprint.js';
+import { findWebsiteThemes, getWebsiteTheme, websiteThemeCount } from './website-themes.js';
 import type { UsageMeta } from './usage.js';
 
 const unavailable = new Set(['make-sales-page','make-social-image','review-illustration','get-inspiration','finalize-dashboard-review']);
@@ -215,6 +216,20 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     const result={buildInstructions:workflowNote,matches,...(!matches.length?{nextStep:'Try a family name, style or font, or remove component requirements; no matching systems were found.'}:{})};
     return text([workflowNote,...matches.map(item=>`${item.name} (${item.id}): ${item.useCases.join('; ')}. ${item.tradeoff}`),matches.length?`Next: get-design-system-kit with the selected designSystemId, target:react, component:${JSON.stringify(requiredComponents??['button','input'])}.`:result.nextStep].join('\n\n'),result);
   });
+  server.registerTool('find-website-theme',{
+    description:toolDescriptions['find-website-theme'],
+    inputSchema:z.object({query:z.string().trim().max(200).default(''),limit:z.number().int().min(1).max(20).default(10),offset:z.number().int().min(0).max(1000).default(0)}),
+  },async({query,limit,offset})=>{
+    const result=await findWebsiteThemes(query,limit,offset);
+    return text(JSON.stringify(result),result);
+  });
+  server.registerTool('get-website-theme',{
+    description:toolDescriptions['get-website-theme'],
+    inputSchema:z.object({themeId:z.string().regex(/^[a-z0-9][a-z0-9_-]{0,80}$/),paths:z.array(z.string().min(1).max(300)).max(12).optional()}),
+  },async({themeId,paths})=>{
+    const result=await getWebsiteTheme(themeId,paths);
+    return result?text(JSON.stringify(result),result):failure('Website theme not found. Use find-website-theme to browse the complete collection.');
+  });
   server.registerTool('get-website-blueprint',{
     description:toolDescriptions['get-website-blueprint'],
     inputSchema:websiteBlueprintSchema,
@@ -253,7 +268,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
   server.registerTool('read-resource',{description:'Read an Eidova resource manifest or file using a URI from search-resources. Text is paginated by Unicode characters; follow nextOffset to finish. Binary assets return typed download links. File reads never execute content.',inputSchema:{uri:z.string().min(1).max(2000),offset:z.number().int().min(0).max(10000000).default(0),limit:z.number().int().min(1).max(24000).default(12000)}},async({uri,offset,limit})=>text(JSON.stringify(await readBundledResource(uri,offset,limit))));
   server.registerTool('get-capabilities',{inputSchema:{}},async()=>{
     const entries=await bundledEntries();
-    return text(JSON.stringify({version:'0.2.0',systems:(await catalog()).length,families:designFamilies.length,library:{total:entries.length,kinds:Object.fromEntries(bundledKinds.map(kind=>[kind,entries.filter(entry=>entry.kind===kind).length])),readTool:'read-resource',searchTool:'search-resources'},tools:[...toolNames],iconSearch:{tool:'find-icons',fallback:'Preserve icons embedded in the kit, use text labels and omit extra decorative icons.'},generation:'deterministic base reuse and supplied token overrides',retrieval:'lexical',execution:'source, evidence and commands only; no hosted installation/rendering',dashboardCapture:'Local browser capture: eidova-mcp review-browser <loopback-url>; hosted browser capture unavailable.',keyRecovery:'unavailable',endpoint:`${baseUrl()}/mcp`,omitted:[...unavailable].filter(name=>name!=='get-inspiration'||!privateArchive),privateWorkspace:Boolean(identity),...(privateArchive?{archive:privateArchive.summary()}:{})}));
+    return text(JSON.stringify({version:'0.2.0',systems:(await catalog()).length,families:designFamilies.length,websiteThemes:await websiteThemeCount(),websiteThemeTools:['find-website-theme','get-website-theme'],library:{total:entries.length,kinds:Object.fromEntries(bundledKinds.map(kind=>[kind,entries.filter(entry=>entry.kind===kind).length])),readTool:'read-resource',searchTool:'search-resources'},tools:[...toolNames],iconSearch:{tool:'find-icons',fallback:'Preserve icons embedded in the kit, use text labels and omit extra decorative icons.'},generation:'deterministic base reuse and supplied token overrides',retrieval:'lexical',execution:'source, evidence and commands only; no hosted installation/rendering',dashboardCapture:'Local browser capture: eidova-mcp review-browser <loopback-url>; hosted browser capture unavailable.',keyRecovery:'unavailable',endpoint:`${baseUrl()}/mcp`,omitted:[...unavailable].filter(name=>name!=='get-inspiration'||!privateArchive),privateWorkspace:Boolean(identity),...(privateArchive?{archive:privateArchive.summary()}:{})}));
   });
   server.registerResource('eidova-license','design://eidova/license',{mimeType:'text/plain',description:'Apache-2.0 license for the bundled Eidova content; package overrides are linked in each manifest.'},async uri=>({contents:[{uri:uri.href,mimeType:'text/plain',text:await readFile(resourcePath('content/eidova/LICENSE'),'utf8')}]}));
   server.registerResource('eidova-bundles',new ResourceTemplate('design://eidova/{kind}/{id}',{

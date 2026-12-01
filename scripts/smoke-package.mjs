@@ -55,19 +55,26 @@ try {
   const client=new Client({name:'packed-package-client',version:'1'});
   try {
     await client.connect(new StdioClientTransport({command:process.execPath,args:[entry],cwd:consumer}));
-    assert.equal((await client.listTools()).tools.length,44);
+    assert.equal((await client.listTools()).tools.length,46);
     const kit=await client.callTool({name:'get-design-system-kit',arguments:{target:'react',designSystemId:'linear-quality',component:['button']}});
     assert.ok(!kit.isError,JSON.stringify(kit));const origin=new URL(kit.structuredContent.designContext.url).origin;
     assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
     assert.ok(kit.structuredContent.installCommand.includes(origin+'/registry/'));
     const component=await fetch(origin+'/registry/linear-quality/button.json');assert.equal(component.status,200);assert.ok((await component.json()).files.length>0);
     assert.ok(!(await client.callTool({name:'find-design-system',arguments:{query:'editorial'}})).isError);
+    const websiteThemes=await client.callTool({name:'find-website-theme',arguments:{query:'radar'}});
+    assert.ok(!websiteThemes.isError);
+    assert.match(JSON.stringify(websiteThemes),/recent-0flzv7d/);
+    const websiteTheme=await client.callTool({name:'get-website-theme',arguments:{themeId:'recent-0flzv7d',paths:['index.html','styles.css','app.js']}});
+    assert.ok(!websiteTheme.isError);
+    assert.ok(websiteTheme.structuredContent.sourceFiles.some(file=>file.path==='index.html'&&file.content.includes('<!doctype html>')));
     assert.match(JSON.stringify(await client.readResource({uri:'design://workflow/v1'})),/version 1/);
     assert.ok(!(await client.callTool({name:'search-resources',arguments:{query:'linear'}})).isError);
     assert.match(JSON.stringify(await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'}})),/Linear/);
     assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/design-systems/linear-app/files/DESIGN.md'})),/Linear/);
     const capabilities=JSON.parse((await client.callTool({name:'get-capabilities',arguments:{}})).content[0].text);
-    assert.equal(capabilities.library.total,943);
+    assert.equal(capabilities.library.total,948);
+    assert.equal(capabilities.websiteThemes,165);
     assert.equal((await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/plugins/design-systems-airbnb'}})).isError,true);
     assert.equal((await client.callTool({name:'read-resource',arguments:{uri:'design://eidova/skills/unslop/files/SKILL.md'}})).isError,true);
     assert.match(JSON.stringify(await client.readResource({uri:'design://eidova/design-templates/aster-atelier/files/example.html'})),/Aster/);

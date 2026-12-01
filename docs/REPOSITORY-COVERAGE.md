@@ -7,7 +7,7 @@ Eidova contains the MCP service, component registry, guidance library and resour
 | src/ | HTTP and stdio transports, tools, catalog, validation and storage |
 | assets/registry/ | The original 31 React component sources and their tokens; approved sources and token adapters serve 62 selectable themes |
 | content/library.json | Editable UI, UX and specialist guidance and review rules |
-| content/eidova/ | The 943 curated resource packages and their index |
+| content/eidova/ | The 948 curated resource packages and their index |
 | scripts/ | Builds, imports, checks and local verification workflows |
 | tests/ | Protocol, data integrity, isolation, extraction and review regressions |
 | docs/ | Setup, API contracts, operating boundaries and verification |
