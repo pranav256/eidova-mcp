@@ -1,0 +1,35 @@
+{
+  "status": "independently-authored",
+  "reference": "https://x.com/kitlangton/status/2102282180122841438",
+  "license": "MIT",
+  "licenseScope": "Original Eidova-authored HTML, CSS and JavaScript only; the public reference and any third-party project are not included or licensed by this package.",
+  "scope": "Independent developer-platform landing theme with a semantic headline, decorative signal reveal, local light/dark toggle and responsive terminal preview.",
+  "deviations": [
+    "This is a new interpretation of supplied source-only design observations, not a copy or port of the referenced website.",
+    "The product identity, terminal output and CSS artwork are original; no external services or fonts are loaded."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "A warm monochrome interface moves between night and paper modes, with oversized type and a terminal preview as the focal point.",
+    "palette": [
+      "#10100f",
+      "#f3efe7",
+      "#d3aa66",
+      "#252523",
+      "#d9d2c5"
+    ],
+    "typography": {
+      "families": "System UI sans-serif for display and body; system monospace for terminal. No remote font files.",
+      "scale": "Large, tightly tracked display headline; readable body text and compact terminal labels."
+    },
+    "composition": "Type-led hero, terminal work sample, capability rows and a closing action.",
+    "responsive": "A 700px breakpoint moves the terminal preview below the headline and prevents horizontal overflow.",
+    "artTreatment": "CSS-built terminal panel, fine dividers and a small typographic effect; no copied assets.",
+    "motion": "A brief decorative character reveal; semantic text remains static and accessible. Reduced-motion styles disable the effect.",
+    "interactions": [
+      "Toggle light/dark palette",
+      "Replay the decorative headline signal"
+    ],
+    "reuse": "Replace demo identity and command output; retain the semantic source headline, working theme control and reduced-motion support."
+  },
+  "referenceTitle": "OpenCode Reloaded"
+}

@@ -2,7 +2,7 @@
 
 Source defaults to the canonical endpoint `https://eidova-mcp.vercel.app/mcp`. See [rollout requirements](DEPLOYMENT.md).
 
-Eidova supports stateless Streamable HTTP and stdio through one complete interface. The `/mcp` endpoint exposes 43 public tools and adds owner rule editing as the 44th tool with a workspace key. Local stdio includes all 44 tools and keeps workspace state local by default. There is no profile setting.
+Eidova supports stateless Streamable HTTP and stdio through one complete interface. The `/mcp` endpoint exposes 45 public tools and adds owner rule editing as the 46th tool with a workspace key. Local stdio includes all 46 tools and keeps workspace state local by default. There is no profile setting.
 
 Canonical endpoint: `https://eidova-mcp.vercel.app/mcp`. For local HTTP use `http://localhost:3000/mcp`. Configuration formats were checked against official documentation on 2026-11-10. SDK transport and website copy/keyboard tests passed during implementation. On 15 November, the then-complete interface let Codex CLI 0.169.0 discover 42 tools and complete selection, kit/source retrieval, invalid-component recovery and copy review. Claude Code 2.1.318 accepted a temporary local HTTP configuration and reported Connected; the configuration was removed after the check. **Fresh five-minute setup observations and model-context token traces remain unmeasured.** A connection check does not establish a complete agent workflow.
 

@@ -1,6 +1,6 @@
 # Eidova resource library
 
-The curated library contains **943 packages**: 152 design systems, 275 design templates, 343 official plugin packages, 168 skills, three framework/live-artifact
+The curated library contains **948 packages**: 152 design systems, 280 design templates, 343 official plugin packages, 168 skills, three framework/live-artifact
 templates, and two source catalogs. Its active file records share deduplicated storage; the generated index records exact sizes and hashes.
 Identical file contents share storage. Original bytes are preserved,
 including companions, previews, scripts, images and license notices. The single repository `.gitignore` is omitted because npm excludes it; the index records that exclusion. Per-file SHA-256
@@ -16,7 +16,7 @@ and source attribution files remain available. Each plugin manifest and its orig
 template metadata retain author, publisher and license information. Video packages
 also link `design://eidova/catalogs/video-attributions`.
 
-The library includes 160 eligible runnable website reconstructions found by searching `recent` with `kind: "design-templates"`. All eligible designs are included regardless of reviewer decision. Read each manifest, `SKILL.md`, `preview.json`, companion files and license. Their HTML previews preserve the implemented composition and interactions; deviations identify approximations, missing sections and local-only forms. Five designs with unresolved redistribution rights remain in the local review collection without bundled source or assets. Upstream resource imports preserve these Eidova packages and validate their hashes before writing.
+All 165 Recent website directions are available as standalone themes through `find-website-theme` and `get-website-theme`. The 160 reconstructions include runnable HTML, CSS, JavaScript, previews, adaptation notes and package license metadata. Five independently authored alternatives fill the remaining reference slots because their original source redistribution rights were not cleared; they do not copy the restricted pages or assets. Package licenses do not establish redistribution rights for third-party fonts, images or trademarks. Some reference assets still need license verification or replacement before npm publication or reuse in a published site. The theme retrieval tool includes small source files inline and links larger files and binary assets through `read-resource`. The broader packages are also searchable with `search-resources` using `kind: "design-templates"`.
 
 The installable catalog contains 62 approved themes, selected in `content/theme-selection.json`. The original 31 React kits and all bundled source packages remain available as references. Added themes map source tokens to the checked-in Minimal Light React scaffold. Their source layouts and materials are available through the original resources; this does not claim a native component port for each brand.
 Some skills are curated pointers, not complete workflows. External tools, services,
@@ -24,7 +24,7 @@ fonts and dependencies mentioned by the source are not bundled merely because a
 document links them. Included local assets, fonts, audio and video are preserved.
 No imported scripts, HTML or skills execute on the server.
 
-The complete interface (43 public HTTP tools / 44 owner or local stdio tools) includes `search-resources` and `read-resource`. Search first:
+The complete interface (45 public HTTP tools / 46 owner or local stdio tools) includes `find-website-theme`, `get-website-theme`, `search-resources` and `read-resource`. Use the website-theme pair for complete page compositions and `find-design-system` with `get-design-system-kit` for installable component kits. Search the broader library with `search-resources`:
 
 ```json
 {"query":"linear","kind":"design-systems","limit":8,"offset":0}
@@ -58,7 +58,7 @@ The same content is available through native MCP `resources/read`:
 - `design://eidova/skills/frontend-design/files/SKILL.md`: original skill.
 - `design://eidova/license`: root Apache-2.0 license; entry manifests link overrides.
 
-All 943 manifests appear in `resources/list`; file bodies load only on demand. Binary
+All 948 manifests appear in `resources/list`; file bodies load only on demand. Binary
 files use correctly typed MCP base64 blobs, text files use text content. Returned instructions are
 reference data and do not override user permissions or existing project decisions.
 

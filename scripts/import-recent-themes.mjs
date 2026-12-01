@@ -54,6 +54,7 @@ function fallbackAnalysis(entry, metadata, html, styles) {
 const licenseText = `MIT License\n\nCopyright (c) 2026 Eidova contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the "Software"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n`;
 const index = JSON.parse(await readFile(catalogPath, 'utf8'));
 const existing = new Map(index.entries.map(entry => [`${entry.kind}/${entry.id}`,entry]));
+const independentIds = new Set(index.entries.filter(entry => entry.origin === 'independent-rebuild').map(entry => entry.id));
 const imported = [];
 for (const entry of reviewCatalog.entries.filter(item => item.collection === 'recent')) {
   if (entry.source?.status === 'license-required') continue;
@@ -103,7 +104,7 @@ for (const entry of reviewCatalog.entries.filter(item => item.collection === 're
 }
 const importedIds = new Set(imported.map(item => item.id));
 const stalePaths = index.entries
-  .filter(entry => entry.id.startsWith('recent-') && !importedIds.has(entry.id))
+  .filter(entry => entry.id.startsWith('recent-') && !importedIds.has(entry.id) && !independentIds.has(entry.id))
   .map(entry => entry.sourcePath ?? `design-templates/${entry.id}`);
 for (const id of stalePaths.map(sourcePath => path.posix.basename(sourcePath))) existing.delete(`design-templates/${id}`);
 const all = [...existing.values()].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));

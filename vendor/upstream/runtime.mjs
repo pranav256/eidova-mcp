@@ -13033,7 +13033,7 @@ ${body}` }]
 }
 
 // src/tool-descriptions.ts
-var workflowNote = "For distinctive websites, use get-website-blueprint: study actual references in the coding host browser, author composition, typography, imagery and motion, then build and visually review. research-web-reference supplies source hints only. Theme choice is optional: preserve the existing product design or choose a family and retrieve its kit. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.";
+var workflowNote = "For distinctive websites, use get-website-blueprint: study actual references in the coding host browser, author composition, typography, imagery and motion, then build and visually review. Theme choice is optional: preserve the existing product design. For an existing full-page direction, use find-website-theme followed by get-website-theme to retrieve its HTML/CSS/JS and adaptation notes. For component systems, choose a family and retrieve its kit with get-design-system-kit. research-web-reference supplies source hints only. Load UI/UX guidance and relevant specialist guides/resources for requested animation, scroll/parallax or 3D effects. The coding host implements and runs the project. Review source, copy and rendered spacing; fix critical/serious findings. Source checks are not visual approval. Full workflow: design://workflow/v1.";
 
 // vendor/upstream/src/mcp/tools/extract-tools.ts
 import { z as z16 } from "zod";

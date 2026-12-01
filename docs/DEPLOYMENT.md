@@ -18,7 +18,7 @@ $env:EIDOVA_WEBSITE_URL='http://127.0.0.1:5174'
 npm start
 ```
 
-Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio includes all 44 tools and local workspace ownership by default; hosted owner features require a workspace key.
+Set `EIDOVA_STATE_DIR` to an absolute durable directory when local persistence is needed; otherwise state lives under the service working directory. Existing capability keys/state need no migration. Stdio includes all 46 tools and local workspace ownership by default; hosted owner features require a workspace key.
 
 ```powershell
 # eidova-website
@@ -57,6 +57,8 @@ Before production rollout, set API `EIDOVA_BASE_URL=https://eidova-mcp.vercel.ap
 ## Release sequence
 
 Before publishing a version to npm or the MCP Registry, verify package and namespace ownership, and confirm publishing authentication with `npm whoami` before release. Use an authenticated npm account with the required 2FA, or a configured trusted publisher; never store publishing tokens in source. Build a fresh tarball from the reviewed commit instead of reusing scratch artifacts. Publish Registry metadata only after the npm package is available. Complete the client acceptance in [CLIENTS.md](CLIENTS.md); unmeasured host timings and context traces remain unmeasured.
+
+Recent reconstruction assets still need a redistribution review before npm publication. Package MIT notices cover the authored package code, not unverified reference fonts, imagery or trademarks. Verify asset-specific licenses and notices or replace those assets before release.
 
 1. Finish remote CI and named-client walkthroughs; record client versions, transport, first-task time and context traces. Resolve naming/package/namespace ownership before publishing metadata.
 2. Build the exact MCP commit; run tests, stdio/package smoke, benchmark and theme audit. Stage it with separate disposable state/Blob records.

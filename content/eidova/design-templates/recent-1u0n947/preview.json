@@ -1,0 +1,37 @@
+{
+  "status": "independently-authored",
+  "reference": "https://x.com/Mike_Andreuzza/status/2114698829803200682",
+  "license": "MIT",
+  "licenseScope": "Original Eidova-authored HTML, CSS and JavaScript only; the public reference and any third-party product are not included or licensed by this package.",
+  "scope": "Independent planning-product landing theme with a CSS phone demonstration, planning, habit and focus sections, and local demo interactions.",
+  "deviations": [
+    "This is a new interpretation of supplied source-only design observations, not a port of the paid template or its source.",
+    "All phone UI and visual artwork are authored in HTML and CSS; no external app service is contacted."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Warm paper and restrained sage create a calm planning-product story, anchored by an interactive CSS phone preview.",
+    "palette": [
+      "#f4f2e9",
+      "#262a25",
+      "#72836a",
+      "#dce4d5",
+      "#deddd2"
+    ],
+    "typography": {
+      "families": "Georgia/Iowan Old Style/Palatino for display; system UI sans-serif for body. No remote font files.",
+      "scale": "Fluid serif headline, readable body measure, compact uppercase labels."
+    },
+    "composition": "Asymmetric hero with phone mockup, then three editorial product sections and a quiet closing CTA.",
+    "responsive": "The page stacks at 760px; phone tabs and controls remain usable on narrow screens.",
+    "artTreatment": "CSS-drawn phone and UI, paper surfaces, fine rules and restrained shadows. No external imagery.",
+    "motion": "Short opacity and transform transitions; reduced-motion styles remove nonessential motion.",
+    "interactions": [
+      "Switch phone tabs",
+      "Check off sample tasks",
+      "Add a local task through a dialog",
+      "Start, pause and reset a 25-minute timer"
+    ],
+    "reuse": "Replace sample branding and content; retain the product demonstration, clear section hierarchy and local-interaction boundaries."
+  },
+  "referenceTitle": "Halden App Website"
+}

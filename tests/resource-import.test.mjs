@@ -80,12 +80,17 @@ test('Recent theme import excludes unlicensed source adaptations and commercial 
     const source = path.join(directory, 'review');
     await mkdir(scriptDir, { recursive: true });
     await mkdir(path.join(content, 'design-templates'), { recursive: true });
+    await mkdir(path.join(content, 'design-templates/recent-independent'), { recursive: true });
     await mkdir(path.join(source, 'previews/allowed'), { recursive: true });
     await mkdir(path.join(source, 'previews/commercial'), { recursive: true });
     await mkdir(path.join(source, 'previews/no-redistribution'), { recursive: true });
     await mkdir(path.join(source, 'previews/apache'), { recursive: true });
     await copyFile(new URL('../scripts/import-recent-themes.mjs', import.meta.url), path.join(scriptDir, 'import-recent-themes.mjs'));
-    await writeFile(path.join(content, 'index.json'), JSON.stringify({ entries: [] }));
+    await writeFile(path.join(content, 'design-templates/recent-independent/index.html'), '<!doctype html><title>Independent</title>');
+    await writeFile(path.join(content, 'index.json'), JSON.stringify({ entries: [{
+      kind: 'design-templates', id: 'recent-independent', origin: 'independent-rebuild',
+      sourcePath: 'design-templates/recent-independent', name: 'Independent theme', files: [],
+    }] }));
     await writeFile(path.join(source, 'catalog.json'), JSON.stringify({ entries: [
       { id: 'allowed', title: 'Allowed', description: 'Independent reconstruction.', source: { status: 'reference-only' }, collection: 'recent' },
       { id: 'commercial', title: 'Commercial', description: 'Paid template.', source: { status: 'license-required' }, collection: 'recent' },
@@ -108,7 +113,9 @@ test('Recent theme import excludes unlicensed source adaptations and commercial 
     const run = spawnSync(process.execPath, [path.join(scriptDir, 'import-recent-themes.mjs'), source], { encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     const index = JSON.parse(await readFile(path.join(content, 'index.json'), 'utf8'));
-    assert.deepEqual(index.entries.map(entry => entry.id), ['recent-allowed', 'recent-apache']);
+    assert.deepEqual(index.entries.map(entry => entry.id), ['recent-allowed', 'recent-apache', 'recent-independent']);
+    assert.equal(index.entries.find(entry => entry.id === 'recent-independent').origin, 'independent-rebuild');
+    assert.equal(await readFile(path.join(content, 'design-templates/recent-independent/index.html'), 'utf8'), '<!doctype html><title>Independent</title>');
     assert.equal(index.entries[1].license, 'Apache-2.0');
     assert.equal((await readFile(path.join(content, 'design-templates/recent-allowed/index.html'), 'utf8')).includes('<title>Preview</title>'), true);
     await assert.rejects(readFile(path.join(content, 'design-templates/recent-commercial/index.html')));

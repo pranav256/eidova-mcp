@@ -1,0 +1,35 @@
+{
+  "status": "independently-authored",
+  "reference": "https://x.com/justin_schueler/status/2033166067904794848",
+  "scope": "Independent calm email-product landing theme with CSS postage illustration, editorial feature sections and a local signup acknowledgement.",
+  "license": "MIT",
+  "licenseScope": "Newly authored files in this package only. No original source or assets are included.",
+  "sourceEvidence": "Source-only summary supplied by the project catalog; the linked page was not visually verified for this implementation.",
+  "interactions": [
+    "The email form uses native validation and displays local demo feedback; it does not submit or store data.",
+    "Navigation links scroll to page sections."
+  ],
+  "deviations": [
+    "Original product identity, copy, illustration and code. No Omou identity, source code or assets are included."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Letterfold: quiet cream email landing page with a large editorial headline, CSS stamp art and simple feature spreads.",
+    "palette": [
+      "#f5f1e8",
+      "#262622",
+      "#817d72",
+      "#b65139",
+      "#e9e2d5"
+    ],
+    "typography": {
+      "families": "System serif display and system sans-serif body; no font files are required.",
+      "scale": "Large fluid headline, readable paragraph text and compact uppercase labels."
+    },
+    "composition": "A generous hero sits above three short feature spreads, a newsletter CTA and simple footer.",
+    "responsive": "Hero illustration moves below copy on small screens; feature spreads stack below 720px.",
+    "artTreatment": "Paper, envelope and stamp are CSS-only shapes and gradients.",
+    "motion": "Reduced-motion preference removes smooth scrolling and transitions.",
+    "reuse": "Replace sample branding and feature copy; connect a real signup workflow only after implementing its privacy and error states."
+  },
+  "referenceTitle": "Omou"
+}

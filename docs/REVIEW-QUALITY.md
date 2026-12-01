@@ -63,8 +63,8 @@ Inspect screenshots, test keyboard activation and complete the task, including r
 
 ## Kits, tools and recovery
 
-The complete interface exposes 43 public HTTP tools, or 44 with an owner workspace;
-local stdio includes all 44. `find-icons` and `get-icon-files` are included. Preserve
+The complete interface exposes 45 public HTTP tools, or 46 with an owner workspace;
+local stdio includes all 46. `find-icons` and `get-icon-files` are included. Preserve
 embedded icons and use text labels when extra icons are unnecessary. Kits include
 `requiredTools` and `optionalTools` with a fallback. Extraction needs no key; storing
 extracted tokens as a hosted theme needs an owner workspace. Local stdio state is

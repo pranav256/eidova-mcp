@@ -1,0 +1,36 @@
+{
+  "status": "independently-authored",
+  "reference": "https://x.com/jamesvclements/status/2090847174145769752",
+  "scope": "Independent light cybersecurity landing theme with CSS radar art, vulnerability labels, responsive sections and a pause control.",
+  "license": "MIT",
+  "licenseScope": "Newly authored files in this package only. No original source or assets are included.",
+  "sourceEvidence": "Source-only summary supplied by the project catalog; the linked page was not visually verified for this implementation.",
+  "interactions": [
+    "The radar button pauses and resumes the CSS sweep.",
+    "Navigation and primary actions use in-page anchors."
+  ],
+  "deviations": [
+    "Original copy, brand, radar art and code. No Deepsec identity or assets are included.",
+    "The security details are illustrative sample content, not product claims."
+  ],
+  "designAnalysis": {
+    "visualIdentity": "Beacon Security: bright technical editorial layout with a large CSS radar visualization and concise blue security labels.",
+    "palette": [
+      "#f8fbff",
+      "#14263b",
+      "#245fe3",
+      "#7768e8",
+      "#d9e5f5"
+    ],
+    "typography": {
+      "families": "System sans-serif and system monospace; no font files are required.",
+      "scale": "Responsive display heading, readable body text and compact uppercase labels."
+    },
+    "composition": "A split hero leads into a product proof strip, three feature notes and a review CTA.",
+    "responsive": "Single-column hero and stacked cards below 700px.",
+    "artTreatment": "All illustration is CSS gradients, rings, grid and positioned text. No image assets are used.",
+    "motion": "One repeating radar sweep with a pause button and prefers-reduced-motion fallback.",
+    "reuse": "Change sample copy and names; preserve the responsive hierarchy and keyboard-accessible controls."
+  },
+  "referenceTitle": "Deepsec Hero Section"
+}

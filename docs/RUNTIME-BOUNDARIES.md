@@ -1,7 +1,7 @@
 # Eidova runtime boundaries
 
 Eidova provides HTTP and local stdio transports through one complete interface.
-HTTP exposes 43 public tools and 44 with an owner workspace; local stdio includes all 44.
+HTTP exposes 45 public tools and 46 with an owner workspace; local stdio includes all 46.
 Use the discovered schemas as the current input contract.
 
 ## Tools and execution

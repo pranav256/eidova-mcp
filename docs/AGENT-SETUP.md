@@ -30,8 +30,10 @@ Examples use public HTTP without credentials. Claude Desktop's local configurati
 uses stdio instead; see [CLIENTS.md](CLIENTS.md). No npm installation is required for
 public HTTP. The npm package provides local stdio through `npx eidova-mcp`.
 
-Connect and check discovery: public HTTP has 43 tools, or 44 with workspace ownership;
-local stdio includes all 44 tools. Review results are limited to supplied evidence; the
+Connect and check discovery: public HTTP has 45 tools, or 46 with workspace ownership;
+local stdio includes all 46 tools. Use `find-website-theme` and `get-website-theme`
+for complete pages, and `find-design-system` with `get-design-system-kit` for component
+kits. Review results are limited to supplied evidence; the
 public server does not run projects or provide trusted dashboard captures.
 
 ## Local review commands
