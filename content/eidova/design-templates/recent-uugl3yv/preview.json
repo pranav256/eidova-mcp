@@ -32,5 +32,7 @@
     "visualIdentity": "Airy personal portfolio with editorial corner notes, a suspended visitor badge and a huge name marquee.",
     "layout": "5vw utility header; corner notes at 9vw; centered badge; edge-cropped marquee; 10vw project list gutter.",
     "responsive": "Notes and badge reposition at 700px; marquee remains large and clipped; project list collapses to one text column."
-  }
+  },
+  "name": "Eidova Everyday Folio",
+  "referenceTitle": "Sam Cheng Personal Site"
 }

@@ -1,6 +1,6 @@
-# Autumn Homepage
+# Eidova Amber Season
 
-THE OPERATING LAYER / Build with a little more certainty.
+A restrained software-product page that combines a confident headline with a precise operating-system metaphor.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ THE OPERATING LAYER / Build with a little more certainty.
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

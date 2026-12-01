@@ -43,5 +43,7 @@
       "Contact panel and client marquee pause-on-hover"
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Halo Studio",
+  "referenceTitle": "Fallengrey Studio"
 }

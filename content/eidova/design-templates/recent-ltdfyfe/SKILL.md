@@ -1,6 +1,6 @@
 ---
 name: recent-ltdfyfe
-description: "Adapt this runnable website reconstruction: Alim Joldaspayev."
+description: "Adapt this runnable Eidova website theme: Eidova Character Practice"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Alim Joldaspayev
+# Eidova Character Practice
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

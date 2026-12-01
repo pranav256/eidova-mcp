@@ -31,5 +31,7 @@
     "signatureArt": "Four framed product studies orbit around a metallic pointer sphere.",
     "motion": "Tiles float; pointer steers the chrome orb; pause and reduced-motion support.",
     "responsive": "Orbit expands relative to viewport with tighter card spacing; work index drops its metadata column below 650px."
-  }
+  },
+  "name": "Eidova Quiet Orbit",
+  "referenceTitle": "ASMR Portfolio Interactions"
 }

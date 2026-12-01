@@ -1,6 +1,6 @@
 ---
 name: recent-kkq4tkf
-description: "Adapt this runnable website reconstruction: WebGPU HTML Text Renderer."
+description: "Adapt this runnable Eidova website theme: Eidova Typefield"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# WebGPU HTML Text Renderer
+# Eidova Typefield
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

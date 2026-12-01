@@ -32,5 +32,7 @@
     "visualIdentity": "Dark editorial portfolio where a confident biography sits beside a carefully ordered project archive.",
     "layout": "4vw page gutter; three-part sticky header; 1.2fr/0.8fr intro; two-column projects with broad media cells.",
     "responsive": "Header stacks links below 720px; project grid becomes one column below 500px; filter controls wrap."
-  }
+  },
+  "name": "Eidova Curated Self",
+  "referenceTitle": "Jason Yuan"
 }

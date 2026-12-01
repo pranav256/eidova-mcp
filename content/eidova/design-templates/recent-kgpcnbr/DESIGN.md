@@ -1,4 +1,4 @@
-# STAP.CC Mobile Website Concept
+# Eidova Pocket Studio
 
 A production company for the brave, working across Berlin, New York, Tokyo and Sydney.
 
@@ -14,4 +14,4 @@ A production company for the brave, working across Berlin, New York, Tokyo and S
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

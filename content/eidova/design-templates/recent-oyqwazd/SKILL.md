@@ -1,6 +1,6 @@
 ---
 name: recent-oyqwazd
-description: "Adapt this runnable website reconstruction: Vercel Store Shader Effect."
+description: "Adapt this runnable Eidova website theme: Eidova Material Store"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Vercel Store Shader Effect
+# Eidova Material Store
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

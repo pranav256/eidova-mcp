@@ -39,5 +39,7 @@
       "Replay the entrance animation"
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Typefield",
+  "referenceTitle": "WebGPU HTML Text Renderer"
 }

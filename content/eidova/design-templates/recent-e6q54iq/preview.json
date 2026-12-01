@@ -39,5 +39,7 @@
     "motion": "CSS transitions are present. 8 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Interface Lab",
+  "referenceTitle": "Libraries.dev"
 }

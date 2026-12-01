@@ -1,6 +1,6 @@
 ---
 name: recent-1u0n947
-description: "Independent planning-app website theme with a phone preview, habits and a focus timer."
+description: "Adapt this runnable Eidova website theme: Eidova Morrow"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Morrow — Planning for a gentler day
+# Eidova Morrow
 
 Read `DESIGN.md` before adapting. `index.html`, `styles.css` and `app.js` are the complete, runnable theme. It uses no remote assets, images, font files or services.
 

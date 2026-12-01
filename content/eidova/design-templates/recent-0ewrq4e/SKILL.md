@@ -1,6 +1,6 @@
 ---
 name: recent-0ewrq4e
-description: "Adapt this runnable website reconstruction: Krea Agent."
+description: "Adapt this runnable Eidova website theme: Eidova Makefield"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Krea Agent
+# Eidova Makefield
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

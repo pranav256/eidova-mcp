@@ -37,5 +37,7 @@
       "Play cycles updates; Pause, Restart or hidden tab stops autoplay."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Release Paper",
+  "referenceTitle": "Crumple Changelog"
 }

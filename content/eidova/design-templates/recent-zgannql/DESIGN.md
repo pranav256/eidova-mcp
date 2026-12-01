@@ -1,4 +1,4 @@
-# Letterfold
+# Eidova Letterfold
 
 A calm landing page for a simplified email product. A large editorial headline is balanced by an original paper-and-stamp illustration; the rest of the page uses short feature statements and quiet cream surfaces.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-ebs7osa
-description: "Adapt this runnable website reconstruction: Wireframe Studio About Page."
+description: "Adapt this runnable Eidova website theme: Eidova Outline Studio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Wireframe Studio About Page
+# Eidova Outline Studio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

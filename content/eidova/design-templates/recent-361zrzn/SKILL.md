@@ -1,6 +1,6 @@
 ---
 name: recent-361zrzn
-description: "Adapt this runnable website reconstruction: Corporate ID Features."
+description: "Adapt this runnable Eidova website theme: Eidova Passage ID"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Corporate ID Features
+# Eidova Passage ID
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

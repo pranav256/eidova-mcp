@@ -20,5 +20,7 @@
     "signatureArt": "Inline SVG ghost with CSS gradient orbit and ticket treatment.",
     "responsiveBehavior": "Hero and FAQs stack; responsive navigation collapses.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Softpass",
+  "referenceTitle": "Aave Ghost Pass Page"
 }

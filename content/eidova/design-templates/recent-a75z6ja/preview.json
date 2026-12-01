@@ -32,5 +32,7 @@
     "visualIdentity": "Immersive spatial experiment: a calm editorial column offsets a luminous portal scene.",
     "layout": "5.5vw outer gutters; desktop 0.72fr/1.6fr hero split; selector is a full-width divider; generous 100px chapter spacing.",
     "responsive": "Single-column hero below 850px; destination controls become a 2×2 grid below 560px; chapters stack at the same breakpoint."
-  }
+  },
+  "name": "Eidova Elsewhere",
+  "referenceTitle": "Gaussian Splat Portal Jumping"
 }

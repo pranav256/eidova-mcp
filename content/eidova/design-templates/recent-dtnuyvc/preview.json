@@ -30,5 +30,7 @@
     "artTreatment": "CSS conic-gradient roulette, dashed chips, dice glyph, radial smoke and flame clip paths; SVG noise grain is inline.",
     "motion": "Wheel spins to an explicitly non-wagering local result; flame and scene effects stop under reduced motion.",
     "responsive": "Roulette scene scales below 720px; game card and responsible-play copy stack; nav trims to essentials."
-  }
+  },
+  "name": "Eidova Midnight Club",
+  "referenceTitle": "Casino Hero"
 }

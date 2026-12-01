@@ -1,6 +1,6 @@
-# IML300 Student Roster Site
+# Eidova Class Index
 
-USC / SPRING 2026 / A class is a constellation.
+An experimental class roster that presents individual profiles as a navigable constellation.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ USC / SPRING 2026 / A class is a constellation.
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

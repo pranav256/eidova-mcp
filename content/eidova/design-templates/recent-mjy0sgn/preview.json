@@ -31,5 +31,7 @@
     "visualIdentity": "Quiet paper-white product page with centered serif copy and a tactile mechanical illustration.",
     "layout": "6vw header; centered 1180px content; 42% paper over a 75% machine; story uses a 1:1 split and wide section gutters.",
     "responsive": "Typewriter scales inside a 315px minimum hero stage; controls wrap; story becomes a single reading column below 740px."
-  }
+  },
+  "name": "Eidova Keycraft",
+  "referenceTitle": "Dreamvision Hero"
 }

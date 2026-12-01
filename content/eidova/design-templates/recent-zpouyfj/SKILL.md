@@ -1,6 +1,6 @@
 ---
 name: recent-zpouyfj
-description: "Adapt this runnable website reconstruction: James Clements Personal Site."
+description: "Adapt this runnable Eidova website theme: Eidova Personal Objects"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# James Clements Personal Site
+# Eidova Personal Objects
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-kcb8hlp
-description: "Adapt this runnable website reconstruction: Sphere Idle Animation."
+description: "Adapt this runnable Eidova website theme: Eidova Orbital"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Sphere Idle Animation
+# Eidova Orbital
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -21,5 +21,7 @@
     "signatureArt": "Original HTML/CSS badge stickers and geometric triangle; no Vercel logo/artwork.",
     "responsiveBehavior": "Sticker layout recrops to panel and cards collapse to one column below 700px; entrance motion is removed for reduced motion.",
     "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
-  }
+  },
+  "name": "Eidova Open Horizon",
+  "referenceTitle": "Vercel Open Source Hero"
 }

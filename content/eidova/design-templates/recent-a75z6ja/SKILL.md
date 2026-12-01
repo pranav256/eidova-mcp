@@ -1,6 +1,6 @@
 ---
 name: recent-a75z6ja
-description: "Adapt this runnable website reconstruction: Gaussian Splat Portal Jumping."
+description: "Adapt this runnable Eidova website theme: Eidova Elsewhere"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Gaussian Splat Portal Jumping
+# Eidova Elsewhere
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

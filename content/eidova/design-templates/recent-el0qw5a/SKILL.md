@@ -1,6 +1,6 @@
 ---
 name: recent-el0qw5a
-description: "Adapt this runnable website reconstruction: Opacity Waitlist Reveal."
+description: "Adapt this runnable Eidova website theme: Eidova Quiet Invitation"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Opacity Waitlist Reveal
+# Eidova Quiet Invitation
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

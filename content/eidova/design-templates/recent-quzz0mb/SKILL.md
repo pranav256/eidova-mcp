@@ -1,6 +1,6 @@
 ---
 name: recent-quzz0mb
-description: "Adapt this runnable website reconstruction: Katamari Internet Game."
+description: "Adapt this runnable Eidova website theme: Eidova Rolling Internet"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Katamari Internet Game
+# Eidova Rolling Internet
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

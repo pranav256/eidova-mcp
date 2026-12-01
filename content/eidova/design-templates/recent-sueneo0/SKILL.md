@@ -1,6 +1,6 @@
 ---
 name: recent-sueneo0
-description: "Adapt this runnable website reconstruction: Infinite Rolling Paper Strip."
+description: "Adapt this runnable Eidova website theme: Eidova Rolling Press"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Infinite Rolling Paper Strip
+# Eidova Rolling Press
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

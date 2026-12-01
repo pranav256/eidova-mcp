@@ -1,6 +1,6 @@
 ---
 name: recent-b2j86jc
-description: "Adapt this runnable website reconstruction: Iridescent Foil Effect."
+description: "Adapt this runnable Eidova website theme: Eidova Foilroom"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Iridescent Foil Effect
+# Eidova Foilroom
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

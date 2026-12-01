@@ -20,5 +20,7 @@
     "signatureArt": "CSS gradient clouds and refractive glass forms; no shader.",
     "responsiveBehavior": "At <=700px scene crops/reflows while title and controls remain readable.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Surface Studies",
+  "referenceTitle": "Liquid Glass Hero"
 }

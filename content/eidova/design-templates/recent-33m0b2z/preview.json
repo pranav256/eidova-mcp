@@ -19,5 +19,7 @@
     "motion": "Cards lift subtly on hover/focus and expand for longer values.",
     "responsive": "Responsive layout uses local system fonts and CSS; no remote assets or data requests.",
     "implementation": "Independent reconstruction with original CSS-generated visual elements."
-  }
+  },
+  "name": "Eidova Layerdeck",
+  "referenceTitle": "Aave Cards"
 }

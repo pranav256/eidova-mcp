@@ -1,6 +1,6 @@
-# Ring Mac App
+# Eidova Loopdesk
 
-A web product presentation for a Mac app that brings Ring camera feeds, alerts, and activity logs into one desktop experience.
+A desktop-app product page for viewing camera feeds, alerts and activity in one compact workspace.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ A web product presentation for a Mac app that brings Ring camera feeds, alerts, 
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

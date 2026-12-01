@@ -31,5 +31,7 @@
     "signatureArt": "Inline SVG ridge profile with sparse hatch strokes and dashed grid cues.",
     "motion": "Minimal motion; validation and local form success feedback.",
     "responsive": "Feature columns stack; footer becomes two columns; mountain panorama scales full width."
-  }
+  },
+  "name": "Eidova Decision Layer",
+  "referenceTitle": "QED Website Footer"
 }

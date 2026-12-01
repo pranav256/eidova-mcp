@@ -1,6 +1,6 @@
 ---
 name: recent-77bdpts
-description: "Adapt this runnable website reconstruction: Black Hole."
+description: "Adapt this runnable Eidova website theme: Eidova Event Horizon"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Black Hole
+# Eidova Event Horizon
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -2,7 +2,7 @@ import { baseUrl } from './public-url.js';
 import { bundledEntries, bundledFile, entryUri, fileUri, type BundledEntry } from './bundled-resources.js';
 
 type ThemePreview = { status?: string; referenceTitle?: string; deviations?: string; assetNote?: string; license?: string; designAnalysis?: Record<string, unknown> };
-type WebsiteTheme = { entry: BundledEntry; name: string; referenceTitle?: string; preview: ThemePreview; searchText: string };
+type WebsiteTheme = { entry: BundledEntry; name: string; preview: ThemePreview; searchText: string };
 
 let themesPromise: Promise<WebsiteTheme[]> | undefined;
 const textFiles = /\.(?:html|css|js|mjs|json|md|svg|txt)$/i;
@@ -22,7 +22,7 @@ function websiteThemes(): Promise<WebsiteTheme[]> {
         const preview: ThemePreview = previewFile ? JSON.parse(previewFile.bytes.toString('utf8')) as ThemePreview : {};
         const name = skillText.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? entry.name.replace(/\s+reconstruction$/i, '');
         const description = `${entry.id} ${name} ${preview.referenceTitle ?? ''} ${entry.description} ${entry.category} ${entry.license} ${skillText} ${JSON.stringify(preview)}`;
-        return { entry, name, ...(preview.referenceTitle ? { referenceTitle: preview.referenceTitle } : {}), preview, searchText: description.toLowerCase() };
+        return { entry, name, preview, searchText: description.toLowerCase() };
       }));
       return themes.sort((a, b) => a.entry.id.localeCompare(b.entry.id));
     })();
@@ -53,7 +53,6 @@ export async function findWebsiteThemes(query = '', limit = 10, offset = 0) {
     matches: matches.slice(offset, offset + limit).map(({ theme }) => ({
       id: theme.entry.id,
       name: theme.name,
-      ...(theme.referenceTitle ? { referenceTitle: theme.referenceTitle } : {}),
       description: theme.entry.description,
       license: theme.entry.license,
       sourceUri: entryUri(theme.entry),
@@ -103,7 +102,6 @@ export async function getWebsiteTheme(themeId: string, paths?: string[]) {
     status: 'ready',
     id: entry.id,
     name: theme.name,
-    ...(theme.referenceTitle ? { referenceTitle: theme.referenceTitle } : {}),
     description: entry.description,
     license: entry.license,
     licenseScope: 'The package license does not establish redistribution rights for third-party fonts, images or trademarks. Verify their notices or replace them before publishing a derived site.',
@@ -116,9 +114,9 @@ export async function getWebsiteTheme(themeId: string, paths?: string[]) {
     sourceFiles,
     files,
     ...(license ? { licenseText: license.bytes.toString('utf8') } : {}),
-    attributionUris: entry.attributionUris ?? [],
+    notices: entry.files.filter(file => /(?:^|\/)(?:licen[sc]e(?:[._-]|$)|notice(?:[._-]|$)|third[_-]party[_-]notices)/i.test(file.path)).map(file => ({ path: file.path, uri: fileUri(entry, file.path) })),
     fontFiles: entry.files.filter(file => /\.(?:woff2?|ttf|otf)$/i.test(file.path)).map(file => ({ path: file.path, uri: fileUri(entry, file.path), bytes: file.bytes })),
-    fontLoading: 'Keep this theme’s declared typography. Load its font files only when this theme is selected; review the package license before redistributing font binaries.',
+    fontLoading: 'Font choice is independent of theme choice. Use the supplied typography as the specimen default, load font files only when selected, and retain their license notices when redistributing them.',
     use: 'Start from the complete HTML entrypoint and companion styles/scripts. Replace sample copy and product details, preserve the responsive composition and working interactions, and retrieve any source file by its listed read-resource URI. Binary assets are linked, not embedded in this response.',
   };
 }

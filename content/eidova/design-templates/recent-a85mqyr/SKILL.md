@@ -1,6 +1,6 @@
 ---
 name: recent-a85mqyr
-description: "Adapt this runnable website reconstruction: Cartridge Timeline."
+description: "Adapt this runnable Eidova website theme: Eidova Cartridge Archive"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Cartridge Timeline
+# Eidova Cartridge Archive
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

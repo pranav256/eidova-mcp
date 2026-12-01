@@ -20,5 +20,7 @@
     "signatureArt": "Inline SVG etched train/viaduct with CSS sun.",
     "responsiveBehavior": "Routes stack; footer newsletter becomes one column.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Meridian Rail",
+  "referenceTitle": "Animated Train Footer"
 }

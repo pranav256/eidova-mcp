@@ -1,6 +1,6 @@
 ---
 name: recent-3pa6ojq
-description: "Adapt this runnable website reconstruction: sasasa."
+description: "Adapt this runnable Eidova website theme: Eidova Tripleform"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# sasasa
+# Eidova Tripleform
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

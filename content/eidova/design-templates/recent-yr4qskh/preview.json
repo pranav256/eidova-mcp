@@ -28,5 +28,7 @@
     "artTreatment": "DOM cards use perspective transforms, gradients and a floor grid to imply a curved 3D gallery.",
     "motion": "Arrow keys/buttons rotate card focus; project and profile dialogs provide bounded transitions; reduced motion shortens them.",
     "responsive": "Cards narrow and recede less at 700px; profile and index become one-column lists."
-  }
+  },
+  "name": "Eidova Bold Index",
+  "referenceTitle": "Jesper Landberg Portfolio"
 }

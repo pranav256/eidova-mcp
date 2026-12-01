@@ -105,7 +105,7 @@ world.addEventListener('pointermove', event => {
   target.y = event.clientY / innerHeight - 0.5;
 });
 new ResizeObserver(renderMap).observe(canvas);
-scene = window.CLAIMED_SCENE;
+scene = window.WAYPOINT_SCENE;
 renderMap();
 animate();
 

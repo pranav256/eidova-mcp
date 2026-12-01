@@ -1,6 +1,6 @@
 ---
 name: recent-fquutvp
-description: "Adapt this runnable website reconstruction: Plans Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Hours"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Plans Hero
+# Eidova Hours
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

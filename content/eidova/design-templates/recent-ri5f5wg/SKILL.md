@@ -1,6 +1,6 @@
 ---
 name: recent-ri5f5wg
-description: "Adapt this runnable website reconstruction: Matcha Brand Pitch."
+description: "Adapt this runnable Eidova website theme: Eidova Green Ritual"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Matcha Brand Pitch
+# Eidova Green Ritual
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

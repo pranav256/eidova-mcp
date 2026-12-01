@@ -1,6 +1,6 @@
 ---
 name: recent-ogl6wug
-description: "Adapt this runnable website reconstruction: KEI Design Studio."
+description: "Adapt this runnable Eidova website theme: Eidova Eastline Studio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# KEI Design Studio
+# Eidova Eastline Studio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-kasvcjn
-description: "Adapt this runnable website reconstruction: SOIS 2026."
+description: "Adapt this runnable Eidova website theme: Eidova Open Canvas"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# SOIS 2026
+# Eidova Open Canvas
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

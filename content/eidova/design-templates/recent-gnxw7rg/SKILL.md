@@ -1,6 +1,6 @@
 ---
 name: recent-gnxw7rg
-description: "Adapt this runnable website reconstruction: Antimetal Product Pages."
+description: "Adapt this runnable Eidova website theme: Eidova Engineering Context"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Antimetal Product Pages
+# Eidova Engineering Context
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

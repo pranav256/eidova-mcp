@@ -1,6 +1,6 @@
 ---
 name: recent-kydn5g1
-description: "Adapt this runnable website reconstruction: .solutions Website Portfolio."
+description: "Adapt this runnable Eidova website theme: Eidova Useful Studio"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# .solutions Website Portfolio
+# Eidova Useful Studio
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

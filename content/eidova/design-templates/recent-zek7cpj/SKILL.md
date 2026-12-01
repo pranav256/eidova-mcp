@@ -1,6 +1,6 @@
 ---
 name: recent-zek7cpj
-description: "Adapt this runnable website reconstruction: Means & Methods."
+description: "Adapt this runnable Eidova website theme: Eidova Method Room"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Means & Methods
+# Eidova Method Room
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

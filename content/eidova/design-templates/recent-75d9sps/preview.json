@@ -30,5 +30,7 @@
     "artTreatment": "Original CSS circles use radial and linear gradients; prismatic blurred trails frame the empty hero.",
     "motion": "Orbital circles float and respond to pointer offset; reduced-motion disables animation.",
     "responsive": "Orbit field scales at 700px; work/about/services/contact become single-column stacks."
-  }
+  },
+  "name": "Eidova Number Studio",
+  "referenceTitle": "N233 Agency Hero"
 }

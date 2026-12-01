@@ -1,4 +1,4 @@
-# Beacon Security
+# Eidova Beacon Security
 
 A bright, editorial security-platform landing page built around an original radar illustration. The layout pairs a narrow headline column with a wide circular scan, then shifts into a horizontal proof strip and three concise product sections.
 

@@ -1,6 +1,6 @@
 ---
 name: recent-l9294qq
-description: "Adapt this runnable website reconstruction: Earth Timeline."
+description: "Adapt this runnable Eidova website theme: Eidova Deep Time"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Earth Timeline
+# Eidova Deep Time
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

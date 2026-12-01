@@ -31,5 +31,7 @@
     "signatureArt": "CSS hill layers, star/moon/sun, and a dimensional retro desktop computer.",
     "motion": "Day/night state transition and screen power state; reduced-motion disables transitions.",
     "responsive": "Computer scales and stays central; navigation hides on narrow screens; footer becomes two columns."
-  }
+  },
+  "name": "Eidova Daylight Club",
+  "referenceTitle": "Offline Website Footer"
 }

@@ -32,5 +32,7 @@
     "signatureArt": "CSS landscape backdrop and color-block gallery scenes stand in for selected outdoor photos.",
     "motion": "Online/offline switch changes color scheme and backdrop; reduced-motion support.",
     "responsive": "Timeline lists become a 2-column grid, then gallery moves below; browser chrome and thumb rail remain compact."
-  }
+  },
+  "name": "Eidova Hightrail",
+  "referenceTitle": "Mason Personal Site"
 }

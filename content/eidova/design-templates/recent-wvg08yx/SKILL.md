@@ -1,6 +1,6 @@
 ---
 name: recent-wvg08yx
-description: "Adapt this independently authored creative portfolio theme: Fieldnotes."
+description: "Adapt this runnable Eidova website theme: Eidova Fieldnotes"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Fieldnotes
+# Eidova Fieldnotes
 
 Read DESIGN.md before adapting the page. The portfolio uses original sample copy, CSS artwork and code, all licensed MIT in this package. It uses no third-party image or font assets.
 

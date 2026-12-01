@@ -45,5 +45,7 @@
       "Open Book or select the cover to read a two-page local excerpt; Escape closes it."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Ideashelf",
+  "referenceTitle": "Stripe Press Shelf"
 }

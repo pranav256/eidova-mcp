@@ -55,8 +55,10 @@ const licenseText = `MIT License\n\nCopyright (c) 2026 Eidova contributors\n\nPe
 const index = JSON.parse(await readFile(catalogPath, 'utf8'));
 const existing = new Map(index.entries.map(entry => [`${entry.kind}/${entry.id}`,entry]));
 const independentIds = new Set(index.entries.filter(entry => entry.origin === 'independent-rebuild').map(entry => entry.id));
+const curatedIds = new Set(index.entries.filter(entry => entry.curated).map(entry => entry.id));
 const imported = [];
 for (const entry of reviewCatalog.entries.filter(item => item.collection === 'recent')) {
+  if (curatedIds.has(`recent-${entry.id}`)) { imported.push(existing.get(`design-templates/recent-${entry.id}`)); continue; }
   if (entry.source?.status === 'license-required') continue;
   const folder = path.join(source,'previews',entry.id);
   let metadata;
@@ -104,7 +106,7 @@ for (const entry of reviewCatalog.entries.filter(item => item.collection === 're
 }
 const importedIds = new Set(imported.map(item => item.id));
 const stalePaths = index.entries
-  .filter(entry => entry.id.startsWith('recent-') && !importedIds.has(entry.id) && !independentIds.has(entry.id))
+  .filter(entry => entry.id.startsWith('recent-') && !importedIds.has(entry.id) && !independentIds.has(entry.id) && !curatedIds.has(entry.id))
   .map(entry => entry.sourcePath ?? `design-templates/${entry.id}`);
 for (const id of stalePaths.map(sourcePath => path.posix.basename(sourcePath))) existing.delete(`design-templates/${id}`);
 const all = [...existing.values()].sort((a,b)=>a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));

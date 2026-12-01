@@ -1,6 +1,6 @@
 ---
 name: recent-1j70kr3
-description: "Adapt this runnable website reconstruction: S26 Framer Template Suite."
+description: "Adapt this runnable Eidova website theme: Eidova Object Suite"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# S26 Framer Template Suite
+# Eidova Object Suite
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

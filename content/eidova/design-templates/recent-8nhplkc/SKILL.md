@@ -1,6 +1,6 @@
 ---
 name: recent-8nhplkc
-description: "Adapt this runnable website reconstruction: Pixellated Section."
+description: "Adapt this runnable Eidova website theme: Eidova Pixel Curtain"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Pixellated Section
+# Eidova Pixel Curtain
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

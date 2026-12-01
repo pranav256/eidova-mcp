@@ -45,5 +45,7 @@
       "Activate a project card for a small portfolio-only detail preview; the avatar walks in place."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Walking Folio",
+  "referenceTitle": "Portfolio with Walking Avatar"
 }

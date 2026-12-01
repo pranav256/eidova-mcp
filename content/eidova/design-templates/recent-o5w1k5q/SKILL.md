@@ -1,6 +1,6 @@
 ---
 name: recent-o5w1k5q
-description: "Adapt this runnable website reconstruction: Physical Texture Web."
+description: "Adapt this runnable Eidova website theme: Eidova Tactile Web"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Physical Texture Web
+# Eidova Tactile Web
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

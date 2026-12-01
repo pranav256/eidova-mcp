@@ -1,6 +1,6 @@
-# Claimed Waitlist Landing Page
+# Eidova Memory Map
 
-Waitlist landing page for Claimed, a travel memory app, showing user pins traversing a 3D rendered city map as a camera slowly pans across the scene.
+A travel-memory waitlist page with a slowly moving illustrated city map, saved-place markers and a compact signup surface.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ Waitlist landing page for Claimed, a travel memory app, showing user pins traver
 
 Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

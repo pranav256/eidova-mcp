@@ -1,6 +1,6 @@
 ---
 name: recent-oobmd44
-description: "Adapt this runnable website reconstruction: Glimm Documentation Site."
+description: "Adapt this runnable Eidova website theme: Eidova Clear Docs"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Glimm Documentation Site
+# Eidova Clear Docs
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

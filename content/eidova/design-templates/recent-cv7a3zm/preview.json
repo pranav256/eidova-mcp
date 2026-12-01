@@ -4,7 +4,7 @@
   "originalUrl": "https://www.prekesh.design/",
   "changes": [
     "Independent HTML/CSS/JS recreation of the black object-gallery composition, profile header, kinetic role labels and floating project objects with pointer parallax.",
-    "Bundled the publicly served Robert Sans and Space Mono fonts, avatar, project posters, icon artwork and stickers locally.",
+    "Uses locally bundled OFL-licensed Inter and Space Mono fonts, an authored avatar and original project studies.",
     "Twenty-one project objects can be browsed by scroll, arrows or keyboard; each opens an accessible project dialog with previous/next navigation and a full artwork view. The profile opens an about dialog and the replay control restarts the gallery.",
     "The original WebGL CRT models are reconstructed as animated CSS objects with depth, bevels, screens and scanlines. Project motion clips are represented by their original artwork posters, not video-as-page playback.",
     "The original exact physics and full portfolio project detail pages are not reproduced."
@@ -23,10 +23,10 @@
     ],
     "typography": {
       "families": [
-        "Robert",
-        "SpaceMono",
-        "Robert,Arial,sans-serif",
-        "SpaceMono,monospace"
+        "Inter",
+        "Space Mono",
+        "Inter,Arial,sans-serif",
+        "Space Mono,monospace"
       ],
       "scale": "18 explicit font-size rules; samples: 22px, 45px, 10px, 9px."
     },
@@ -36,5 +36,7 @@
     "motion": "CSS transitions are present. 1 keyframe animation rule(s) are present. Reduced-motion overrides are present.",
     "interactions": "The main visible interaction is implemented in app.js; inspect its event handlers before adaptation.",
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Object Broadcast",
+  "referenceTitle": "Prekesh Chavda Portfolio"
 }

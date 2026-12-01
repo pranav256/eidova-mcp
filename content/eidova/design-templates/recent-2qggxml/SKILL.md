@@ -1,6 +1,6 @@
 ---
 name: recent-2qggxml
-description: "Adapt this runnable website reconstruction: Ray-Traced WebGL Shader."
+description: "Adapt this runnable Eidova website theme: Eidova Lightwell"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Ray-Traced WebGL Shader
+# Eidova Lightwell
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

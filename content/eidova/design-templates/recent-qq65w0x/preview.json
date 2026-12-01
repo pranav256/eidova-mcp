@@ -37,5 +37,7 @@
       "Navigation opens keyboard-dismissible local detail dialogs."
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Paperflight",
+  "referenceTitle": "Paper Airplanes Footer"
 }

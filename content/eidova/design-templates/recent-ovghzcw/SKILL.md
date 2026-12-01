@@ -1,6 +1,6 @@
 ---
 name: recent-ovghzcw
-description: "Adapt this runnable website reconstruction: Cursor Compile 26."
+description: "Adapt this runnable Eidova website theme: Eidova Assembly"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Cursor Compile 26
+# Eidova Assembly
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

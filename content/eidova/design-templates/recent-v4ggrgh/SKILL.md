@@ -1,6 +1,6 @@
 ---
 name: recent-v4ggrgh
-description: "Adapt this runnable website reconstruction: Wild Craft Site."
+description: "Adapt this runnable Eidova website theme: Eidova Wildform"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Wild Craft Site
+# Eidova Wildform
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

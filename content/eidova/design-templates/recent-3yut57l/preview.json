@@ -30,5 +30,7 @@
     "artTreatment": "CSS isometric cubes and soft gradient case panels provide the reference 3D grid feel.",
     "motion": "Process accordion swaps detail; cube rotates continuously unless reduced motion is requested.",
     "responsive": "Case grid and process/service layouts collapse to one column below 760px."
-  }
+  },
+  "name": "Eidova Northline",
+  "referenceTitle": "Design Agency Website"
 }

@@ -1,6 +1,6 @@
 ---
 name: recent-i50sj5g
-description: "Adapt this runnable website reconstruction: Deimos Designer Encyclopedia."
+description: "Adapt this runnable Eidova website theme: Eidova Design Almanac"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Deimos Designer Encyclopedia
+# Eidova Design Almanac
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

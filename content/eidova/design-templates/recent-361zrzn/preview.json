@@ -32,5 +32,7 @@
     "visualIdentity": "Restrained charcoal identity product page organized around one credential sample and quiet feature notes.",
     "layout": "6vw gutters; centered hero; a wide credential stage; four feature columns with fine top borders; closing action centered.",
     "responsive": "Feature grid moves from four to two columns; card scales to viewport; navigation simplifies below 520px."
-  }
+  },
+  "name": "Eidova Passage ID",
+  "referenceTitle": "Corporate ID Features"
 }

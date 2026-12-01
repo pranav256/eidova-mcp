@@ -19,5 +19,7 @@
     "signatureArt": "CSS perforated stamps with glyph illustration.",
     "responsiveBehavior": "Metadata header becomes 2-column; stamp wall shortens and section copy stacks.",
     "motion": "Interaction and motion are described in preview.json interactions; honor reduced-motion where page CSS provides it."
-  }
+  },
+  "name": "Eidova Obsidian Press",
+  "referenceTitle": "Obsidian Stamp Shader"
 }

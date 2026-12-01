@@ -10,8 +10,8 @@
     "Clock in New York time",
     "Rotating handwritten name and social links"
   ],
-  "deviations": "Recreates the folded paper surround, sticker portrait, paper-corner pull, restrained typography, writing row and stamp/theme collection. The saved desktop capture includes only two revealed stamp designs, so four locked positions remain inert. Uses the supplied local font assets; no separately licensed redistribution rights were verified.",
-  "assetNote": "Local preview assets are from the supplied original page capture. Check source and license before distributing these reconstructions as reusable themes.",
+  "deviations": "Recreates the folded paper surround, illustrated stamp avatar, paper-corner pull, restrained typography, writing row and stamp/theme collection. Four locked positions remain inert until more stamp designs are added. Captured artwork and unlicensed font files were replaced with original vector art and OFL-licensed fonts.",
+  "assetNote": "Captured artwork and unlicensed font files were removed. Included artwork is authored SVG; bundled fonts retain adjacent license notices.",
   "verification": "Rendered and checked at 1440px and 390px with no horizontal overflow, uncaught page errors or failed local assets. Main interactions exercised in Playwright.",
   "designAnalysis": {
     "visualIdentity": "Personal site with a scallop-edged stamp avatar cycling through hand-drawn illustrations, long-form writing, and a name-to-domain collapse animation on a minimal light layout.",
@@ -27,8 +27,8 @@
     ],
     "typography": {
       "families": [
-        "Monument",
-        "Hand"
+        "Space Grotesk",
+        "Kalam"
       ],
       "scale": "4 explicit font-size rules; samples: 15px, 19px, 23px."
     },
@@ -44,5 +44,7 @@
       "Rotating handwritten name and social links"
     ],
     "reuse": "Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions."
-  }
+  },
+  "name": "Eidova Personal Objects",
+  "referenceTitle": "James Clements Personal Site"
 }

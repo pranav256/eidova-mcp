@@ -1,6 +1,6 @@
 ---
 name: recent-wu4fp5s
-description: "Adapt this runnable website reconstruction: Tensorlake Brand & Website."
+description: "Adapt this runnable Eidova website theme: Eidova Information Weave"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Tensorlake Brand & Website
+# Eidova Information Weave
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

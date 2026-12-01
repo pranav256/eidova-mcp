@@ -1,6 +1,6 @@
 ---
 name: recent-p7jwe4i
-description: "Adapt this runnable website reconstruction: Mobile Wallet."
+description: "Adapt this runnable Eidova website theme: Eidova Pocket Pass"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Mobile Wallet
+# Eidova Pocket Pass
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

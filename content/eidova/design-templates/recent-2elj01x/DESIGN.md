@@ -1,6 +1,6 @@
-# Ticket Reveal
+# Eidova Admission
 
-Iskra retro ticket with a genuinely scratchable metallic coating.
+A retro admission ticket with a scratchable metallic coating and a clear reveal interaction.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ Iskra retro ticket with a genuinely scratchable metallic coating.
 
 Keep the page’s measured hierarchy, CSS palette and responsive rules. Replace example identity and copy with approved project content, and preserve the listed local interactions.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

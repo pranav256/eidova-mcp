@@ -1,6 +1,6 @@
 ---
 name: recent-xdwftai
-description: "Adapt this runnable website reconstruction: Vercel Open Source Hero."
+description: "Adapt this runnable Eidova website theme: Eidova Open Horizon"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Vercel Open Source Hero
+# Eidova Open Horizon
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

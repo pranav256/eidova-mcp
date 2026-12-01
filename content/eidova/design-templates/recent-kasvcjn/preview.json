@@ -21,5 +21,7 @@
     "signatureArt": "CSS gradients, layered rings and blurred forms approximate generative canvas; original companion-device specimen.",
     "responsiveBehavior": "Art becomes a vertical stack of forms and below-canvas controls on small screens; motion honors reduced motion.",
     "motion": "See CSS and interactions: motion is tied to a specific visual or state; reduced-motion support is included where needed."
-  }
+  },
+  "name": "Eidova Open Canvas",
+  "referenceTitle": "SOIS 2026"
 }

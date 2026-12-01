@@ -1,4 +1,4 @@
-# Morrow — Planning for a gentler day
+# Eidova Morrow
 
 An original full-page landing theme for a calm planning and focus product. The page pairs an editorial, low-pressure message with a working CSS phone mockup, then explains planning, habits and focus through varied sections rather than a repeated card grid.
 

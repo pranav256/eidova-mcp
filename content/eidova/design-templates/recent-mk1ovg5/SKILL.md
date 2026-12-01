@@ -1,6 +1,6 @@
 ---
 name: recent-mk1ovg5
-description: "Adapt this runnable website reconstruction: Vercel Open Source Page."
+description: "Adapt this runnable Eidova website theme: Eidova Openwork"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Vercel Open Source Page
+# Eidova Openwork
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

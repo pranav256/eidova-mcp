@@ -1,6 +1,6 @@
 ---
 name: recent-8s35cu1
-description: "Adapt this runnable website reconstruction: Aster Botanics."
+description: "Adapt this runnable Eidova website theme: Eidova Aster Botanics"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Aster Botanics
+# Eidova Aster Botanics
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 

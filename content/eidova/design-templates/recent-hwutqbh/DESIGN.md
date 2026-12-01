@@ -1,6 +1,6 @@
-# 404 Laser Beams
+# Eidova Beamline
 
-A playful 404 page featuring a glossy 3D bubble creature that fires red laser beams tracking the cursor across a black screen, designed by Gionatan Nese.
+A playful 404 page with a glossy bubble creature and pointer-following laser beams on a black canvas.
 
 ## Design direction
 
@@ -14,4 +14,4 @@ A playful 404 page featuring a glossy 3D bubble creature that fires red laser be
 
 Preserve the visible hierarchy and spacing; replace sample content and brand details with approved project material.
 
-The complete runnable reconstruction is in `index.html` and its listed companion files. This guide documents the reconstruction's implemented styles; it does not claim to be the original creator's source.
+The runnable theme is in `index.html` and its listed companion files. This guide describes the implemented composition and behavior. Source references, implementation scope and required notices remain in `preview.json` and the package license files.

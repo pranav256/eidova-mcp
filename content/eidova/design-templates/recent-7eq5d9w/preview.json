@@ -29,5 +29,7 @@
     "artTreatment": "CSS radial ripples, bubbles, and original inline SVG koi illustration create a watery focal scene.",
     "motion": "Ripple, koi and tail animations can be paused with an accessible button; reduced-motion disables all animation.",
     "responsive": "Hero art and controls scale for 390px; portfolio and service grids become one column."
-  }
+  },
+  "name": "Eidova Stillwater",
+  "referenceTitle": "Koi Fish Hero"
 }

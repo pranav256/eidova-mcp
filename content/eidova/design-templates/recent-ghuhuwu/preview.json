@@ -30,5 +30,7 @@
     "artTreatment": "Original CSS vessels, pipes, rails and control box recreate a diagrammatic production line.",
     "motion": "Tabs change live copy and highlight geometry; dialog opens a local demo request; reduced-motion keeps state changes immediate.",
     "responsive": "Machine panel stacks copy over factory drawing below 760px; process cards and metrics follow one column."
-  }
+  },
+  "name": "Eidova Lineform",
+  "referenceTitle": "Factory Automation Interface"
 }

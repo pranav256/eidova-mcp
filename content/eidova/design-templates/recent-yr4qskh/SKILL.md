@@ -1,6 +1,6 @@
 ---
 name: recent-yr4qskh
-description: "Adapt this runnable website reconstruction: Jesper Landberg Portfolio."
+description: "Adapt this runnable Eidova website theme: Eidova Bold Index"
 od:
   mode: prototype
   surface: web
@@ -9,7 +9,7 @@ od:
     entry: index.html
 ---
 
-# Jesper Landberg Portfolio
+# Eidova Bold Index
 
 Read `DESIGN.md` for the visual direction, design analysis and adaptation guidance. The runnable reconstruction is `index.html`; inspect its companion CSS, scripts and assets in the manifest.
 
