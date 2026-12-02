@@ -34,12 +34,13 @@ test('install preview resolves local dependencies and flags conflicts', async ()
   const result = await previewInstall('linear-quality', ['button'], {
     files: ['src/components/ui/button.tsx', 'src/lib/utils.ts'],
     paths: { ui: 'src/components/ui', lib: 'src/lib', css: 'src/index.css', utils: 'src/lib/utils.ts' },
-    dependencies: { react: '19.2.0' },
+    dependencies: { react: '19.2.0', '@radix-ui/react-slot': '1.5.0', 'class-variance-authority': '0.7.1' },
     devDependencies: {},
   });
   assert.ok(result.items.includes('button'));
   assert.equal(result.files.find(file => file.path.endsWith('/button.tsx'))?.status, 'existing');
-  assert.ok(result.dependencies.some(dependency => dependency.requested === '@radix-ui/react-slot'));
+  assert.equal(result.dependencies.find(dependency => dependency.requested === '@radix-ui/react-slot')?.declared, '1.5.0');
+  assert.equal(result.dependencies.find(dependency => dependency.requested === 'class-variance-authority')?.declared, '0.7.1');
   assert.deepEqual(result.unresolvedRegistryDependencies, []);
 });
 

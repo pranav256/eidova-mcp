@@ -10929,7 +10929,8 @@ var REGISTRY_ITEM_SCHEMA = z12.object({
     dark: z12.record(z12.string(), z12.string()).optional(),
     theme: z12.record(z12.string(), z12.string()).optional()
   }).optional(),
-  files: z12.array(z12.object({ path: z12.string().optional(), content: z12.string().optional() })).optional()
+  files: z12.array(z12.object({ path: z12.string().optional(), content: z12.string().optional() })).optional(),
+  meta: z12.object({ globalsCss: z12.string().optional() }).optional()
 });
 var REGISTRY_ALL_SCHEMA = z12.object({
   registryDependencies: z12.array(z12.string())
@@ -10992,7 +10993,7 @@ async function fetchCatalog(designSystemId, options = {}) {
       const item2 = REGISTRY_ITEM_SCHEMA.safeParse(await res.json().catch(() => null));
       if (item2.success && item2.data.files) files.push(...item2.data.files);
     }
-    return { tokensCss: tokensCssFromRegistry({ cssVars: globals.data.cssVars, files }), files, inventory };
+    return { tokensCss: tokensCssFromRegistry({ cssVars: globals.data.cssVars, files, meta: globals.data.meta }), files, inventory };
   } catch (error) {
     console.warn(`catalog registry fetch failed for ${designSystemId}`, error);
     return { tokensCss: "", files: [], inventory: { components: [], foundations: [] } };

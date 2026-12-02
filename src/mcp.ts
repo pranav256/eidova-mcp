@@ -308,7 +308,7 @@ export function createServer(store:JsonStore,identity?:string,privateArchive?:Pr
     const handle=handlers.get('tools/call');
     if(handle)server.server.setRequestHandler(CallToolRequestSchema,async(request,extra)=>{
       const call=(request as {params?:{name?:unknown}}).params?.name;
-      const tool=typeof call==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(call)?call:'unknown';
+      const tool=typeof call==='string'&&toolNames.has(call)?call:'unknown';
       const start=Date.now();
       try {
         const result=await handle(request,extra) as {isError?:boolean};

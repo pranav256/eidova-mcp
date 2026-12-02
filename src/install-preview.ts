@@ -64,7 +64,8 @@ export async function previewInstall(system: string, components: string[], input
       sources: [...sources],
     })),
     dependencies: [...dependencies].sort().map(requested => {
-      const name = requested.replace(/@[^@]+$/, '');
+      const version = requested.lastIndexOf('@');
+      const name = version > 0 ? requested.slice(0, version) : requested;
       return { requested, declared: Object.hasOwn(declared, name) ? declared[name] : null };
     }),
     configuredRegistries: Object.keys(inventory.registries ?? {}).sort(),

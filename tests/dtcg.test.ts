@@ -76,3 +76,19 @@ test('all public themes export typed DTCG with live aliases and source CSS',asyn
     }
   } finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
 });
+
+test('native catalog exports retain typography after globals become inline registry CSS',async()=>{
+  const directory=await mkdtemp(path.join(os.tmpdir(),'eidova-export-fonts-'));
+  const server=createServer(new LocalFileStore(directory));
+  const client=new Client({name:'export-font-test',version:'1'});
+  const[a,b]=InMemoryTransport.createLinkedPair();
+  try {
+    await server.connect(b);await client.connect(a);
+    for(const target of ['html','dtcg','store-screenshots']) {
+      const result=await client.callTool({name:'get-design-system-kit',arguments:{target,designSystemId:'tv-style'}});
+      assert.ok(!result.isError,JSON.stringify(result));
+      const data=result.structuredContent as {tokensCss:string};
+      assert.match(data.tokensCss,/--font-sans:\s*"Helvetica Neue", Helvetica, Arial, sans-serif;/,target);
+    }
+  } finally {await client.close();await server.close();assert.equal(path.dirname(directory),os.tmpdir());await rm(directory,{recursive:true,force:true});}
+});

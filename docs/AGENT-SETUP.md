@@ -44,7 +44,7 @@ modify the project.
 
 ```sh
 eidova-mcp review-browser http://127.0.0.1:5173 --output .work/eidova-review
-eidova-mcp preview-install minimal-light .work/project-inventory.json button input
+eidova-mcp preview-install mistral-ai .work/project-inventory.json button input
 eidova-mcp diff-tokens before.css after.css
 ```
 
