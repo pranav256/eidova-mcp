@@ -1,5 +1,6 @@
 content/eidova/** -text
 
-# Keep HTML assets out of GitHub language statistics.
+# Keep HTML and CSS assets out of GitHub language statistics.
 *.html -linguist-detectable
 *.htm -linguist-detectable
+*.css -linguist-detectable

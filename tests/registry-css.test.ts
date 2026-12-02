@@ -19,6 +19,7 @@ test('catalog globals inline full styles and preserve the raw source assets', as
   const source = await tokensCss('minimal-light');
   const item = await registryItem('minimal-light', 'globals');
   assert.deepEqual(item.files, []);
+  assert.equal(item.meta?.globalsCss, source);
   const styles = item.css as ReturnType<typeof cssRules>;
   assert.equal(styles['@theme inline'], undefined);
   assert.equal(item.cssVars!.theme['color-primary'], 'var(--primary)');

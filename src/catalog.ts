@@ -15,6 +15,7 @@ export type RegistryItem = {
   dependencies?: string[]; registryDependencies?: string[];
   files?: { path: string; content: string; type?: string; target?: string }[];
   cssVars?: Record<string, Record<string, string>>;
+  meta?: { globalsCss?: string; [key: string]: unknown };
   [key: string]: unknown;
 };
 export type CatalogSystem = {
@@ -222,6 +223,7 @@ export async function registryItem(system: string, component: string, origin = b
   ]));
   if (component === 'globals') {
     const css = item.files?.filter(file => file.path.endsWith('.css')).map(file => file.content).join('\n') ?? '';
+    item.meta = {...item.meta, globalsCss: css};
     inlineRegistryCss(item, css, true);
   }
   return item;

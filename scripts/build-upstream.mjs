@@ -42,6 +42,10 @@ function patch(file, original) {
     assert.equal((result.match(/(?<![\w.])fetch\(/g)??[]).length,file.endsWith('/mcp/catalog-tokens.ts')?3:1,'Network patch call count changed.');
     result = result.replace(/(?<![\w.])fetch\(/g, 'globalThis.__EIDOVA_PUBLIC_FETCH__(');
   }
+  if(file.endsWith('/mcp/catalog-tokens.ts')) {
+    result=replaceExact(result,'  files: z.array(z.object({ path: z.string().optional(), content: z.string().optional() })).optional(),','  files: z.array(z.object({ path: z.string().optional(), content: z.string().optional() })).optional(),\n  meta: z.object({ globalsCss: z.string().optional() }).optional(),');
+    result=replaceExact(result,'tokensCssFromRegistry({ cssVars: globals.data.cssVars, files })','tokensCssFromRegistry({ cssVars: globals.data.cssVars, files, meta: globals.data.meta })');
+  }
   if(file.endsWith('/mcp/index.ts')) {
     result=replaceExact(result,'  declareAdvertisedSchemaDialect(server);',`  declareAdvertisedSchemaDialect(server);
   if (options.configureTool) {

@@ -206,6 +206,7 @@ test('core MCP search, manifests, nested files and HTTP downloads expose the sam
     const previewHtml=await preview.text();
     assert.match(previewHtml,/<base href="\/api\/resource-previews\/design-templates\/aster-atelier\/">/);
     assert.match(previewHtml,/parent.postMessage\(\{type:"eidova-preview-escape"\}/);
+    assert.match(previewHtml,/addEventListener\("DOMContentLoaded",\(\)=>parent.postMessage\(\{type:"eidova-preview-ready"\}/);
     const stylesheet=await fetch(origin+'/api/resource-previews/design-systems/linear-app/tokens.css');
     assert.equal(stylesheet.status,200);assert.match(stylesheet.headers.get('content-type')!,/^text\/css/);
     assert.deepEqual(Buffer.from(await stylesheet.arrayBuffer()),(await bundledFile('design-systems','linear-app','tokens.css'))!.bytes);

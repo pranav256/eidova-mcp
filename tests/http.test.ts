@@ -41,6 +41,13 @@ test('HTTP exposes one complete tool set and keeps private responses out of cach
     for(const path of ['/api/mcp','/api/mcp/core','/mcp/core','/mcp/full']) assert.equal((await fetch(origin+path,{method:'POST',headers,body:JSON.stringify(protocol)})).status,404);
     const privateResponse=await fetch(origin+'/mcp',{method:'POST',headers:{...headers,Authorization:'Bearer '+'a'.repeat(43)},body:JSON.stringify(protocol)});
     assert.equal(privateResponse.status,200);assert.equal(privateResponse.headers.get('cache-control'),'no-store');assert.ok(privateResponse.headers.get('x-request-id'));
+    for(const path of ['/mcp/','/MCP','/McP/']) {
+      const response=await fetch(origin+path,{method:'POST',headers,body:JSON.stringify(protocol)});
+      assert.equal(response.status,200);assert.equal(response.headers.get('cache-control'),'no-store');assert.ok(response.headers.get('x-request-id'));
+      assert.equal(response.headers.get('access-control-allow-origin'),'*');await response.text();
+      const invalid=await fetch(origin+path,{method:'POST',headers:{...headers,Authorization:'Bearer short'},body:JSON.stringify(protocol)});
+      assert.equal(invalid.status,401);assert.equal(invalid.headers.get('cache-control'),'no-store');await invalid.text();
+    }
     const invalidKey=await fetch(origin+'/mcp',{method:'POST',headers:{...headers,Authorization:'Bearer short'},body:JSON.stringify(protocol)});
     assert.equal(invalidKey.status,401);assert.equal(invalidKey.headers.get('cache-control'),'no-store');assert.doesNotMatch(await invalidKey.text(),/short|[A-Z]:\\|node_modules/);
     assert.equal((await fetch(origin+'/mcp')).status,405);
@@ -83,6 +90,11 @@ test('process concurrency is bounded before reading bodies and released after ca
     for(const response of bursts) {
       assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'2');
       assert.equal(response.headers.get('connection'),'close');assert.match(await response.text(),/nothing was changed/);
+    }
+    for(const path of ['/mcp/','/MCP','/McP/']) {
+      const response=await fetch(origin+path,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+      assert.equal(response.status,429);assert.equal(response.headers.get('retry-after'),'2');assert.equal(response.headers.get('cache-control'),'no-store');
+      assert.ok(response.headers.get('x-request-id'));await response.text();
     }
     assert.equal((await fetch(origin+'/health')).status,200);
     const released=held.map(({response})=>once(response,'close'));for(const entry of held)entry.client.destroy();await Promise.all(released);
