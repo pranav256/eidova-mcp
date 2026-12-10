@@ -4,6 +4,7 @@ import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { curateResources, preserveLocalResources, sha256Hex } from './curate-resources.mjs';
+import { transformResourceDisplayCopy } from './resource-display-copy.mjs';
 import { homepagePath, removeStaleHomepageArtwork, transformHomepageArtwork } from './homepage-artwork.mjs';
 
 const revision = 'b4ec310921f49ae512de1f0a1f3a4e7ce3d05f2f';
@@ -23,7 +24,7 @@ for (const name of paths) {
   if (name.endsWith('/.gitignore')) {excludedFiles.push({path:name,reason:'Repository ignore rules; npm excludes this control file.'});continue;}
   assert.ok(!name.split('/').some(part => !part || part === '..' || part === '.') && !name.includes('\\'), `Unsafe path: ${name}`);
   assert.ok((await lstat(path.join(source, name))).isFile(), `Only regular files: ${name}`);
-  files.set(name, await readFile(path.join(source, name)));
+  files.set(name, transformResourceDisplayCopy(name, await readFile(path.join(source, name))));
 }
 const homepagePrefix = homepagePath + '/';
 const homepageFiles = new Map([...files].filter(([name]) => name.startsWith(homepagePrefix)).map(([name, bytes]) => [name.slice(homepagePrefix.length), bytes]));
@@ -32,7 +33,7 @@ for (const name of files.keys()) if (name.startsWith(homepagePrefix)) files.dele
 for (const [name, bytes] of adaptedHomepage) files.set(homepagePrefix + name, bytes);
 const rootLicense = files.get('LICENSE').toString('utf8');
 assert.match(rootLicense, /Apache License[\s\S]*Version 2\.0/);
-// Only discovery copy is parsed; original frontmatter and companion files remain verbatim.
+// Parse discovery copy after the reviewed packaging edits; source provenance stays intact.
 function field(text, key) {
   const match = text.match(new RegExp(`^${key}: *([^\\r\\n]*)(?:\\r?\\n((?:[ \\t]+[^\\r\\n]*\\r?\\n)*))?`, 'm'));
   if (!match) return '';
